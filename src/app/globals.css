@@ -189,7 +189,132 @@
   block-size: auto;
 }
 
+.coverage-map .leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.1) brightness(0.9);
+}
+.coverage-map .leaflet-bar {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: none;
+}
+.coverage-map .leaflet-bar a {
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  background: rgba(10, 10, 10, 0.8);
+  color: #f5f5f5;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease;
+}
+.coverage-map .leaflet-bar a:hover,
+.coverage-map .leaflet-bar a:focus-visible {
+  background: rgba(40, 40, 40, 0.95);
+  color: #fff;
+}
+.coverage-map .leaflet-bar a.leaflet-disabled {
+  background: rgba(10, 10, 10, 0.8);
+  color: rgba(255, 255, 255, 0.3);
+}
+.coverage-map .leaflet-control-attribution {
+  background: rgba(10, 10, 10, 0.7);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 9px;
+  line-height: 1.4;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.coverage-map .leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.map-home {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.map-home-dot {
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #0a0a0a, 0 0 18px 4px rgba(255, 255, 255, 0.55);
+}
+.map-home-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  animation: map-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.map-home-ring--late {
+  animation-delay: 1.2s;
+}
+@keyframes map-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+
+.map-town {
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.6);
+}
+.is-revealed .map-town {
+  animation: map-town-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.map-town-dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.9);
+}
+.map-town-label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.map-town-label--left {
+  left: auto;
+  right: 14px;
+}
+@keyframes map-town-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .map-town {
+    opacity: 1;
+    transform: none;
+  }
+  .map-home-ring {
+    display: none;
+  }
   html {
     scroll-behavior: auto;
   }

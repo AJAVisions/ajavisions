@@ -1,39 +1,114 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { Circle, CircleMarker, MapContainer, TileLayer } from "react-leaflet";
+import L from "leaflet";
+import { useEffect, useRef } from "react";
+import { Circle, MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import { site } from "@/lib/site";
 
 const METRES_PER_MILE = 1609.34;
+const START_ZOOM = 6;
+const END_ZOOM = 7;
+const RADIUS_DURATION_MS = 1600;
+const TOWN_STAGGER_MS = 110;
+
+const homeIcon = L.divIcon({
+  className: "",
+  html: '<span class="map-home"><span class="map-home-ring"></span><span class="map-home-ring map-home-ring--late"></span><span class="map-home-dot"></span></span>',
+  iconSize: [18, 18],
+  iconAnchor: [9, 9],
+});
+
+const LEFT_LABELS = new Set(["Liverpool", "Blackpool", "Wigan"]);
+
+function townIcon(name: string, index: number) {
+  const side = LEFT_LABELS.has(name) ? " map-town-label--left" : "";
+  return L.divIcon({
+    className: "",
+    html: `<span class="map-town" style="animation-delay:${900 + index * TOWN_STAGGER_MS}ms"><span class="map-town-dot"></span><span class="map-town-label${side}">${name}</span></span>`,
+    iconSize: [8, 8],
+    iconAnchor: [4, 4],
+  });
+}
+
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+function RevealController({ circleRef }: { circleRef: React.RefObject<L.Circle | null> }) {
+  const map = useMap();
+  const { center, radiusMiles } = site.coverage;
+
+  useEffect(() => {
+    const fullRadius = radiusMiles * METRES_PER_MILE;
+    const container = map.getContainer();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+
+    const reveal = () => {
+      container.classList.add("is-revealed");
+      if (reduceMotion) {
+        map.setView(center, END_ZOOM, { animate: false });
+        circleRef.current?.setRadius(fullRadius);
+        return;
+      }
+      map.flyTo(center, END_ZOOM, { duration: 1.4 });
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / RADIUS_DURATION_MS, 1);
+        circleRef.current?.setRadius(fullRadius * easeOutCubic(progress));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          reveal();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [map, center, radiusMiles, circleRef]);
+
+  return null;
+}
 
 export default function CoverageMapInner() {
-  const { center, radiusMiles } = site.coverage;
+  const { center, places } = site.coverage;
+  const circleRef = useRef<L.Circle | null>(null);
 
   return (
     <MapContainer
       center={center}
-      zoom={7}
+      zoom={START_ZOOM}
       minZoom={5}
       maxZoom={12}
       scrollWheelZoom={false}
       attributionControl
-      className="size-full bg-surface"
+      className="coverage-map size-full bg-surface"
     >
       <TileLayer
         attribution="Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
         url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
       />
-      <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}" />
       <Circle
+        ref={circleRef}
         center={center}
-        radius={radiusMiles * METRES_PER_MILE}
-        pathOptions={{ color: "#f5f5f5", weight: 1.5, fillColor: "#f5f5f5", fillOpacity: 0.12, dashArray: "6 6" }}
+        radius={0}
+        pathOptions={{ color: "#f5f5f5", weight: 1.25, fillColor: "#f5f5f5", fillOpacity: 0.08, dashArray: "4 6" }}
       />
-      <CircleMarker
-        center={center}
-        radius={7}
-        pathOptions={{ color: "#000000", weight: 2, fillColor: "#ffffff", fillOpacity: 1 }}
-      />
+      {places.map((place, i) => (
+        <Marker key={place.name} position={place.position} icon={townIcon(place.name, i)} interactive={false} keyboard={false} />
+      ))}
+      <Marker position={center} icon={homeIcon} interactive={false} keyboard={false} />
+      <RevealController circleRef={circleRef} />
     </MapContainer>
   );
 }

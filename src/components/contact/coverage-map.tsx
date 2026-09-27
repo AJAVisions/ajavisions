@@ -16,6 +16,13 @@ export function CoverageMap() {
     <section aria-labelledby="coverage-heading" className="hover-glow overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="relative isolate h-72 md:h-96">
         <Map />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-[450] bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(10,10,10,0.85)_100%)]"
+        />
+        <span className="pointer-events-none absolute right-4 top-4 z-[460] rounded-full border border-line bg-background/80 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] backdrop-blur">
+          {`${radiusMiles} mile radius`}
+        </span>
       </div>
       <div className="flex flex-col gap-4 border-t border-line p-6 md:p-8">
         <div className="flex items-center gap-3">
@@ -29,8 +36,8 @@ export function CoverageMap() {
         </p>
         <ul className="flex flex-wrap gap-2" aria-label="Areas covered">
           {places.map((p) => (
-            <li key={p} className="rounded-full border border-line px-3 py-1 text-sm">
-              {p}
+            <li key={p.name} className="rounded-full border border-line px-3 py-1 text-sm">
+              {p.name}
             </li>
           ))}
         </ul>

@@ -21,7 +21,16 @@ export const site = {
     region: "North West England",
     center: [53.62, -2.62] as [number, number],
     radiusMiles: 50,
-    places: ["Manchester", "Liverpool", "Preston", "Bolton", "Wigan", "Warrington", "Blackpool", "Chester"],
+    places: [
+      { name: "Manchester", position: [53.4808, -2.2426] },
+      { name: "Liverpool", position: [53.4084, -2.9916] },
+      { name: "Preston", position: [53.7632, -2.7031] },
+      { name: "Bolton", position: [53.5769, -2.4282] },
+      { name: "Wigan", position: [53.5448, -2.6318] },
+      { name: "Warrington", position: [53.39, -2.597] },
+      { name: "Blackpool", position: [53.8175, -3.0357] },
+      { name: "Chester", position: [53.1934, -2.8931] },
+    ] as { name: string; position: [number, number] }[],
   },
 };
 
