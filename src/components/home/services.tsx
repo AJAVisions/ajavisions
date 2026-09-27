@@ -4,7 +4,7 @@ import { services } from "@/lib/site";
 
 export function Services() {
   return (
-    <section aria-labelledby="services-heading" className="container-x py-24 md:py-36">
+    <section aria-labelledby="services-heading" className="container-x py-16 md:py-24">
       <Reveal className="mb-12 md:mb-16">
         <SectionLabel index="01">How I can help</SectionLabel>
         <h2

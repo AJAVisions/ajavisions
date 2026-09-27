@@ -4,7 +4,7 @@ import { projects } from "@/lib/projects";
 
 export function SelectedWork() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 pt-24 md:pt-36">
+    <section id="work" aria-labelledby="work-heading" className="scroll-mt-24">
       <Reveal className="container-x mb-12 grid gap-10 md:mb-16 md:grid-cols-12 md:items-end md:gap-8">
         <div className="md:col-span-6">
           <SectionLabel index="03">My work</SectionLabel>

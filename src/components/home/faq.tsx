@@ -5,7 +5,7 @@ import { faqs } from "@/lib/site";
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="container-x scroll-mt-20 pb-24 pt-8 md:pb-36 md:pt-12">
+    <section id="faq" aria-labelledby="faq-heading" className="container-x scroll-mt-20 pb-16 pt-8 md:pb-24 md:pt-12">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">

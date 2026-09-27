@@ -14,7 +14,7 @@ const included = [
 
 export function Pricing() {
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="container-x scroll-mt-20 pb-24 md:pb-36">
+    <section id="pricing" aria-labelledby="pricing-heading" className="container-x scroll-mt-20 pb-16 md:pb-24">
       <Reveal className="mb-12 md:mb-16">
         <SectionLabel index="02">Pricing</SectionLabel>
         <h2

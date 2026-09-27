@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-heading" className="container-x pb-24 pt-28 md:pb-36 md:pt-36">
+    <section id="top" aria-labelledby="hero-heading" className="container-x pb-16 pt-28 md:pb-24 md:pt-32">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
         <div className="flex flex-col gap-8">
           <p className="label-mono">{`${site.owner} — Video production`}</p>
