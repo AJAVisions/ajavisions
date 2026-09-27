@@ -35,7 +35,7 @@ export function SelectedWork() {
               <span className="relative col-span-10 text-3xl font-medium tracking-[-0.04em] transition-colors duration-500 group-hover:text-background md:col-span-6 md:text-5xl">
                 {p.title}
               </span>
-              <span className="relative col-span-6 col-start-3 text-sm text-muted transition-colors duration-500 group-hover:text-background/70 md:col-span-3 md:col-start-auto">
+              <span className="relative col-span-6 col-start-3 text-base text-muted transition-colors duration-500 group-hover:text-background/70 md:col-span-3 md:col-start-auto">
                 {p.type}
               </span>
               <span className="relative col-span-4 flex items-center justify-end gap-4 pr-0 transition-[padding] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:pr-4 md:col-span-2">

@@ -31,9 +31,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" className={`${geist.variable} ${geistMono.variable}`}>
       <body className="relative flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-foreground focus:px-5 focus:py-3 focus:text-base focus:font-medium focus:text-background"
+        >
+          Skip to main content
+        </a>
         <AmbientField />
         <SiteHeader />
-        <main className="relative flex-1">{children}</main>
+        <main id="main" tabIndex={-1} className="relative flex-1 outline-none">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

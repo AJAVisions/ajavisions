@@ -32,7 +32,7 @@ export function Testimonials() {
             <figcaption className="mt-10 flex items-center gap-4">
               <span
                 aria-hidden
-                className="flex size-11 items-center justify-center rounded-full border border-line text-sm font-medium"
+                className="flex size-11 items-center justify-center rounded-full border border-line text-base font-medium"
               >
                 {t.name
                   .split(" ")
@@ -40,8 +40,8 @@ export function Testimonials() {
                   .join("")}
               </span>
               <span className="flex flex-col">
-                <span className="text-sm font-medium">{t.name}</span>
-                <span className="text-sm text-muted">{t.company}</span>
+                <span className="text-base font-medium">{t.name}</span>
+                <span className="text-base text-muted">{t.company}</span>
               </span>
             </figcaption>
           </figure>

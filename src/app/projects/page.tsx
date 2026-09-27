@@ -27,7 +27,7 @@ export default function ProjectsPage() {
                 <li key={p.slug}>
                   <a
                     href={`#${p.slug}`}
-                    className="group flex items-baseline justify-between border-b border-line py-2.5 text-sm transition-colors hover:text-foreground"
+                    className="group flex items-baseline justify-between border-b border-line py-2.5 text-base transition-colors hover:text-foreground"
                   >
                     <span className="flex items-baseline gap-4">
                       <span className="label-mono">{String(i + 1).padStart(2, "0")}</span>

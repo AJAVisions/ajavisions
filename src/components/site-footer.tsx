@@ -34,14 +34,14 @@ export function SiteFooter() {
       <div className="container-x grid gap-10 py-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="text-lg font-medium tracking-tight">{site.name}</p>
-          <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
+          <p className="mt-2 max-w-xs text-base leading-relaxed text-muted">
             {`I'm ${site.owner.split(" ")[0]}. I film and edit videos for people who want to be seen. Based in the ${site.location} and happy to travel.`}
           </p>
         </div>
 
         <nav aria-label="Footer" className="md:col-span-3">
           <p className="label-mono mb-4">Pages</p>
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col gap-2 text-base">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-muted transition-colors hover:text-foreground">
@@ -54,7 +54,7 @@ export function SiteFooter() {
 
         <div className="md:col-span-3">
           <p className="label-mono mb-4">Say hi</p>
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col gap-2 text-base">
             {links.length ? (
               links.map((l) => (
                 <li key={l.label}>

@@ -8,7 +8,7 @@ import { SERVICES } from "@/app/contact/services";
 const initial: ContactState = { status: "idle" };
 
 const inputCls =
-  "peer w-full border-0 border-b border-line bg-transparent pb-3 pt-2 text-xl tracking-tight text-foreground placeholder:text-neutral-700 outline-none transition-colors focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:text-2xl";
+  "peer w-full border-0 border-b border-line bg-transparent pb-3 pt-2 text-xl tracking-tight text-foreground placeholder:text-neutral-400 outline-none transition-colors focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:text-2xl";
 
 function Field({
   label,
@@ -31,7 +31,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p id={`field-${name}-error`} className="text-sm text-red-400">
+        <p id={`field-${name}-error`} className="text-base text-red-400">
           {error}
         </p>
       )}
@@ -120,7 +120,7 @@ export function ContactForm() {
                 defaultChecked={state.values?.service === s}
                 className="peer sr-only"
               />
-              <span className="inline-flex h-10 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground">
+              <span className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-base text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground">
                 {s}
               </span>
             </label>
@@ -145,7 +145,7 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p role="alert" className="text-sm text-red-400 sm:order-2">
+        <p role="alert" className="text-base text-red-400 sm:order-2">
           {state.status === "error" ? state.message : null}
         </p>
         <button type="submit" disabled={pending} className="btn btn-solid h-14 px-8 text-base sm:order-1">

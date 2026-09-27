@@ -24,7 +24,7 @@ export function Services() {
               </span>
               <div>
                 <h3 className="text-2xl font-medium tracking-[-0.03em]">{s.title}</h3>
-                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted">{s.description}</p>
+                <p className="mt-3 text-pretty text-base leading-relaxed text-muted">{s.description}</p>
               </div>
             </Reveal>
           </li>

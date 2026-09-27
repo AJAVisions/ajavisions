@@ -37,21 +37,21 @@ export default function ContactPage() {
           <dl className="grid grid-cols-2 gap-6">
             <div>
               <dt className="label-mono mb-2">I usually reply</dt>
-              <dd className="text-sm">Within a day or two</dd>
+              <dd className="text-base">Within a day or two</dd>
             </div>
             <div>
               <dt className="label-mono mb-2">My time</dt>
-              <dd className="text-sm">
+              <dd className="text-base">
                 <LocalTime />
               </dd>
             </div>
             <div>
               <dt className="label-mono mb-2">Based in</dt>
-              <dd className="text-sm">{site.location}</dd>
+              <dd className="text-base">{site.location}</dd>
             </div>
             <div>
               <dt className="label-mono mb-2">Travel</dt>
-              <dd className="text-sm">Happy to come to you</dd>
+              <dd className="text-base">Happy to come to you</dd>
             </div>
           </dl>
 
@@ -63,7 +63,7 @@ export default function ContactPage() {
                   <span className="label-mono pt-1 text-foreground">{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <p className="font-medium tracking-tight">{s.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">{s.text}</p>
+                    <p className="mt-1 text-base leading-relaxed text-muted">{s.text}</p>
                   </div>
                 </li>
               ))}
@@ -74,7 +74,7 @@ export default function ContactPage() {
             <ul className="flex flex-col border-t border-line">
               {links.map((l) => (
                 <li key={l.label} className="border-b border-line">
-                  <a href={l.href} className="group flex items-center justify-between py-4 text-sm">
+                  <a href={l.href} className="group flex items-center justify-between py-4 text-base">
                     <span className="label-mono">{l.label}</span>
                     <span className="flex items-center gap-2">
                       {l.value}

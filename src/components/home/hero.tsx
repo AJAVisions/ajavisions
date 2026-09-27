@@ -27,12 +27,12 @@ export function Hero() {
           {meta.map((m) => (
             <div key={m.k} className="flex flex-col gap-1">
               <dt className="label-mono">{m.k}</dt>
-              <dd className="text-sm">{m.v}</dd>
+              <dd className="text-base">{m.v}</dd>
             </div>
           ))}
           <div className="flex flex-col gap-1">
             <dt className="label-mono">My time</dt>
-            <dd className="text-sm">
+            <dd className="text-base">
               <LocalTime />
             </dd>
           </div>
