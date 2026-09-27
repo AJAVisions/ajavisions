@@ -14,22 +14,22 @@ export function Services() {
         </h2>
       </Reveal>
 
-      <ol className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((s, i) => (
-          <li key={s.title} className="border-b border-r border-line">
-            <Reveal delay={i * 90} className="group flex h-full min-h-72 flex-col justify-between gap-12 p-6 md:p-8">
+      <Reveal>
+        <ol className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((s, i) => (
+            <li key={s.title} className="group flex flex-col border-b border-r border-line p-6 md:p-8">
               <span className="label-mono flex items-center justify-between">
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 <span className="size-1.5 rounded-full bg-line transition-colors duration-500 group-hover:bg-foreground" />
               </span>
-              <div>
-                <h3 className="text-2xl font-medium tracking-[-0.03em]">{s.title}</h3>
-                <p className="mt-3 text-pretty text-base leading-relaxed text-muted">{s.description}</p>
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
+              <h3 className="mt-16 text-2xl font-medium leading-tight tracking-[-0.03em] md:mt-24 lg:min-h-[2.5em]">
+                {s.title}
+              </h3>
+              <p className="mt-3 text-pretty text-base leading-relaxed text-muted">{s.description}</p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
     </section>
   );
 }
