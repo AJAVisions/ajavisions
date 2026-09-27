@@ -42,7 +42,7 @@ export function Hero() {
           <h1 className="text-[clamp(3.25rem,12.5vw,13.5rem)] font-medium leading-[0.86] tracking-[-0.065em]">
             <Line delay={150}>Get seen.</Line>
             <Line delay={300} className="flex flex-wrap items-baseline gap-x-[0.25em]">
-              <span className="text-outline">Get</span>
+              <span className="text-muted">Get</span>
               <span>growing.</span>
             </Line>
           </h1>

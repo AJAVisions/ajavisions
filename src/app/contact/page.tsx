@@ -27,7 +27,7 @@ export default function ContactPage() {
         </span>
         <span className="block overflow-hidden pb-[0.06em]">
           <span className="block animate-rise [animation-delay:220ms]">
-            <span className="text-outline">something</span> good.
+            <span className="text-muted">something</span> good.
           </span>
         </span>
       </h1>

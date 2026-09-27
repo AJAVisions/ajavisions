@@ -114,11 +114,6 @@
   color: var(--color-muted);
 }
 
-@utility text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--color-foreground);
-}
-
 @utility btn {
   display: inline-flex;
   align-items: center;

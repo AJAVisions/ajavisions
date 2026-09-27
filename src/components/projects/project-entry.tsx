@@ -11,7 +11,7 @@ export function ProjectEntry({ project, index }: { project: Project; index: numb
         <Reveal className="md:col-span-4">
           <div className="flex flex-col gap-8 md:sticky md:top-28">
             <div className="flex items-baseline justify-between">
-              <span className="text-[5rem] font-medium leading-none tracking-[-0.06em] text-outline md:text-[7rem]">
+              <span className="text-[5rem] font-medium leading-none tracking-[-0.06em] text-muted md:text-[7rem]">
                 {number}
               </span>
               <span className="label-mono">{project.year}</span>
