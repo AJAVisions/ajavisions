@@ -56,7 +56,7 @@ export function Hero() {
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/projects" className="btn btn-solid">
+            <Link href="/#work" className="btn btn-solid">
               See my work <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link href="/contact" className="btn btn-ghost">
