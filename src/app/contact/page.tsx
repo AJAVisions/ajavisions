@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { title: "Enquire", text: "Tell me about your business and what you want to achieve." },
-  { title: "Discovery call", text: "A quick chat to shape the idea, timeline and budget." },
-  { title: "Shoot & edit", text: "Planned, filmed and cut — with a round of revisions built in." },
+  { title: "You drop me a message", text: "Tell me a bit about you and what you have in mind. Rough ideas are completely fine." },
+  { title: "We have a chat", text: "A quick call to talk it through and work out timings and budget. No pressure, no hard sell." },
+  { title: "I get filming", text: "I plan it, shoot it and edit it, and you get a say before anything's final." },
 ];
 
 export default function ContactPage() {
@@ -20,7 +20,7 @@ export default function ContactPage() {
 
   return (
     <section className="container-x pb-24 pt-32 md:pb-36 md:pt-44">
-      <p className="label-mono animate-fade">Contact — Open for enquiries</p>
+      <p className="label-mono animate-fade">{"Say hello. I'd love to hear from you"}</p>
       <h1 className="mt-6 max-w-5xl text-[clamp(3rem,9vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.06em]">
         <span className="block overflow-hidden pb-[0.06em]">
           <span className="block animate-rise [animation-delay:100ms]">{"Let's make"}</span>
@@ -36,11 +36,11 @@ export default function ContactPage() {
         <aside className="flex animate-fade flex-col gap-12 [animation-delay:500ms] md:col-span-4">
           <dl className="grid grid-cols-2 gap-6">
             <div>
-              <dt className="label-mono mb-2">Response</dt>
-              <dd className="text-sm">Within 48 hours</dd>
+              <dt className="label-mono mb-2">I usually reply</dt>
+              <dd className="text-sm">Within a day or two</dd>
             </div>
             <div>
-              <dt className="label-mono mb-2">Local time</dt>
+              <dt className="label-mono mb-2">My time</dt>
               <dd className="text-sm">
                 <LocalTime />
               </dd>
@@ -51,12 +51,12 @@ export default function ContactPage() {
             </div>
             <div>
               <dt className="label-mono mb-2">Travel</dt>
-              <dd className="text-sm">Available worldwide</dd>
+              <dd className="text-sm">Happy to come to you</dd>
             </div>
           </dl>
 
           <div>
-            <p className="label-mono mb-5">How it works</p>
+            <p className="label-mono mb-5">What happens next</p>
             <ol className="flex flex-col">
               {steps.map((s, i) => (
                 <li key={s.title} className="flex gap-5 border-t border-line py-5">

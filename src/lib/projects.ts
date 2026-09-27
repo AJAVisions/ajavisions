@@ -20,8 +20,8 @@ export const projects: Project[] = [
     type: "Promotional Film",
     year: "2025",
     description:
-      "A promotional film for Strive, a distinguished local name in barbering and tattoo artistry — built around the passion and precision behind every cut and every line of ink.",
-    deliverables: ["Brand film", "Social cutdowns", "Colour grade"],
+      "Leon and the team at Strive care a lot about their craft, and I wanted the film to show it. We spent the day in the shop getting up close to the cuts, the ink and the people in the chairs.",
+    deliverables: ["Promo film", "Short clips for social", "Colour grade"],
   },
   {
     slug: "talk-hub",
@@ -30,8 +30,8 @@ export const projects: Project[] = [
     type: "Charity Montage",
     year: "2025",
     description:
-      "Talk Hub is a men's mental health charity supporting wellbeing through physical activity. This montage captures the energy and community of their Friday night football sessions.",
-    deliverables: ["Event coverage", "Montage edit", "Social content"],
+      "Talk Hub is a men's mental health charity that gets people together through sport. I went down to one of their Friday night football sessions to film the laughs, the effort and the sense that everyone belongs.",
+    deliverables: ["Filming on the night", "Montage edit", "Social clips"],
   },
   {
     slug: "workplace-mindfulness",
@@ -40,8 +40,8 @@ export const projects: Project[] = [
     type: "Content Repurposing",
     year: "2024",
     description:
-      "Long-form webinar recordings reshaped into short, engaging clips for social — making a considered subject land with prospects and accelerating the brand's growth.",
-    deliverables: ["Clip strategy", "Short-form edits", "Captions"],
+      "Jamie had hours of great webinar footage that nobody was seeing. I picked out the best moments and turned them into short, punchy clips, and they've helped him reach new clients much faster.",
+    deliverables: ["Picking the best moments", "Short edits", "Captions"],
   },
   {
     slug: "optimal-boxing",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     type: "Social Content",
     year: "Ongoing",
     description:
-      "An ongoing partnership documenting training, coaching and community at Optimal Boxing & Fitness — consistent, high-energy content for their social channels.",
-    deliverables: ["Monthly shoots", "Reels", "Content calendar"],
+      "I've been filming at Optimal for a while now: training sessions, coaching and the community around it. The result is a steady flow of high-energy videos that keep their socials busy.",
+    deliverables: ["Monthly shoots", "Reels", "Posting plan"],
   },
 ];

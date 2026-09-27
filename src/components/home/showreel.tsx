@@ -12,12 +12,11 @@ export function Showreel() {
             id="showreel-heading"
             className="mt-6 text-balance text-4xl font-medium leading-[1.02] tracking-[-0.04em] md:text-6xl"
           >
-            Every frame earns its place.
+            {"A quick look at what I do."}
           </h2>
         </div>
         <p className="text-pretty leading-relaxed text-muted md:col-span-4 md:col-start-9">
-          From first idea to final grade, each project is planned around one question: what will make people stop
-          scrolling and start watching?
+          {"Some of my favourite moments from recent shoots: barbershops, boxing gyms, Friday night football and plenty more. Hit play and have a watch."}
         </p>
       </Reveal>
       <Reveal delay={120}>

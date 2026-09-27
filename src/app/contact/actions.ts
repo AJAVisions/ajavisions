@@ -30,9 +30,9 @@ export async function sendInquiry(_prev: ContactState, formData: FormData): Prom
   const values: Values = { name, email, business, service, message };
 
   const fieldErrors: ContactState["fieldErrors"] = {};
-  if (name.length < 2) fieldErrors.name = "Please enter your name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.email = "Please enter a valid email address.";
-  if (message.length < 10) fieldErrors.message = "Please add a little more detail.";
+  if (name.length < 2) fieldErrors.name = "What should I call you?";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.email = "I'll need a working email so I can reply.";
+  if (message.length < 10) fieldErrors.message = "Tell me a little more so I know how I can help.";
   if (Object.keys(fieldErrors).length) return { status: "error", fieldErrors, values };
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -40,7 +40,7 @@ export async function sendInquiry(_prev: ContactState, formData: FormData): Prom
   const inbox = process.env.CONTACT_INBOX_EMAIL;
   if (!apiKey || !domain || !inbox) {
     console.error("Contact form is missing RESEND_API_KEY, RESEND_EMAIL_DOMAIN or CONTACT_INBOX_EMAIL");
-    return { status: "error", message: "The contact form isn't connected yet. Please try again later.", values };
+    return { status: "error", message: "Sorry, the form isn't working right now. Please try again in a little while.", values };
   }
 
   const rows: [string, string][] = [
@@ -80,7 +80,7 @@ export async function sendInquiry(_prev: ContactState, formData: FormData): Prom
 
   if (error) {
     console.error("Resend error:", error.message);
-    return { status: "error", message: "Something went wrong sending your message. Please try again.", values };
+    return { status: "error", message: "That didn't send, sorry. Would you mind trying again?", values };
   }
 
   return { status: "success" };

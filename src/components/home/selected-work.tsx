@@ -8,13 +8,13 @@ export function SelectedWork() {
     <section aria-labelledby="work-heading" className="container-x py-24 md:py-36">
       <Reveal className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
         <div>
-          <SectionLabel index="02">Selected work</SectionLabel>
+          <SectionLabel index="02">Recent work</SectionLabel>
           <h2 id="work-heading" className="mt-6 text-4xl font-medium tracking-[-0.04em] md:text-6xl">
-            Recent projects
+            {"Things I've made lately"}
           </h2>
         </div>
         <Link href="/projects" className="btn btn-ghost self-start md:self-auto">
-          All projects <ArrowUpRight className="size-4" aria-hidden />
+          See it all <ArrowUpRight className="size-4" aria-hidden />
         </Link>
       </Reveal>
 

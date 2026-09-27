@@ -11,14 +11,12 @@ const inputCls =
   "peer w-full border-0 border-b border-line bg-transparent pb-3 pt-2 text-xl tracking-tight text-foreground placeholder:text-neutral-700 outline-none transition-colors focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:text-2xl";
 
 function Field({
-  index,
   label,
   name,
   error,
   optional,
   children,
 }: {
-  index: string;
   label: string;
   name: string;
   error?: string;
@@ -28,7 +26,6 @@ function Field({
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={`field-${name}`} className="label-mono flex items-center gap-3">
-        <span className="text-foreground">{index}</span>
         {label}
         {optional && <span className="normal-case tracking-normal">(optional)</span>}
       </label>
@@ -62,8 +59,10 @@ export function ContactForm() {
           <Check className="size-6" aria-hidden />
         </span>
         <div>
-          <p className="text-4xl font-medium tracking-[-0.04em]">Message received.</p>
-          <p className="mt-3 text-muted">{"Thanks for reaching out — I'll be in touch within 48 hours."}</p>
+          <p className="text-4xl font-medium tracking-[-0.04em]">Got it, thank you!</p>
+          <p className="mt-3 text-muted">
+            {"I'll give it a proper read and get back to you within a day or two. Speak soon, Aidan."}
+          </p>
         </div>
       </div>
     );
@@ -72,35 +71,35 @@ export function ContactForm() {
   return (
     <form action={action} noValidate className="flex flex-col gap-12">
       <div className="grid gap-12 sm:grid-cols-2 sm:gap-8">
-        <Field index="01" label="Your name" name="name" error={err.name}>
+        <Field label="Your name" name="name" error={err.name}>
           <input
             {...aria("name")}
             autoComplete="name"
             required
-            placeholder="Jane Smith"
+            placeholder="What should I call you?"
             defaultValue={state.values?.name}
             className={inputCls}
           />
         </Field>
-        <Field index="02" label="Email" name="email" error={err.email}>
+        <Field label="Your email" name="email" error={err.email}>
           <input
             {...aria("email")}
             type="email"
             autoComplete="email"
             required
-            placeholder="jane@company.com"
+            placeholder="So I can get back to you"
             defaultValue={state.values?.email}
             className={inputCls}
           />
         </Field>
       </div>
 
-      <Field index="03" label="Business" name="business" optional>
+      <Field label="Your business" name="business" optional>
         <input
           id="field-business"
           name="business"
           autoComplete="organization"
-          placeholder="Company or brand name"
+          placeholder="If you have one"
           defaultValue={state.values?.business}
           className={inputCls}
         />
@@ -108,8 +107,8 @@ export function ContactForm() {
 
       <fieldset className="flex flex-col gap-5">
         <legend className="label-mono mb-5 flex items-center gap-3">
-          <span className="text-foreground">04</span>
-          {"What do you need?"}
+          {"What can I help with?"}
+          <span className="normal-case tracking-normal">(pick one if you know)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {SERVICES.map((s) => (
@@ -129,13 +128,13 @@ export function ContactForm() {
         </div>
       </fieldset>
 
-      <Field index="05" label="Project details" name="message" error={err.message}>
+      <Field label="Tell me about it" name="message" error={err.message}>
         <textarea
           {...aria("message")}
           rows={4}
           required
           defaultValue={state.values?.message}
-          placeholder="Tell me about your goals, timeline and budget"
+          placeholder="What you have in mind, when you need it, and a rough budget if you know it. Nothing's too small."
           className={`${inputCls} resize-none`}
         />
       </Field>
@@ -156,7 +155,7 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              Send enquiry <ArrowRight className="size-4" aria-hidden />
+              Send message <ArrowRight className="size-4" aria-hidden />
             </>
           )}
         </button>

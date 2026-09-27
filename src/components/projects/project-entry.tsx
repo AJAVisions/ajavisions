@@ -28,11 +28,11 @@ export function ProjectEntry({ project, index }: { project: Project; index: numb
             <p className="text-pretty leading-relaxed text-muted">{project.description}</p>
             <dl className="grid grid-cols-2 gap-6 border-t border-line pt-6">
               <div>
-                <dt className="label-mono mb-2">Client</dt>
+                <dt className="label-mono mb-2">Made for</dt>
                 <dd className="text-sm">{project.client}</dd>
               </div>
               <div>
-                <dt className="label-mono mb-2">Deliverables</dt>
+                <dt className="label-mono mb-2">What I did</dt>
                 <dd>
                   <ul className="flex flex-col gap-1 text-sm">
                     {project.deliverables.map((d) => (

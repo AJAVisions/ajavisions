@@ -15,9 +15,9 @@ function Line({ children, delay, className = "" }: { children: React.ReactNode; 
 
 export function Hero() {
   const meta = [
-    { k: "Discipline", v: "Videographer & Editor" },
-    { k: "Based in", v: site.location },
-    { k: "Status", v: "Booking Q4 2026" },
+    { k: "What I do", v: "Film & edit videos" },
+    { k: "Where I'm based", v: site.location },
+    { k: "Right now", v: "Taking on new projects" },
   ];
 
   return (
@@ -31,7 +31,7 @@ export function Hero() {
             </div>
           ))}
           <div className="flex flex-col gap-1">
-            <dt className="label-mono">Local time</dt>
+            <dt className="label-mono">My time</dt>
             <dd className="text-sm">
               <LocalTime />
             </dd>
@@ -50,16 +50,17 @@ export function Hero() {
 
         <div className="flex animate-fade flex-col gap-10 md:flex-row md:items-end md:justify-between [animation-delay:700ms]">
           <p className="max-w-md text-pretty text-lg leading-relaxed text-muted md:text-xl">
-            <span className="text-foreground">{site.name}</span> crafts promotional films and social content for
-            businesses that want to be seen — and remembered.
+            {"Hey, I'm "}
+            <span className="text-foreground">{site.owner.split(" ")[0]}</span>
+            {". I make videos for businesses, charities and brands that people actually want to watch. You tell me what you're about, and I'll work out how to film it."}
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/projects" className="btn btn-solid">
-              View the work <ArrowRight className="size-4" aria-hidden />
+              See my work <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link href="/contact" className="btn btn-ghost">
-              Get in touch
+              Say hello
             </Link>
           </div>
         </div>

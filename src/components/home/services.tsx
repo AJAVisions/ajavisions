@@ -5,12 +5,12 @@ export function Services() {
   return (
     <section aria-labelledby="services-heading" className="container-x py-24 md:py-36">
       <Reveal className="mb-12 md:mb-16">
-        <SectionLabel index="03">Services</SectionLabel>
+        <SectionLabel index="03">How I can help</SectionLabel>
         <h2
           id="services-heading"
           className="mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.04em] md:text-6xl"
         >
-          Everything you need to show up on camera.
+          {"Here's what I can do for you."}
         </h2>
       </Reveal>
 

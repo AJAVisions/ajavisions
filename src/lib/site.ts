@@ -15,7 +15,7 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/", label: "Index" },
+  { href: "/", label: "Home" },
   { href: "/projects", label: "Work" },
   { href: "/contact", label: "Contact" },
 ];
@@ -23,19 +23,19 @@ export const nav = [
 export const services = [
   {
     title: "Promotional Films",
-    description: "Brand films that capture what makes your business worth choosing — shot, graded and cut to land.",
+    description: "A short film that shows people what you do and why you're good at it. The sort of thing you're proud to put on your homepage.",
   },
   {
     title: "Social Content",
-    description: "A steady stream of short-form video built for Instagram, TikTok and LinkedIn. Planned, filmed, delivered.",
+    description: "Regular videos for Instagram, TikTok or LinkedIn. I'll come in, film, and send you clips that are ready to post.",
   },
   {
     title: "Repurposing",
-    description: "Turning long-form webinars, podcasts and talks into sharp, scroll-stopping clips.",
+    description: "Got long webinars, podcasts or talks sitting around? I'll cut them into short clips people will actually watch.",
   },
   {
     title: "Strategy",
-    description: "Content plans that tie every video back to growth — what to film, when to post, and why it works.",
+    description: "Not sure what to post? We'll work out a simple plan together: what to film, when to share it, and why.",
   },
 ];
 

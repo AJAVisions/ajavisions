@@ -16,7 +16,7 @@ export function Testimonials() {
     <section aria-labelledby="testimonials-heading" className="border-y border-line bg-black/60 backdrop-blur-sm">
       <div className="container-x grid gap-12 py-24 md:grid-cols-12 md:py-36">
         <Reveal className="md:col-span-3">
-          <SectionLabel index="04">Kind words</SectionLabel>
+          <SectionLabel index="04">What people say</SectionLabel>
           <h2 id="testimonials-heading" className="sr-only">
             Testimonials
           </h2>

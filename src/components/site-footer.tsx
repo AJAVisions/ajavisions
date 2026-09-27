@@ -14,7 +14,7 @@ export function SiteFooter() {
     <footer className="relative border-t border-line bg-black">
       {showCta && (
         <div className="container-x border-b border-line py-20 md:py-28">
-          <p className="label-mono mb-8">Have a project in mind?</p>
+          <p className="label-mono mb-8">Got an idea? Even a rough one is fine</p>
           <Link
             href="/contact"
             className="group flex items-end justify-between gap-6 text-[clamp(3.5rem,13vw,13rem)] font-medium leading-[0.85] tracking-[-0.06em]"
@@ -35,7 +35,7 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <p className="text-lg font-medium tracking-tight">{site.name}</p>
           <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
-            Videography and editing by {site.owner}. Based in the {site.location}, available worldwide.
+            {`I'm ${site.owner.split(" ")[0]}. I film and edit videos for people who want to be seen. Based in the ${site.location} and happy to travel.`}
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="md:col-span-3">
-          <p className="label-mono mb-4">Connect</p>
+          <p className="label-mono mb-4">Say hi</p>
           <ul className="flex flex-col gap-2 text-sm">
             {links.length ? (
               links.map((l) => (
@@ -66,7 +66,7 @@ export function SiteFooter() {
             ) : (
               <li>
                 <Link href="/contact" className="text-muted transition-colors hover:text-foreground">
-                  Send an enquiry
+                  Send me a message
                 </Link>
               </li>
             )}
@@ -88,7 +88,7 @@ export function SiteFooter() {
         <p className="label-mono">
           {"©"} {new Date().getFullYear()} {site.name}
         </p>
-        <p className="label-mono">Made in motion</p>
+        <p className="label-mono">Thanks for stopping by</p>
       </div>
     </footer>
   );
