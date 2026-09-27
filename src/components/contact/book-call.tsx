@@ -14,7 +14,7 @@ export function BookCall() {
         <div className="flex items-center gap-3">
           <CalendarDays className="size-5 shrink-0" aria-hidden />
           <h2 id="book-heading" className="text-xl font-medium tracking-[-0.02em] md:text-2xl">
-            Book a free intro call
+            I reply within a day
           </h2>
         </div>
         <p className="text-pretty text-base leading-relaxed text-foreground/85">
