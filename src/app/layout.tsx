@@ -1,43 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Lexend } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-});
+const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" });
 
 export const metadata: Metadata = {
   title: {
-    default: "AJA Visions — Film & Cinematography",
+    default: "AJA Visions — Video Content for Businesses",
     template: "%s — AJA Visions",
   },
   description:
-    "AJA Visions is an independent film studio crafting music videos, commercials, weddings and documentaries with a cinematic eye.",
+    "AJA Visions by Aidan Anderson helps businesses plan, produce and manage engaging video content that grows their social media and drives sales.",
   openGraph: {
-    title: "AJA Visions — Film & Cinematography",
-    description: "Music videos, commercials, weddings and documentaries — crafted with a cinematic eye.",
+    title: "AJA Visions — Video Content for Businesses",
+    description: "Maximise your video content. Boost social media. Drive sales.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a09",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${instrument.variable}`}>
-      <body className="min-h-dvh">
-        <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[60] overflow-hidden" />
+    <html lang="en-GB" className={lexend.variable}>
+      <body className="flex min-h-dvh flex-col">
         <SiteHeader />
-        <main>{children}</main>
+        <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>
     </html>

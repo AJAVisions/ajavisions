@@ -1,151 +1,41 @@
-export const categories = [
-  "Music Video",
-  "Commercial",
-  "Wedding",
-  "Documentary",
-  "Event",
-] as const;
-
-export type Category = (typeof categories)[number];
-
 export type Project = {
   slug: string;
   title: string;
-  client: string;
-  category: Category;
-  year: number;
-  runtime: string;
-  role: string;
-  summary: string;
-  /** Two-stop colour grade used for the placeholder frame until real footage is added. */
-  grade: [string, string];
-  aspect: "wide" | "tall" | "square";
-  /** Add a YouTube/Vimeo embed URL or an .mp4 URL here to replace the placeholder. */
+  type: string;
+  description: string;
+  /** Add an .mp4 path (e.g. "/videos/strive.mp4") or a YouTube/Vimeo embed URL to replace the placeholder. */
   videoUrl?: string;
-  featured?: boolean;
+  /** Optional poster image shown before the video plays. */
+  poster?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "midnight-in-velvet",
-    title: "Midnight in Velvet",
-    client: "Nia Rose",
-    category: "Music Video",
-    year: 2026,
-    runtime: "03:42",
-    role: "Director · DP",
-    summary:
-      "A single-take descent through a sleeping city, lit entirely by sodium streetlight and a handheld tungsten practical.",
-    grade: ["#5b1a1a", "#d08a4a"],
-    aspect: "wide",
-    featured: true,
+    slug: "strive",
+    title: "Strive",
+    type: "Promotional Film",
+    description:
+      "Collaborating with Strive, a distinguished local name in barber and tattoo artistry, was a thrilling opportunity. Together we crafted a captivating promotional video, meticulously highlighting the essence of their brand and showcasing the passion and dedication behind each cut and stroke of ink.",
   },
   {
-    slug: "salt-and-stone",
-    title: "Salt & Stone",
-    client: "Maison Oriel",
-    category: "Commercial",
-    year: 2026,
-    runtime: "01:00",
-    role: "Director · Editor",
-    summary:
-      "A slow, tactile film for a luxury skincare house — mineral textures, cold coastline light and quiet hands.",
-    grade: ["#1d2a33", "#9fb3b8"],
-    aspect: "tall",
-    featured: true,
+    slug: "talk-hub",
+    title: "Talk Hub",
+    type: "Charity Montage",
+    description:
+      "Experience the growing community of Talk Hub, a men's mental health charity dedicated to supporting mental well-being through physical activity. This short montage captures the spirit of their Friday night football sessions.",
   },
   {
-    slug: "amara-and-kofi",
-    title: "Amara & Kofi",
-    client: "Private",
-    category: "Wedding",
-    year: 2025,
-    runtime: "08:15",
-    role: "Cinematographer",
-    summary:
-      "Three days in Accra told like a family heirloom — golden hour vows, drum circles and a midnight first dance.",
-    grade: ["#3b2a14", "#e6c083"],
-    aspect: "square",
-    featured: true,
+    slug: "workplace-mindfulness",
+    title: "Workplace Mindfulness",
+    type: "Webinar Repurposing",
+    description:
+      "Turning long-form webinar recordings into short, engaging content for social media — making a considered subject land with prospects and helping the brand grow faster.",
   },
   {
-    slug: "the-last-ferryman",
-    title: "The Last Ferryman",
-    client: "Independent",
-    category: "Documentary",
-    year: 2025,
-    runtime: "22:30",
-    role: "Director · DP · Editor",
-    summary:
-      "A portrait of the final operator of a hand-drawn river ferry, shot over four seasons on a single prime lens.",
-    grade: ["#1a2419", "#8a9a6b"],
-    aspect: "wide",
-  },
-  {
-    slug: "afterglow-festival",
-    title: "Afterglow '25",
-    client: "Afterglow Festival",
-    category: "Event",
-    year: 2025,
-    runtime: "02:10",
-    role: "Director · Aerial",
-    summary:
-      "Recap film for a 40,000-person desert festival — FPV passes, strobe-synced edits and a sunrise closing set.",
-    grade: ["#2a1340", "#e0527a"],
-    aspect: "tall",
-  },
-  {
-    slug: "north-of-quiet",
-    title: "North of Quiet",
-    client: "Halden Outdoor",
-    category: "Commercial",
-    year: 2025,
-    runtime: "00:45",
-    role: "DP",
-    summary:
-      "Brand spot for a technical outerwear label, filmed at -18°C across the fjords of northern Norway.",
-    grade: ["#101c2c", "#c8d6e5"],
-    aspect: "wide",
-  },
-  {
-    slug: "gold-teeth",
-    title: "Gold Teeth",
-    client: "Dre Laurent",
-    category: "Music Video",
-    year: 2024,
-    runtime: "04:05",
-    role: "Director",
-    summary:
-      "An anamorphic, candle-lit chamber piece — one room, one performer and forty-two practical flames.",
-    grade: ["#2b1a08", "#f2b441"],
-    aspect: "square",
-  },
-  {
-    slug: "hands-that-build",
-    title: "Hands That Build",
-    client: "Craft Council",
-    category: "Documentary",
-    year: 2024,
-    runtime: "12:40",
-    role: "Director · DP",
-    summary:
-      "Five makers, five workshops. A meditative short about labour, patience and the sound of tools.",
-    grade: ["#2a211b", "#b08968"],
-    aspect: "tall",
-  },
-  {
-    slug: "lena-and-theo",
-    title: "Léna & Théo",
-    client: "Private",
-    category: "Wedding",
-    year: 2024,
-    runtime: "06:30",
-    role: "Cinematographer",
-    summary:
-      "An intimate elopement in the Provençal hills, shot almost entirely on 16mm with a single wireless mic.",
-    grade: ["#3a2a2a", "#e8c4b0"],
-    aspect: "wide",
+    slug: "optimal-boxing",
+    title: "Optimal Boxing & Fitness",
+    type: "Social Media Content",
+    description:
+      "An ongoing partnership capturing training, coaching and community at Optimal Boxing & Fitness — consistent content built for their social channels.",
   },
 ];
-
-export const featuredProjects = projects.filter((p) => p.featured);

@@ -1,46 +1,43 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-
-const socials = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "Vimeo", href: "https://vimeo.com" },
-  { label: "YouTube", href: "https://youtube.com" },
-];
+import { contactLinks, nav, site } from "@/lib/site";
 
 export function SiteFooter() {
-  return (
-    <footer className="border-t border-line px-5 pb-8 pt-20 md:px-10 md:pt-28">
-      <Link href="/contact" className="group block">
-        <p className="text-[10px] uppercase tracking-[0.35em] text-muted">Have a story worth telling?</p>
-        <p className="mt-4 flex items-end gap-4 font-serif text-[clamp(3rem,11vw,10rem)] leading-[0.85] tracking-tight">
-          <span>
-            {"Let's roll "}
-            <em className="text-accent transition-colors duration-700 group-hover:text-foreground">camera</em>
-          </span>
-          <ArrowUpRight
-            aria-hidden
-            className="mb-[0.12em] size-[0.6em] shrink-0 stroke-[0.8] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:translate-x-2"
-          />
-        </p>
-      </Link>
+  const links = contactLinks();
 
-      <div className="mt-20 flex flex-col gap-6 border-t border-line pt-6 text-xs uppercase tracking-[0.2em] text-muted md:flex-row md:items-center md:justify-between">
-        <p>{`© ${new Date().getFullYear()} AJA Visions`}</p>
-        <ul className="flex gap-6">
-          {socials.map((s) => (
-            <li key={s.label}>
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-foreground"
-              >
-                {s.label}
-              </a>
-            </li>
+  return (
+    <footer className="border-t border-line">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 px-6 py-16 md:px-12">
+        <p aria-hidden className="text-7xl font-extralight tracking-tight md:text-9xl">
+          AJA
+        </p>
+
+        <div className="flex flex-wrap justify-center gap-4">
+          {links.map((l) => (
+            <a key={l.label} href={l.href} className="btn-outline" target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+              {l.label}
+            </a>
           ))}
-        </ul>
-        <p>Shot with intent. Cut with care.</p>
+          <Link href="/contact" className="btn-outline">
+            Get in touch
+          </Link>
+        </div>
+
+        <div className="flex w-full flex-col items-center justify-between gap-4 border-t border-line pt-8 text-sm text-muted md:flex-row">
+          <p>
+            &copy; {new Date().getFullYear()} {site.name} &middot; {site.owner}
+          </p>
+          <nav aria-label="Footer">
+            <ul className="flex gap-6">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="transition-colors hover:text-foreground">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
     </footer>
   );

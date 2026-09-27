@@ -1,13 +1,15 @@
 import { Hero } from "@/components/home/hero";
-import { SelectedWork } from "@/components/home/selected-work";
-import { Craft } from "@/components/home/craft";
+import { Intro } from "@/components/home/intro";
+import { Services } from "@/components/home/services";
+import { Testimonials } from "@/components/home/testimonials";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <SelectedWork />
-      <Craft />
+      <Intro />
+      <Services />
+      <Testimonials />
     </>
   );
 }

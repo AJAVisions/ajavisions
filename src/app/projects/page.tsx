@@ -1,27 +1,33 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { ProjectGallery } from "@/components/projects/project-gallery";
+import Link from "next/link";
 import { projects } from "@/lib/projects";
+import { ProjectRow } from "@/components/projects/project-row";
 
 export const metadata: Metadata = {
-  title: "Work",
-  description: "Music videos, commercials, weddings, documentaries and events filmed by AJA Visions.",
+  title: "Projects",
+  description: "Promotional films, social content and video campaigns by AJA Visions.",
 };
 
 export default function ProjectsPage() {
   return (
-    <div className="px-5 pb-24 pt-36 md:px-10 md:pt-44">
-      <header className="flex flex-col gap-8 border-b border-line pb-10 md:flex-row md:items-end md:justify-between">
-        <h1 className="font-serif text-[clamp(4rem,12vw,11rem)] leading-[0.85] tracking-[-0.02em] animate-rise">
-          The <em className="text-accent">work</em>
-        </h1>
-        <p className="max-w-sm text-sm leading-relaxed text-muted animate-rise [animation-delay:200ms]">
-          {`${projects.length} films across music, brands, love stories and real lives. Select any frame to play.`}
+    <div className="mx-auto max-w-7xl px-6 pt-36 md:px-12 md:pt-44">
+      <header className="flex flex-col items-center gap-6 pb-16 text-center">
+        <h1 className="text-5xl font-extralight tracking-tight md:text-7xl">Projects</h1>
+        <p className="max-w-xl text-lg text-muted text-pretty">
+          A selection of work for local businesses, charities and brands.
         </p>
       </header>
-      <Suspense>
-        <ProjectGallery projects={projects} />
-      </Suspense>
+
+      {projects.map((p, i) => (
+        <ProjectRow key={p.slug} project={p} index={i} />
+      ))}
+
+      <section className="flex flex-col items-center gap-8 border-t border-line py-24 text-center">
+        <h2 className="text-3xl text-balance md:text-4xl">Want your business here next?</h2>
+        <Link href="/contact" className="btn-outline">
+          Start a project
+        </Link>
+      </section>
     </div>
   );
 }
