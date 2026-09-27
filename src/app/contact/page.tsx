@@ -24,10 +24,10 @@ export default function ContactPage() {
     <section className="container-x pb-24 pt-32 md:pb-36 md:pt-44">
       <p className="label-mono animate-fade text-foreground">{"Now booking new projects"}</p>
       <h1 className="mt-6 max-w-5xl text-[clamp(3rem,9vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.06em]">
-        <span className="block overflow-hidden pb-[0.06em]">
+        <span className="-mb-[0.14em] block overflow-hidden pb-[0.2em]">
           <span className="block animate-rise [animation-delay:100ms]">{"Let's make"}</span>
         </span>
-        <span className="block overflow-hidden pb-[0.06em]">
+        <span className="-mb-[0.14em] block overflow-hidden pb-[0.2em]">
           <span className="block animate-rise [animation-delay:220ms]">
             something good.
           </span>
