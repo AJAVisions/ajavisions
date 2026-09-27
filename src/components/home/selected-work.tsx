@@ -7,7 +7,7 @@ export function SelectedWork() {
     <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 pt-24 md:pt-36">
       <Reveal className="container-x mb-12 grid gap-10 md:mb-16 md:grid-cols-12 md:items-end md:gap-8">
         <div className="md:col-span-6">
-          <SectionLabel index="02">My work</SectionLabel>
+          <SectionLabel index="01">My work</SectionLabel>
           <h2 id="work-heading" className="mt-6 text-4xl font-medium tracking-[-0.04em] md:text-6xl">
             {"Brands I've helped grow"}
           </h2>

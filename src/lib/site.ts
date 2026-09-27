@@ -25,8 +25,8 @@ export const services = [
     description: "Regular reels and TikToks filmed at your business. I come in, film, and send back clips that are ready to post.",
   },
   {
-    title: "Monthly Packages",
-    description: "One shoot a month, a batch of videos every time. Your feed stays busy without you having to think about it.",
+    title: "Event Coverage",
+    description: "Launches, sports, conferences, club nights and more. I cover every kind of event except weddings, and turn the day into clips you can keep posting.",
   },
   {
     title: "Brand Films",

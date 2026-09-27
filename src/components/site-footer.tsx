@@ -35,7 +35,7 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <p className="text-lg font-medium tracking-tight">{site.name}</p>
           <p className="mt-2 max-w-xs text-base leading-relaxed text-muted">
-            {`I'm ${site.owner.split(" ")[0]}. I film and edit videos for people who want to be seen. Based in the ${site.location} and happy to travel.`}
+            {`I'm ${site.owner.split(" ")[0]}. I run a video production company that helps brands grow online. Based in the ${site.location} and happy to travel.`}
           </p>
         </div>
 
