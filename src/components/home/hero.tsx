@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LocalTime } from "@/components/home/local-time";
@@ -5,7 +6,7 @@ import { site } from "@/lib/site";
 
 function Line({ children, delay, className = "" }: { children: React.ReactNode; delay: number; className?: string }) {
   return (
-    <span className="block overflow-hidden pb-[0.06em]">
+    <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
       <span className={`block animate-rise ${className}`} style={{ animationDelay: `${delay}ms` }}>
         {children}
       </span>
@@ -38,42 +39,50 @@ export function Hero() {
           </div>
         </dl>
 
-        <div className="py-16">
-          <h1 className="text-[clamp(3.25rem,12.5vw,13.5rem)] font-medium leading-[0.86] tracking-[-0.065em]">
-            <Line delay={150}>Get seen.</Line>
-            <Line delay={300} className="flex flex-wrap items-baseline gap-x-[0.25em]">
-              <span className="text-muted">Get</span>
-              <span>growing.</span>
-            </Line>
-          </h1>
-        </div>
+        <div className="grid gap-12 pt-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:pt-12">
+          <div className="flex flex-col gap-10">
+            <h1 className="text-[clamp(3rem,13vw,6.5rem)] font-medium leading-[0.92] tracking-[-0.055em] lg:text-[clamp(5rem,7.2vw,9.5rem)]">
+              <Line delay={150}>Videos people</Line>
+              <Line delay={300} className="text-muted">
+                stop for.
+              </Line>
+            </h1>
 
-        <div className="flex animate-fade flex-col gap-10 md:flex-row md:items-end md:justify-between [animation-delay:700ms]">
-          <p className="max-w-md text-pretty text-lg leading-relaxed text-muted md:text-xl">
-            {"Hey, I'm "}
-            <span className="text-foreground">{site.owner.split(" ")[0]}</span>
-            {". I film social content for local businesses and brands, the kind people stop scrolling for. More eyes on your page, more people through your door."}
-          </p>
+            <div className="flex animate-fade flex-col gap-8 [animation-delay:700ms]">
+              <p className="max-w-md text-pretty text-lg leading-relaxed text-muted md:text-xl">
+                {"Hey, I'm "}
+                <span className="text-foreground">{site.owner.split(" ")[0]}</span>
+                {". I film social content for local businesses and brands. More eyes on your page, more people through your door."}
+              </p>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Link href="/#work" className="btn btn-solid">
-              See my work <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link href="/contact" className="btn btn-ghost">
-              Say hello
-            </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/#work" className="btn btn-solid">
+                  See my work <ArrowRight className="size-4" aria-hidden />
+                </Link>
+                <Link href="/contact" className="btn btn-ghost">
+                  Say hello
+                </Link>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div
-        aria-hidden
-        className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex"
-      >
-        <span className="label-mono">Scroll</span>
-        <span className="relative h-12 w-px overflow-hidden bg-line">
-          <span className="absolute inset-0 animate-scroll-line bg-foreground" />
-        </span>
+          <figure className="w-full animate-fade [animation-delay:450ms] lg:ml-auto lg:max-w-[min(100%,calc(54svh*0.8))]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-line">
+              <Image
+                src="/images/aidan.jpg"
+                alt={`${site.owner} filming with a cinema camera on his shoulder`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-[50%_30%]"
+              />
+            </div>
+            <figcaption className="mt-3 flex items-center justify-between">
+              <span className="label-mono">{site.owner}</span>
+              <span className="label-mono">On set</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
