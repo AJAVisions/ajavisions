@@ -27,17 +27,10 @@ export const site = {
   },
 };
 
-export const proof = [
-  { value: "10k+", label: "Followers grown for FBA Charlotte in a year" },
-  { value: "Millions", label: "Of views generated across client accounts" },
-  { value: "5.0", label: "Rating from 11 Google reviews" },
-  { value: "1 week", label: "To your first finished videos" },
-];
-
 export const faqs = [
   {
     q: "How much does it cost?",
-    a: "Monthly social content starts from £300 a month. Events and brand films are priced per project, based on how long I'm filming and how many videos you need. You'll always get a clear quote before anything is booked.",
+    a: "Packages start from £300 a month. The final price depends on how much filming and how many videos you need, and you'll always get a clear quote before anything is booked.",
   },
   {
     q: "How quickly will I get my videos?",

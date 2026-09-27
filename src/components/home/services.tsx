@@ -20,7 +20,7 @@ export function Services() {
           {services.map((s, i) => (
             <li
               key={s.title}
-              className="group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-500 hover:border-foreground/60 md:p-8"
+              className="group flex flex-col rounded-2xl border border-line bg-surface p-6 hover-glow md:p-8"
             >
               <span className="flex size-10 items-center justify-center rounded-full bg-foreground font-mono text-sm font-medium text-background">
                 {String(i + 1).padStart(2, "0")}

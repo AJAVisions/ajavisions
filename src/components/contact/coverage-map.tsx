@@ -13,7 +13,7 @@ export function CoverageMap() {
   const { region, radiusMiles, places } = site.coverage;
 
   return (
-    <section aria-labelledby="coverage-heading" className="overflow-hidden rounded-2xl border border-line bg-surface">
+    <section aria-labelledby="coverage-heading" className="hover-glow overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="relative isolate h-72 md:h-96">
         <Map />
       </div>

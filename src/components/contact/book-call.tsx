@@ -8,7 +8,7 @@ export function BookCall() {
     <section
       id="book"
       aria-labelledby="book-heading"
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-surface"
+      className="scroll-mt-24 hover-glow overflow-hidden rounded-2xl border border-line bg-surface"
     >
       <div className="flex flex-col gap-2 border-b border-line p-6 md:p-8">
         <div className="flex items-center gap-3">

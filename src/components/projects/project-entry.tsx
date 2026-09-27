@@ -22,6 +22,17 @@ export function ProjectEntry({ project }: { project: Project; index?: number }) 
               </h2>
             </div>
             <p className="text-pretty leading-relaxed text-muted">{project.description}</p>
+            {project.results && (
+              <dl className="grid grid-cols-2 gap-3">
+                {project.results.map((r) => (
+                  <div key={r.label} className="hover-glow rounded-2xl border border-line bg-surface p-5">
+                    <dt className="sr-only">{r.label}</dt>
+                    <dd className="text-3xl font-medium leading-none tracking-[-0.04em] md:text-4xl">{r.value}</dd>
+                    <dd className="mt-2 text-sm text-foreground/85">{r.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <dl className="grid grid-cols-2 gap-6 border-t border-line pt-6">
               <div>
                 <dt className="label-mono mb-2">Made for</dt>

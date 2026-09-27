@@ -127,7 +127,11 @@
   transition:
     background-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
     color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
-    border-color 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    border-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  &:hover {
+    box-shadow: 0 0 0 5px rgb(255 255 255 / 0.14);
+  }
   & svg {
     transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
   }
@@ -137,6 +141,21 @@
   &:disabled {
     opacity: 0.5;
     pointer-events: none;
+  }
+}
+
+@utility hover-glow {
+  transition:
+    border-color 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    background-color 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    translate 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  &:hover {
+    border-color: rgb(255 255 255 / 0.75);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.75),
+      0 0 40px -8px rgb(255 255 255 / 0.22);
+    translate: 0 -2px;
   }
 }
 
@@ -154,6 +173,20 @@
   &:hover {
     border-color: var(--color-foreground);
   }
+}
+
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    content-visibility 0.5s allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

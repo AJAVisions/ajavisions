@@ -6,6 +6,8 @@ export type Project = {
   year: string;
   description: string;
   deliverables: string[];
+  /** Optional headline results shown with the project. */
+  results?: { value: string; label: string }[];
   /** Add an .mp4 path (e.g. "/videos/strive.mp4") or a YouTube/Vimeo embed URL to replace the placeholder. */
   videoUrl?: string;
   /** Optional poster image shown before the video plays. */
@@ -13,6 +15,20 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "fba-charlotte",
+    title: "FBA Charlotte",
+    client: "FBA Charlotte",
+    type: "Social Growth",
+    year: "Ongoing",
+    description:
+      "Over the past year I've been filming, editing and planning content for FBA Charlotte, from hooks to posting schedules. Consistent, well-made videos grew the account by over 10,000 followers and brought in millions of views.",
+    deliverables: ["Content planning", "Filming & editing", "Growth strategy"],
+    results: [
+      { value: "10k+", label: "New followers in a year" },
+      { value: "Millions", label: "Of views" },
+    ],
+  },
   {
     slug: "optimal-boxing",
     title: "Optimal Boxing",

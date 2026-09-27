@@ -21,7 +21,7 @@ export function Testimonials() {
           <h2 id="testimonials-heading" className="sr-only">
             Testimonials
           </h2>
-          <div className="mt-8 inline-flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5">
+          <div className="mt-8 inline-flex flex-col gap-2 hover-glow rounded-2xl border border-line bg-surface p-5">
             <p className="flex items-center gap-1" aria-hidden>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="size-4 fill-foreground text-foreground" />
