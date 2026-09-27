@@ -1,19 +1,17 @@
-import { ButtonLink } from "@/common/button";
-import { Heading } from "@/common/heading";
-import { Section } from "@/common/layout";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <Section className="flex h-[calc(100vh-var(--header-height))] flex-col justify-center">
-      <Heading
-        subtitle="The page you're trying to access does not exist."
-        tag="404"
-      >
-        <h2>Page not found</h2>
-      </Heading>
-      <ButtonLink href="/" intent="primary">
-        Go back to Homepage
-      </ButtonLink>
-    </Section>
+    <section className="container-x flex min-h-[80dvh] flex-col justify-center pt-24">
+      <p className="label-mono">{"Hmm, I can't find that page"}</p>
+      <h1 className="mt-6 text-[clamp(5rem,22vw,20rem)] font-medium leading-[0.8] tracking-[-0.07em] text-muted">
+        404
+      </h1>
+      <p className="mt-8 max-w-md text-lg text-muted">{"Looks like this one didn't make the final cut. Let's get you back on track."}</p>
+      <Link href="/" className="btn btn-solid mt-10 self-start">
+        <ArrowLeft className="size-4" aria-hidden /> Back to home
+      </Link>
+    </section>
   );
 }

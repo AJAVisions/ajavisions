@@ -1,62 +1,341 @@
 @import "tailwindcss";
 
-@config '../../tailwind.config.ts';
+@theme inline {
+  --color-background: #000000;
+  --color-surface: #0a0a0a;
+  --color-foreground: #f5f5f5;
+  --color-muted: #d4d4d4;
+  --color-line: rgb(255 255 255 / 0.28);
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--gray-200, currentColor);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-rise: rise 1.2s cubic-bezier(0.19, 1, 0.22, 1) both;
+  --animate-fade: fade 1.2s cubic-bezier(0.19, 1, 0.22, 1) both;
+  --animate-sweep: sweep 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-blink: blink 1.6s steps(2, jump-none) infinite;
+  --animate-scroll-line: scroll-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(110%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes sweep {
+    from {
+      transform: translateX(-120%);
+    }
+    to {
+      transform: translateX(120%);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes scroll-line {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
   }
 }
 
-:root {
-  --header-height: 64px;
-
-  text-rendering: geometricprecision;
-  -webkit-text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-background);
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-foreground font-sans antialiased;
+  }
+  ::selection {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 4px;
+  }
 }
 
-:root:not(html.dark) {
-  /* colors */
-  color: var(--text-primary);
-  background-color: var(--surface-primary);
+@utility container-x {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
 }
 
-:root:not(html.dark) ::selection {
-  background-color: var(--accent-200);
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
-:root:not(html.dark) *:focus-visible {
-  outline-color: var(--accent-300);
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding-inline: 1.75rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition:
+    background-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    border-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  &:hover {
+    box-shadow: 0 0 0 5px rgb(255 255 255 / 0.14);
+  }
+  & svg {
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  &:hover svg {
+    transform: translateX(3px);
+  }
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
 }
 
-:root {
-  color: var(--dark-text-primary);
-  background-color: var(--dark-surface-primary);
+@utility hover-glow {
+  transition:
+    border-color 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    background-color 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    translate 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  &:hover {
+    border-color: rgb(255 255 255 / 0.75);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.75),
+      0 0 40px -8px rgb(255 255 255 / 0.22);
+    translate: 0 -2px;
+  }
 }
 
-:root ::selection {
-  background-color: var(--accent-950);
+@utility btn-solid {
+  background: var(--color-foreground);
+  color: var(--color-background);
+  &:hover {
+    background: #ffffff;
+  }
 }
 
-:root *:focus-visible {
-  outline-color: var(--accent-400);
+@utility btn-ghost {
+  border: 1px solid var(--color-line);
+  color: var(--color-foreground);
+  &:hover {
+    border-color: var(--color-foreground);
+  }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    content-visibility 0.5s allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+
+.coverage-map .leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.1) brightness(0.9);
+}
+.coverage-map .leaflet-bar {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: none;
+}
+.coverage-map .leaflet-bar a {
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  background: rgba(10, 10, 10, 0.8);
+  color: #f5f5f5;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease;
+}
+.coverage-map .leaflet-bar a:hover,
+.coverage-map .leaflet-bar a:focus-visible {
+  background: rgba(40, 40, 40, 0.95);
+  color: #fff;
+}
+.coverage-map .leaflet-bar a.leaflet-disabled {
+  background: rgba(10, 10, 10, 0.8);
+  color: rgba(255, 255, 255, 0.3);
+}
+.coverage-map .leaflet-control-attribution {
+  background: rgba(10, 10, 10, 0.7);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 9px;
+  line-height: 1.4;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.coverage-map .leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.map-home {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.map-home-dot {
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #0a0a0a, 0 0 18px 4px rgba(255, 255, 255, 0.55);
+}
+.map-home-label {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.map-home-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  animation: map-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.map-home-ring--late {
+  animation-delay: 1.2s;
+}
+@keyframes map-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+
+.map-town {
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.6);
+}
+.is-revealed .map-town {
+  animation: map-town-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.map-town-dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.9);
+}
+.map-town-label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.map-town-label--left {
+  left: auto;
+  right: 14px;
+}
+@keyframes map-town-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-town {
+    opacity: 1;
+    transform: none;
+  }
+  .map-home-ring {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
