@@ -1,21 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Lexend } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { AmbientField } from "@/components/ambient-field";
 import "./globals.css";
 
-const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   title: {
-    default: "AJA Visions — Video Content for Businesses",
+    default: "AJA Visions — Videographer & Editor",
     template: "%s — AJA Visions",
   },
   description:
-    "AJA Visions by Aidan Anderson helps businesses plan, produce and manage engaging video content that grows their social media and drives sales.",
+    "AJA Visions by Aidan Anderson — promotional films, social content and video strategy for businesses that want to be seen.",
   openGraph: {
-    title: "AJA Visions — Video Content for Businesses",
-    description: "Maximise your video content. Boost social media. Drive sales.",
+    title: "AJA Visions — Videographer & Editor",
+    description: "Promotional films, social content and video strategy for businesses that want to be seen.",
     type: "website",
   },
 };
@@ -27,10 +29,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={lexend.variable}>
-      <body className="flex min-h-dvh flex-col">
+    <html lang="en-GB" className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="relative flex min-h-dvh flex-col">
+        <AmbientField />
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main className="relative flex-1">{children}</main>
         <SiteFooter />
       </body>
     </html>

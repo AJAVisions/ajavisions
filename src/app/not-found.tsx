@@ -1,13 +1,17 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70dvh] flex-col items-center justify-center gap-8 px-6 pt-20 text-center">
-      <h1 className="text-7xl font-extralight md:text-9xl">404</h1>
-      <p className="text-lg text-muted">{"This page doesn't exist."}</p>
-      <Link href="/" className="btn-outline">
-        Back to home
+    <section className="container-x flex min-h-[80dvh] flex-col justify-center pt-24">
+      <p className="label-mono">Error 404 — Scene missing</p>
+      <h1 className="mt-6 text-[clamp(5rem,22vw,20rem)] font-medium leading-[0.8] tracking-[-0.07em] text-outline">
+        404
+      </h1>
+      <p className="mt-8 max-w-md text-lg text-muted">This page ended up on the cutting room floor.</p>
+      <Link href="/" className="btn btn-solid mt-10 self-start">
+        <ArrowLeft className="size-4" aria-hidden /> Back to home
       </Link>
-    </div>
+    </section>
   );
 }

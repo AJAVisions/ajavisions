@@ -1,42 +1,35 @@
-const services = [
-  {
-    title: "Strategic Content Planning",
-    body: "We map out videos that fit your brand, your audience and your goals — so every post has a purpose.",
-  },
-  {
-    title: "Video Production",
-    body: "Filming and editing polished, scroll-stopping content, from promo films to short-form social clips.",
-  },
-  {
-    title: "Social Media Management",
-    body: "Consistent posting across your channels, taking the pressure of a content schedule off your plate.",
-  },
-  {
-    title: "Targeted Video Ads",
-    body: "We design and run video ads tailored to your audience, ensuring better targeting and higher ROI.",
-  },
-];
+import { Reveal, SectionLabel } from "@/components/reveal";
+import { services } from "@/lib/site";
 
 export function Services() {
   return (
-    <section aria-labelledby="services-title" className="border-t border-line">
-      <div className="mx-auto max-w-7xl px-6 py-24 md:px-12">
-        <h2 id="services-title" className="text-center text-3xl font-normal md:text-4xl">
-          How We Help
+    <section aria-labelledby="services-heading" className="container-x py-24 md:py-36">
+      <Reveal className="mb-12 md:mb-16">
+        <SectionLabel index="03">Services</SectionLabel>
+        <h2
+          id="services-heading"
+          className="mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.04em] md:text-6xl"
+        >
+          Everything you need to show up on camera.
         </h2>
-        <ol className="mt-16 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s, i) => (
-            <li key={s.title} className="flex flex-col gap-4 bg-background p-8">
-              <span className="text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="text-xl font-normal">{s.title}</h3>
-              <p className="leading-relaxed text-muted">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-16 text-center text-xl font-normal md:text-2xl">
-          {"We're here to make your content work harder for you."}
-        </p>
-      </div>
+      </Reveal>
+
+      <ol className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s, i) => (
+          <li key={s.title} className="border-b border-r border-line">
+            <Reveal delay={i * 90} className="group flex h-full min-h-72 flex-col justify-between gap-12 p-6 md:p-8">
+              <span className="label-mono flex items-center justify-between">
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <span className="size-1.5 rounded-full bg-line transition-colors duration-500 group-hover:bg-foreground" />
+              </span>
+              <div>
+                <h3 className="text-2xl font-medium tracking-[-0.03em]">{s.title}</h3>
+                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted">{s.description}</p>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

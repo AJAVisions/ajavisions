@@ -2,31 +2,57 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { nav, site } from "@/lib/site";
+import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { nav } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-12">
-        <Link href="/" className="text-xl font-normal tracking-tight md:text-2xl" onClick={() => setOpen(false)}>
-          {site.name}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+        scrolled || open ? "border-b border-line bg-black/70 backdrop-blur-xl" : "border-b border-transparent"
+      }`}
+    >
+      <div className="container-x flex h-16 items-center justify-between">
+        <Link href="/" className="group flex items-center gap-2.5 text-sm font-medium tracking-tight">
+          <span className="relative flex size-2.5 items-center justify-center" aria-hidden>
+            <span className="absolute size-2.5 rounded-full bg-foreground/30 animate-blink" />
+            <span className="size-1.5 rounded-full bg-foreground" />
+          </span>
+          AJA Visions
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+        <nav aria-label="Primary" className="hidden md:block">
+          <ul className="flex items-center gap-1 rounded-full border border-line bg-black/40 p-1 backdrop-blur">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="text-[15px] font-normal underline-offset-8 decoration-1 transition-opacity hover:opacity-70 aria-[current=page]:underline"
+                  className={`block rounded-full px-4 py-1.5 text-sm transition-colors duration-300 ${
+                    isActive(item.href) ? "bg-foreground text-background" : "text-muted hover:text-foreground"
+                  }`}
                 >
                   {item.label}
                 </Link>
@@ -34,37 +60,52 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
+
+        <Link href="/contact" className="btn btn-ghost hidden h-9 px-4 text-xs md:inline-flex">
+          Start a project
+          <ArrowUpRight className="size-3.5" aria-hidden />
+        </Link>
 
         <button
           type="button"
-          className="md:hidden"
+          onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
+          aria-controls="mobile-menu"
+          className="label-mono flex h-9 items-center gap-2 text-foreground md:hidden"
         >
-          {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          {open ? "Close" : "Menu"}
+          <span className="flex w-4 flex-col gap-1" aria-hidden>
+            <span className={`h-px bg-foreground transition-transform ${open ? "translate-y-[2.5px] rotate-45" : ""}`} />
+            <span className={`h-px bg-foreground transition-transform ${open ? "-translate-y-[2.5px] -rotate-45" : ""}`} />
+          </span>
         </button>
       </div>
 
-      {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="h-dvh border-t border-line bg-background md:hidden">
-          <ul className="flex flex-col items-center gap-8 pt-16">
-            {nav.map((item) => (
-              <li key={item.href}>
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="container-x h-[calc(100dvh-4rem)] border-t border-line pb-10 pt-8 md:hidden"
+      >
+        <nav aria-label="Mobile" className="flex h-full flex-col justify-between">
+          <ul className="flex flex-col">
+            {nav.map((item, i) => (
+              <li key={item.href} className="border-b border-line">
                 <Link
                   href={item.href}
-                  onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="text-3xl underline-offset-8 decoration-1 aria-[current=page]:underline"
+                  className="flex items-baseline justify-between py-5 text-5xl font-medium tracking-tighter"
                 >
-                  {item.label}
+                  <span className={isActive(item.href) ? "" : "text-muted"}>{item.label}</span>
+                  <span className="label-mono">0{i + 1}</span>
                 </Link>
               </li>
             ))}
           </ul>
+          <Link href="/contact" className="btn btn-solid w-full">
+            Start a project <ArrowUpRight className="size-4" aria-hidden />
+          </Link>
         </nav>
-      )}
+      </div>
     </header>
   );
 }

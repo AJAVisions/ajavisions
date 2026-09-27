@@ -1,21 +1,96 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
+import { LocalTime } from "@/components/home/local-time";
+import { contactLinks, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell AJA Visions about your business and the video content you need.",
+  description: "Tell AJA Visions about your project — promotional films, social content and video strategy.",
 };
 
+const steps = [
+  { title: "Enquire", text: "Tell me about your business and what you want to achieve." },
+  { title: "Discovery call", text: "A quick chat to shape the idea, timeline and budget." },
+  { title: "Shoot & edit", text: "Planned, filmed and cut — with a round of revisions built in." },
+];
+
 export default function ContactPage() {
+  const links = contactLinks();
+
   return (
-    <div className="mx-auto max-w-2xl px-6 pb-24 pt-36 md:pt-44">
-      <header className="flex flex-col items-center gap-6 pb-14 text-center">
-        <h1 className="text-5xl font-extralight tracking-tight md:text-7xl">Contact</h1>
-        <p className="max-w-lg text-lg text-muted text-pretty">
-          {"Tell us about your business and what you'd like to create. We'll get back to you within two working days."}
-        </p>
-      </header>
-      <ContactForm />
-    </div>
+    <section className="container-x pb-24 pt-32 md:pb-36 md:pt-44">
+      <p className="label-mono animate-fade">Contact — Open for enquiries</p>
+      <h1 className="mt-6 max-w-5xl text-[clamp(3rem,9vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.06em]">
+        <span className="block overflow-hidden pb-[0.06em]">
+          <span className="block animate-rise [animation-delay:100ms]">{"Let's make"}</span>
+        </span>
+        <span className="block overflow-hidden pb-[0.06em]">
+          <span className="block animate-rise [animation-delay:220ms]">
+            <span className="text-outline">something</span> good.
+          </span>
+        </span>
+      </h1>
+
+      <div className="mt-16 grid gap-16 border-t border-line pt-10 md:mt-24 md:grid-cols-12 md:gap-8">
+        <aside className="flex animate-fade flex-col gap-12 [animation-delay:500ms] md:col-span-4">
+          <dl className="grid grid-cols-2 gap-6">
+            <div>
+              <dt className="label-mono mb-2">Response</dt>
+              <dd className="text-sm">Within 48 hours</dd>
+            </div>
+            <div>
+              <dt className="label-mono mb-2">Local time</dt>
+              <dd className="text-sm">
+                <LocalTime />
+              </dd>
+            </div>
+            <div>
+              <dt className="label-mono mb-2">Based in</dt>
+              <dd className="text-sm">{site.location}</dd>
+            </div>
+            <div>
+              <dt className="label-mono mb-2">Travel</dt>
+              <dd className="text-sm">Available worldwide</dd>
+            </div>
+          </dl>
+
+          <div>
+            <p className="label-mono mb-5">How it works</p>
+            <ol className="flex flex-col">
+              {steps.map((s, i) => (
+                <li key={s.title} className="flex gap-5 border-t border-line py-5">
+                  <span className="label-mono pt-1 text-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <p className="font-medium tracking-tight">{s.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {links.length > 0 && (
+            <ul className="flex flex-col border-t border-line">
+              {links.map((l) => (
+                <li key={l.label} className="border-b border-line">
+                  <a href={l.href} className="group flex items-center justify-between py-4 text-sm">
+                    <span className="label-mono">{l.label}</span>
+                    <span className="flex items-center gap-2">
+                      {l.value}
+                      <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </aside>
+
+        <div className="animate-fade [animation-delay:650ms] md:col-span-7 md:col-start-6">
+          <ContactForm />
+        </div>
+      </div>
+    </section>
   );
 }

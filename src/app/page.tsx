@@ -1,5 +1,7 @@
 import { Hero } from "@/components/home/hero";
-import { Intro } from "@/components/home/intro";
+import { Marquee } from "@/components/home/marquee";
+import { Showreel } from "@/components/home/showreel";
+import { SelectedWork } from "@/components/home/selected-work";
 import { Services } from "@/components/home/services";
 import { Testimonials } from "@/components/home/testimonials";
 
@@ -7,7 +9,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Intro />
+      <Marquee />
+      <Showreel />
+      <SelectedWork />
       <Services />
       <Testimonials />
     </>
