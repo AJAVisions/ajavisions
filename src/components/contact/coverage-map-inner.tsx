@@ -9,6 +9,7 @@ import { site } from "@/lib/site";
 const METRES_PER_MILE = 1609.34;
 const START_ZOOM = 6;
 const END_ZOOM = 8;
+const MOBILE_END_ZOOM = 7.5;
 const RADIUS_DURATION_MS = 1600;
 const TOWN_STAGGER_MS = 110;
 
@@ -39,16 +40,17 @@ function RevealController({ circleRef }: { circleRef: React.RefObject<L.Circle |
     const fullRadius = radiusMiles * METRES_PER_MILE;
     const container = map.getContainer();
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const endZoom = container.clientWidth < 480 ? MOBILE_END_ZOOM : END_ZOOM;
     let frame = 0;
 
     const reveal = () => {
       container.classList.add("is-revealed");
       if (reduceMotion) {
-        map.setView(center, END_ZOOM, { animate: false });
+        map.setView(center, endZoom, { animate: false });
         circleRef.current?.setRadius(fullRadius);
         return;
       }
-      map.flyTo(center, END_ZOOM, { duration: 1.4 });
+      map.flyTo(center, endZoom, { duration: 1.4 });
       const start = performance.now();
       const tick = (now: number) => {
         const progress = Math.min((now - start) / RADIUS_DURATION_MS, 1);
@@ -88,6 +90,7 @@ export default function CoverageMapInner() {
       zoom={START_ZOOM}
       minZoom={5}
       maxZoom={12}
+      zoomSnap={0.5}
       scrollWheelZoom={false}
       attributionControl
       className="coverage-map size-full bg-surface"
