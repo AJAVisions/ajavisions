@@ -1,7 +1,7 @@
 export const site = {
   name: "AJA Visions",
   owner: "Aidan Anderson",
-  location: "United Kingdom",
+  location: "North West, UK",
   timezone: "Europe/London",
   /** Showreel — add an .mp4 path in /public (e.g. "/showreel.mp4") or a YouTube/Vimeo embed URL. */
   showreel: "",
@@ -9,10 +9,65 @@ export const site = {
   links: {
     email: "",
     phone: "",
-    instagram: "",
+    instagram: "https://www.instagram.com/aja.visions/",
     linkedin: "",
   },
+  instagramHandle: "@aja.visions",
+  /** Your Calendly scheduling link, e.g. "https://calendly.com/aja-visions/intro-call". */
+  calendly: "",
+  /** Link to your Google Business reviews page. */
+  googleReviews: "",
+  rating: { score: "5.0", count: 11 },
+  pricing: { monthlyFrom: "£300" },
+  coverage: {
+    region: "North West England",
+    center: [53.62, -2.62] as [number, number],
+    radiusMiles: 50,
+    places: ["Manchester", "Liverpool", "Preston", "Bolton", "Wigan", "Warrington", "Blackpool", "Chester"],
+  },
 };
+
+export const proof = [
+  { value: "10k+", label: "Followers grown for FBA Charlotte in a year" },
+  { value: "Millions", label: "Of views generated across client accounts" },
+  { value: "5.0", label: "Rating from 11 Google reviews" },
+  { value: "1 week", label: "To your first finished videos" },
+];
+
+export const faqs = [
+  {
+    q: "How much does it cost?",
+    a: "Monthly social content starts from £300 a month. Events and brand films are priced per project, based on how long I'm filming and how many videos you need. You'll always get a clear quote before anything is booked.",
+  },
+  {
+    q: "How quickly will I get my videos?",
+    a: "Depending on the size of the project, your videos are finished within the first week of working together.",
+  },
+  {
+    q: "What if I want changes?",
+    a: "Every project includes two rounds of revisions, so we can get the videos exactly how you want them before they go live.",
+  },
+  {
+    q: "Which areas do you cover?",
+    a: "I'm based in the North West and cover the whole region, including Manchester, Liverpool, Preston, Chester and surrounding areas. Further afield? Just ask.",
+  },
+  {
+    q: "Who owns the footage?",
+    a: "You do. Once the project is paid for, the finished videos are yours to post, advertise with and use on your website however you like.",
+  },
+  {
+    q: "Is the music licensed?",
+    a: "Yes. I only use properly licensed music or trending platform audio, so your videos won't get muted or taken down.",
+  },
+  {
+    q: "What do I need to prepare?",
+    a: "Not much. We'll plan the shoot together on our call. Just have an idea of what you want to promote, and I'll handle the rest, from shot list to hooks and captions.",
+  },
+  {
+    q: "Do you film weddings?",
+    a: "No. I focus on businesses and brands: events, launches, social content and promotional films.",
+  },
+];
 
 export const nav = [
   { href: "/", label: "Home" },

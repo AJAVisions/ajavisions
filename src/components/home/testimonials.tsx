@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { Reveal, SectionLabel } from "@/components/reveal";
+import { site } from "@/lib/site";
 import { testimonials } from "@/lib/testimonials";
 
 export function Testimonials() {
@@ -16,10 +17,24 @@ export function Testimonials() {
     <section aria-labelledby="testimonials-heading" className="border-y border-line bg-black/60 backdrop-blur-sm">
       <div className="container-x grid gap-12 py-24 md:grid-cols-12 md:py-36">
         <Reveal className="md:col-span-3">
-          <SectionLabel index="03">What people say</SectionLabel>
+          <SectionLabel index="05">What people say</SectionLabel>
           <h2 id="testimonials-heading" className="sr-only">
             Testimonials
           </h2>
+          <div className="mt-8 inline-flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5">
+            <p className="flex items-center gap-1" aria-hidden>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-4 fill-foreground text-foreground" />
+              ))}
+            </p>
+            <p className="text-3xl font-medium tracking-[-0.03em]">{site.rating.score}</p>
+            <p className="text-sm text-foreground/85">{`From ${site.rating.count} Google reviews`}</p>
+            {site.googleReviews && (
+              <a href={site.googleReviews} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline underline-offset-4">
+                Read them on Google
+              </a>
+            )}
+          </div>
         </Reveal>
 
         <div className="md:col-span-9">

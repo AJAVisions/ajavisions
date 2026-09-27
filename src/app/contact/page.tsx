@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
+import { BookCall } from "@/components/contact/book-call";
 import { ContactForm } from "@/components/contact/contact-form";
+import { CoverageMap } from "@/components/contact/coverage-map";
 import { LocalTime } from "@/components/home/local-time";
 import { contactLinks, site } from "@/lib/site";
 
@@ -47,7 +49,7 @@ export default function ContactPage() {
             </div>
             <div>
               <dt className="label-mono mb-2">Based in</dt>
-              <dd className="text-base">{site.location}</dd>
+              <dd className="text-base">North West, UK</dd>
             </div>
             <div>
               <dt className="label-mono mb-2">Travel</dt>
@@ -87,9 +89,16 @@ export default function ContactPage() {
           )}
         </aside>
 
-        <div className="animate-fade [animation-delay:650ms] md:col-span-7 md:col-start-6">
-          <ContactForm />
+        <div className="flex animate-fade flex-col gap-8 [animation-delay:650ms] md:col-span-7 md:col-start-6">
+          <div id="enquiry" className="scroll-mt-24">
+            <ContactForm />
+          </div>
+          <BookCall />
         </div>
+      </div>
+
+      <div className="mt-16 md:mt-24">
+        <CoverageMap />
       </div>
     </section>
   );
