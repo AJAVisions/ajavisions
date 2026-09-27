@@ -14,10 +14,10 @@ export const metadata: Metadata = {
     template: "%s — AJA Visions",
   },
   description:
-    "AJA Visions by Aidan Anderson — a video production company that helps brands grow online. Every kind of event covered, except weddings.",
+    "AJA Visions by Aidan Anderson — a video production company that helps brands grow online. From live events to monthly social content.",
   openGraph: {
     title: "AJA Visions — Video Production",
-    description: "A video production company that helps brands grow online. Every kind of event covered, except weddings.",
+    description: "A video production company that helps brands grow online. From live events to monthly social content.",
     type: "website",
   },
 };

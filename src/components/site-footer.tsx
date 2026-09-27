@@ -53,7 +53,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="md:col-span-3">
-          <p className="label-mono mb-4">Say hi</p>
+          <p className="label-mono mb-4">Work with me</p>
           <ul className="flex flex-col gap-2 text-base">
             {links.length ? (
               links.map((l) => (
@@ -66,7 +66,7 @@ export function SiteFooter() {
             ) : (
               <li>
                 <Link href="/contact" className="text-muted transition-colors hover:text-foreground">
-                  Send me a message
+                  Start your project
                 </Link>
               </li>
             )}
@@ -88,7 +88,9 @@ export function SiteFooter() {
         <p className="label-mono">
           {"©"} {new Date().getFullYear()} {site.name}
         </p>
-        <p className="label-mono">Thanks for stopping by</p>
+        <Link href="/contact" className="label-mono text-foreground transition-opacity hover:opacity-70">
+          {"Now booking new projects →"}
+        </Link>
       </div>
     </footer>
   );

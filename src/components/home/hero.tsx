@@ -16,17 +16,17 @@ export function Hero() {
           >
             {"Video production that helps brands grow online."}
           </h1>
-          <p className="max-w-lg text-pretty text-lg leading-relaxed text-muted md:text-xl">
+          <p className="max-w-lg text-pretty text-lg leading-relaxed text-foreground/90 md:text-xl">
             {"Hey, I'm "}
-            <span className="text-foreground">{site.owner.split(" ")[0]}</span>
-            {". From launches and live events to monthly social content, I film it all and turn it into videos that get your brand seen. The only thing I don't shoot is weddings."}
+            <span className="font-medium text-foreground">{site.owner.split(" ")[0]}</span>
+            {". From launches and live events to monthly social content, I film it all and turn it into videos that get your brand seen, remembered and chosen."}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/#work" className="btn btn-solid">
-              See my work <ArrowRight className="size-4" aria-hidden />
+            <Link href="/contact" className="btn btn-solid">
+              Start your project <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <Link href="/contact" className="btn btn-ghost">
-              Say hello
+            <Link href="/#work" className="btn btn-ghost">
+              See my work
             </Link>
           </div>
         </div>

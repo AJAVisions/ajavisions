@@ -21,20 +21,24 @@ export const nav = [
 
 export const services = [
   {
-    title: "Social Content",
-    description: "Regular reels and TikToks filmed at your business. I come in, film, and send back clips that are ready to post.",
+  title: "Social Content",
+  description: "Regular reels and TikToks filmed at your business. I come in, film, and send back clips that are ready to post.",
+  points: ["Monthly filming days", "Reels, TikToks & Shorts", "Hooks & captions included"],
   },
   {
-    title: "Event Coverage",
-    description: "Launches, sports, conferences, club nights and more. I cover every kind of event except weddings, and turn the day into clips you can keep posting.",
+  title: "Event Coverage",
+  description: "Launches, sports, conferences, club nights and more. I capture the whole day and turn it into content you can post for weeks.",
+  points: ["Highlight film", "Vertical social cuts", "Fast turnaround"],
   },
   {
-    title: "Brand Films",
-    description: "A short film that sums up who you are. Perfect for pinning to your profile, your website or running as an ad.",
+  title: "Brand Films",
+  description: "A short film that sums up who you are. Perfect for pinning to your profile, your website or running as an ad.",
+  points: ["Concept & planning", "Cinema-grade filming", "Web, ad & profile versions"],
   },
   {
-    title: "Growth Strategy",
-    description: "Not sure what to post? We'll plan it together: what to film, when to share it, and how to turn views into customers.",
+  title: "Growth Strategy",
+  description: "Not sure what to post? We'll plan it together: what to film, when to share it, and how to turn views into customers.",
+  points: ["Content calendar", "Platform-by-platform plan", "Monthly results review"],
   },
 ];
 

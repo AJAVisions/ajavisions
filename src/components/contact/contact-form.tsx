@@ -8,7 +8,7 @@ import { SERVICES } from "@/app/contact/services";
 const initial: ContactState = { status: "idle" };
 
 const inputCls =
-  "peer w-full border-0 border-b border-line bg-transparent pb-3 pt-2 text-xl tracking-tight text-foreground placeholder:text-neutral-400 outline-none transition-colors focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:text-2xl";
+  "peer w-full rounded-xl border border-line bg-background px-4 py-3.5 text-lg tracking-tight text-foreground placeholder:text-neutral-500 outline-none transition-colors hover:border-foreground/50 focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:px-5 md:py-4 md:text-xl";
 
 function Field({
   label,
@@ -25,7 +25,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={`field-${name}`} className="label-mono flex items-center gap-3">
+      <label htmlFor={`field-${name}`} className="label-mono flex items-center gap-3 text-foreground">
         {label}
         {optional && <span className="normal-case tracking-normal">(optional)</span>}
       </label>
@@ -69,8 +69,12 @@ export function ContactForm() {
   }
 
   return (
-    <form action={action} noValidate className="flex flex-col gap-12">
-      <div className="grid gap-12 sm:grid-cols-2 sm:gap-8">
+    <form
+      action={action}
+      noValidate
+      className="relative flex flex-col gap-8 rounded-3xl border border-line bg-surface p-5 sm:p-8 md:p-10"
+    >
+      <div className="grid gap-8 sm:grid-cols-2 sm:gap-6">
         <Field label="Your name" name="name" error={err.name}>
           <input
             {...aria("name")}
@@ -106,7 +110,7 @@ export function ContactForm() {
       </Field>
 
       <fieldset className="flex flex-col gap-5">
-  <legend className="label-mono mb-5">
+  <legend className="label-mono mb-4 text-foreground">
   {"What can I help with?"}{" "}
   <span className="whitespace-nowrap normal-case tracking-normal">(pick one if you know)</span>
         </legend>

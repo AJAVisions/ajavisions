@@ -20,14 +20,14 @@ export default function ContactPage() {
 
   return (
     <section className="container-x pb-24 pt-32 md:pb-36 md:pt-44">
-      <p className="label-mono animate-fade">{"Say hello. I'd love to hear from you"}</p>
+      <p className="label-mono animate-fade text-foreground">{"Now booking new projects"}</p>
       <h1 className="mt-6 max-w-5xl text-[clamp(3rem,9vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.06em]">
         <span className="block overflow-hidden pb-[0.06em]">
           <span className="block animate-rise [animation-delay:100ms]">{"Let's make"}</span>
         </span>
         <span className="block overflow-hidden pb-[0.06em]">
           <span className="block animate-rise [animation-delay:220ms]">
-            <span className="text-muted">something</span> good.
+            something good.
           </span>
         </span>
       </h1>

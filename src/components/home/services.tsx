@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { Reveal, SectionLabel } from "@/components/reveal";
 import { services } from "@/lib/site";
 
@@ -15,17 +16,25 @@ export function Services() {
       </Reveal>
 
       <Reveal>
-        <ol className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
-            <li key={s.title} className="group flex flex-col border-b border-r border-line p-6 md:p-8">
-              <span className="label-mono flex items-center justify-between">
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <span className="size-1.5 rounded-full bg-line transition-colors duration-500 group-hover:bg-foreground" />
+            <li
+              key={s.title}
+              className="group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-500 hover:border-foreground/60 md:p-8"
+            >
+              <span className="flex size-10 items-center justify-center rounded-full bg-foreground font-mono text-sm font-medium text-background">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-16 text-2xl font-medium leading-tight tracking-[-0.03em] md:mt-24 lg:min-h-[2.5em]">
-                {s.title}
-              </h3>
-              <p className="mt-3 text-pretty text-base leading-relaxed text-muted">{s.description}</p>
+              <h3 className="mt-6 text-2xl font-medium leading-tight tracking-[-0.03em]">{s.title}</h3>
+              <p className="mb-6 mt-3 text-pretty text-base leading-relaxed text-foreground/85">{s.description}</p>
+              <ul className="mt-auto flex flex-col gap-3 border-t border-line pt-6">
+                {s.points.map((p) => (
+                  <li key={p} className="flex items-center gap-3 text-base text-foreground">
+                    <Check className="size-4 shrink-0" aria-hidden />
+                    {p}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
