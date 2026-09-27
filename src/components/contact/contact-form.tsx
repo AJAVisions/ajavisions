@@ -106,9 +106,9 @@ export function ContactForm() {
       </Field>
 
       <fieldset className="flex flex-col gap-5">
-        <legend className="label-mono mb-5 flex items-center gap-3">
-          {"What can I help with?"}
-          <span className="normal-case tracking-normal">(pick one if you know)</span>
+  <legend className="label-mono mb-5">
+  {"What can I help with?"}{" "}
+  <span className="whitespace-nowrap normal-case tracking-normal">(pick one if you know)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {SERVICES.map((s) => (

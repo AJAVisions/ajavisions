@@ -110,22 +110,25 @@ export function VideoPlayer({
 
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <CropMarks />
-        <div className="label-mono absolute left-10 top-9 flex items-center gap-2 text-foreground/80">
-          <span className="size-1.5 rounded-full bg-red-500 animate-blink" />
+        <div className="label-mono absolute left-7 right-7 top-6 flex items-center gap-2 truncate text-foreground/80 sm:left-10 sm:top-9">
+          <span className="size-1.5 shrink-0 rounded-full bg-red-500 animate-blink" />
           REC
-          <span className="text-muted">— {label ?? title}</span>
+          <span className="truncate text-muted">— {label ?? title}</span>
         </div>
-        <div className="label-mono absolute bottom-9 right-10 text-foreground/80">
+        <div className="label-mono absolute bottom-6 right-7 text-foreground/80 sm:bottom-9 sm:right-10">
           <Timecode />
         </div>
-        <div className="label-mono absolute bottom-9 left-10 hidden sm:block">16:9 — 4K</div>
+        <div className="label-mono absolute bottom-6 left-7 sm:bottom-9 sm:left-10">
+          <span className="sm:hidden">Coming soon</span>
+          <span className="hidden sm:inline">16:9 — 4K</span>
+        </div>
       </div>
 
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-        <span className="flex size-16 items-center justify-center rounded-full border border-foreground/30 bg-black/40 backdrop-blur-md transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-110 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background md:size-20">
+        <span className="flex size-14 items-center justify-center rounded-full border border-foreground/30 bg-black/40 backdrop-blur-md transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-110 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background sm:size-16 md:size-20">
           <Play className="size-5 translate-x-0.5 fill-current md:size-6" aria-hidden />
         </span>
-        <span className="label-mono">Video coming soon</span>
+        <span className="label-mono hidden sm:block">Video coming soon</span>
       </div>
     </div>
   );

@@ -22,13 +22,16 @@ export function SelectedWork() {
               <li key={p.slug}>
                 <a
                   href={`#${p.slug}`}
-                  className="group flex items-baseline justify-between gap-4 border-b border-line py-3 text-base"
+                  className="group flex min-h-12 items-center justify-between gap-4 border-b border-line py-3 text-lg"
                 >
-                  <span className="flex items-baseline gap-4">
+                  <span className="flex items-baseline gap-4 whitespace-nowrap">
                     <span className="label-mono">{String(i + 1).padStart(2, "0")}</span>
                     <span className="text-muted transition-colors group-hover:text-foreground">{p.title}</span>
                   </span>
-                  <span className="label-mono">{p.type}</span>
+                  <span className="label-mono hidden whitespace-nowrap sm:inline">{p.type}</span>
+                  <span aria-hidden className="text-muted transition-transform group-hover:translate-y-0.5 group-hover:text-foreground sm:hidden">
+                    {"↓"}
+                  </span>
                 </a>
               </li>
             ))}

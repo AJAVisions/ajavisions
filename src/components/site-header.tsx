@@ -24,6 +24,15 @@ export function SiteHeader() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -71,7 +80,7 @@ export function SiteHeader() {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="label-mono flex h-9 items-center gap-2 text-foreground md:hidden"
+          className="label-mono -mr-3 flex h-11 items-center gap-2 px-3 text-foreground md:hidden"
         >
           {open ? "Close" : "Menu"}
           <span className="flex w-4 flex-col gap-1" aria-hidden>
