@@ -6,9 +6,8 @@ import { site } from "@/lib/site";
 const included = [
   "Filming at your business",
   "Reels, TikToks & Shorts",
-  "Hooks & captions written for you",
-  "A content plan every month",
-  "First videos within a week",
+  "Support with scriptwriting",
+  "Videos delivered within a week",
   "2 rounds of revisions",
 ];
 

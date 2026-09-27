@@ -18,7 +18,7 @@ export const site = {
   /** Link to your Google Business reviews page. */
   googleReviews: "",
   rating: { score: "5.0", count: 11 },
-  pricing: { monthlyFrom: "£300" },
+  pricing: { monthlyFrom: "£400" },
   coverage: {
     region: "North West England",
     center: [53.62, -2.62] as [number, number],
@@ -30,7 +30,7 @@ export const site = {
 export const faqs = [
   {
     q: "How much does it cost?",
-    a: "Packages start from £300 a month. The final price depends on how much filming and how many videos you need, and you'll always get a clear quote before anything is booked.",
+    a: "Packages start from £400 a month. The final price depends on how much filming and how many videos you need, and you'll always get a clear quote before anything is booked.",
   },
   {
     q: "How quickly will I get my videos?",
