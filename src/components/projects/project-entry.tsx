@@ -2,22 +2,18 @@ import { Reveal } from "@/components/reveal";
 import { VideoPlayer } from "@/components/video-player";
 import type { Project } from "@/lib/projects";
 
-export function ProjectEntry({ project, index }: { project: Project; index: number }) {
-  const number = String(index + 1).padStart(2, "0");
+export function ProjectEntry({ project }: { project: Project; index?: number }) {
 
   return (
     <article id={project.slug} aria-labelledby={`${project.slug}-title`} className="scroll-mt-20 border-t border-line">
       <div className="container-x grid gap-10 py-16 md:grid-cols-12 md:gap-8 md:py-24">
         <Reveal className="md:col-span-4">
           <div className="flex flex-col gap-8 md:sticky md:top-28">
-            <div className="flex items-baseline justify-between">
-              <span className="text-[5rem] font-medium leading-none tracking-[-0.06em] text-muted md:text-[7rem]">
-                {number}
-              </span>
-              <span className="label-mono">{project.year}</span>
-            </div>
             <div>
-              <p className="label-mono">{project.type}</p>
+              <p className="label-mono flex items-center justify-between gap-4">
+                <span>{project.type}</span>
+                <span>{project.year}</span>
+              </p>
               <h2
                 id={`${project.slug}-title`}
                 className="mt-3 text-4xl font-medium leading-none tracking-[-0.045em] md:text-5xl"
@@ -48,7 +44,7 @@ export function ProjectEntry({ project, index }: { project: Project; index: numb
         <Reveal delay={120} className="md:col-span-8">
           <VideoPlayer
             title={project.title}
-            label={`${number} — ${project.title}`}
+            label={project.title}
             url={project.videoUrl}
             poster={project.poster}
           />

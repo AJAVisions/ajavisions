@@ -9,8 +9,8 @@ export default function HomePage() {
     <>
       <Hero />
       <Marquee />
-      <SelectedWork />
       <Services />
+      <SelectedWork />
       <Testimonials />
     </>
   );
