@@ -9,10 +9,10 @@ export function SelectedWork() {
         <div className="md:col-span-6">
           <SectionLabel index="02">My work</SectionLabel>
           <h2 id="work-heading" className="mt-6 text-4xl font-medium tracking-[-0.04em] md:text-6xl">
-            {"Things I've made lately"}
+            {"Brands I've helped grow"}
           </h2>
           <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted">
-            {"Every one of these started with a simple chat. If something here gives you an idea for your own business, I'd love to hear it."}
+            {"Three local businesses, three different goals, and one aim: getting them noticed online. Yours could be next."}
           </p>
         </div>
 

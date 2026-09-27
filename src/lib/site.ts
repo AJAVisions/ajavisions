@@ -22,20 +22,20 @@ export const nav = [
 
 export const services = [
   {
-    title: "Promotional Films",
-    description: "A short film that shows people what you do and why you're good at it. The sort of thing you're proud to put on your homepage.",
-  },
-  {
     title: "Social Content",
-    description: "Regular videos for Instagram, TikTok or LinkedIn. I'll come in, film, and send you clips that are ready to post.",
+    description: "Regular reels and TikToks filmed at your business. I come in, film, and send back clips that are ready to post.",
   },
   {
-    title: "Repurposing",
-    description: "Got long webinars, podcasts or talks sitting around? I'll cut them into short clips people will actually watch.",
+    title: "Monthly Packages",
+    description: "One shoot a month, a batch of videos every time. Your feed stays busy without you having to think about it.",
   },
   {
-    title: "Strategy",
-    description: "Not sure what to post? We'll work out a simple plan together: what to film, when to share it, and why.",
+    title: "Brand Films",
+    description: "A short film that sums up who you are. Perfect for pinning to your profile, your website or running as an ad.",
+  },
+  {
+    title: "Growth Strategy",
+    description: "Not sure what to post? We'll plan it together: what to film, when to share it, and how to turn views into customers.",
   },
 ];
 

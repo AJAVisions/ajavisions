@@ -14,43 +14,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "optimal-boxing",
+    title: "Optimal Boxing",
+    client: "Optimal Boxing & Fitness",
+    type: "Monthly Social Content",
+    year: "Ongoing",
+    description:
+      "I come in every month to film training, coaching and the people who make the gym what it is. That gives Optimal a steady stream of reels, so their socials never go quiet and new members can see exactly what they're signing up for.",
+    deliverables: ["Monthly shoots", "Reels & TikToks", "Posting plan"],
+  },
+  {
     slug: "strive",
     title: "Strive",
     client: "Strive Barber & Tattoo",
-    type: "Promotional Film",
+    type: "Brand Content",
     year: "2025",
     description:
-      "Leon and the team at Strive care a lot about their craft, and I wanted the film to show it. We spent the day in the shop getting up close to the cuts, the ink and the people in the chairs.",
-    deliverables: ["Promo film", "Short clips for social", "Colour grade"],
+      "Leon wanted his socials to show how much care goes into every cut and tattoo. We spent a day in the shop filming up close, then turned it into a set of short clips built for Instagram, with a promo film to pin to the top.",
+    deliverables: ["Instagram reels", "Promo film", "Content ideas"],
   },
   {
     slug: "talk-hub",
     title: "Talk Hub",
     client: "Talk Hub",
-    type: "Charity Montage",
+    type: "Social Campaign",
     year: "2025",
     description:
-      "Talk Hub is a men's mental health charity that gets people together through sport. I went down to one of their Friday night football sessions to film the laughs, the effort and the sense that everyone belongs.",
-    deliverables: ["Filming on the night", "Montage edit", "Social clips"],
-  },
-  {
-    slug: "workplace-mindfulness",
-    title: "Workplace Mindfulness",
-    client: "Workplace Mindfulness",
-    type: "Content Repurposing",
-    year: "2024",
-    description:
-      "Jamie had hours of great webinar footage that nobody was seeing. I picked out the best moments and turned them into short, punchy clips, and they've helped him reach new clients much faster.",
-    deliverables: ["Picking the best moments", "Short edits", "Captions"],
-  },
-  {
-    slug: "optimal-boxing",
-    title: "Optimal Boxing",
-    client: "Optimal Boxing & Fitness",
-    type: "Social Content",
-    year: "Ongoing",
-    description:
-      "I've been filming at Optimal for a while now: training sessions, coaching and the community around it. The result is a steady flow of high-energy videos that keep their socials busy.",
-    deliverables: ["Monthly shoots", "Reels", "Posting plan"],
+      "Talk Hub is a men's mental health charity that brings people together through sport. I filmed one of their Friday night football sessions and cut it into clips that help them reach more men who might need a place like this.",
+    deliverables: ["Filming on the night", "Social clips", "Montage edit"],
   },
 ];

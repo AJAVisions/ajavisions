@@ -10,7 +10,7 @@ export function Services() {
           id="services-heading"
           className="mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.04em] md:text-6xl"
         >
-          {"Here's what I can do for you."}
+          {"Everything you need to show up online."}
         </h2>
       </Reveal>
 

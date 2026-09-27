@@ -15,7 +15,7 @@ function Line({ children, delay, className = "" }: { children: React.ReactNode; 
 
 export function Hero() {
   const meta = [
-    { k: "What I do", v: "Film & edit videos" },
+    { k: "What I do", v: "Social content that grows brands" },
     { k: "Where I'm based", v: site.location },
     { k: "Right now", v: "Taking on new projects" },
   ];
@@ -40,10 +40,10 @@ export function Hero() {
 
         <div className="py-16">
           <h1 className="text-[clamp(3.25rem,12.5vw,13.5rem)] font-medium leading-[0.86] tracking-[-0.065em]">
-            <Line delay={150}>Stories,</Line>
+            <Line delay={150}>Get seen.</Line>
             <Line delay={300} className="flex flex-wrap items-baseline gap-x-[0.25em]">
-              <span className="text-outline">in</span>
-              <span>motion.</span>
+              <span className="text-outline">Get</span>
+              <span>growing.</span>
             </Line>
           </h1>
         </div>
@@ -52,7 +52,7 @@ export function Hero() {
           <p className="max-w-md text-pretty text-lg leading-relaxed text-muted md:text-xl">
             {"Hey, I'm "}
             <span className="text-foreground">{site.owner.split(" ")[0]}</span>
-            {". I make videos for businesses, charities and brands that people actually want to watch. You tell me what you're about, and I'll work out how to film it."}
+            {". I film social content for local businesses and brands, the kind people stop scrolling for. More eyes on your page, more people through your door."}
           </p>
 
           <div className="flex flex-wrap items-center gap-3">

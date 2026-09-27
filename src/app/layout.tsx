@@ -10,14 +10,14 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   title: {
-    default: "AJA Visions — Videographer & Editor",
+    default: "AJA Visions — Social Media Video Content",
     template: "%s — AJA Visions",
   },
   description:
-    "AJA Visions by Aidan Anderson — promotional films, social content and video strategy for businesses that want to be seen.",
+    "AJA Visions by Aidan Anderson — social media video content that helps local businesses and brands grow online.",
   openGraph: {
-    title: "AJA Visions — Videographer & Editor",
-    description: "Promotional films, social content and video strategy for businesses that want to be seen.",
+    title: "AJA Visions — Social Media Video Content",
+    description: "Social media video content that helps local businesses and brands grow online.",
     type: "website",
   },
 };

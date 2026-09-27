@@ -16,7 +16,7 @@ export function Showreel() {
           </h2>
         </div>
         <p className="text-pretty leading-relaxed text-muted md:col-span-4 md:col-start-9">
-          {"Some of my favourite moments from recent shoots: barbershops, boxing gyms, Friday night football and plenty more. Hit play and have a watch."}
+          {"Clips from boxing gyms, barbershops and Friday night football, all made to be watched on a phone. Hit play and have a look."}
         </p>
       </Reveal>
       <Reveal delay={120}>
