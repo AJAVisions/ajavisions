@@ -8,21 +8,19 @@ import { site } from "@/lib/site";
 
 const METRES_PER_MILE = 1609.34;
 const START_ZOOM = 6;
-const END_ZOOM = 7;
+const END_ZOOM = 8;
 const RADIUS_DURATION_MS = 1600;
 const TOWN_STAGGER_MS = 110;
 
 const homeIcon = L.divIcon({
   className: "",
-  html: '<span class="map-home"><span class="map-home-ring"></span><span class="map-home-ring map-home-ring--late"></span><span class="map-home-dot"></span></span>',
+  html: '<span class="map-home"><span class="map-home-ring"></span><span class="map-home-ring map-home-ring--late"></span><span class="map-home-dot"></span><span class="map-home-label">Helsby</span></span>',
   iconSize: [18, 18],
   iconAnchor: [9, 9],
 });
 
-const LEFT_LABELS = new Set(["Liverpool", "Blackpool", "Wigan"]);
-
-function townIcon(name: string, index: number) {
-  const side = LEFT_LABELS.has(name) ? " map-town-label--left" : "";
+function townIcon(name: string, index: number, label: "left" | "right") {
+  const side = label === "left" ? " map-town-label--left" : "";
   return L.divIcon({
     className: "",
     html: `<span class="map-town" style="animation-delay:${900 + index * TOWN_STAGGER_MS}ms"><span class="map-town-dot"></span><span class="map-town-label${side}">${name}</span></span>`,
@@ -105,7 +103,7 @@ export default function CoverageMapInner() {
         pathOptions={{ color: "#f5f5f5", weight: 1.25, fillColor: "#f5f5f5", fillOpacity: 0.08, dashArray: "4 6" }}
       />
       {places.map((place, i) => (
-        <Marker key={place.name} position={place.position} icon={townIcon(place.name, i)} interactive={false} keyboard={false} />
+        <Marker key={place.name} position={place.position} icon={townIcon(place.name, i, place.label)} interactive={false} keyboard={false} />
       ))}
       <Marker position={center} icon={homeIcon} interactive={false} keyboard={false} />
       <RevealController circleRef={circleRef} />

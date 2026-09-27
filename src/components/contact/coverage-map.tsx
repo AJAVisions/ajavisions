@@ -10,11 +10,11 @@ const Map = dynamic(() => import("./coverage-map-inner"), {
 });
 
 export function CoverageMap() {
-  const { region, radiusMiles, places } = site.coverage;
+  const { region, base, radiusMiles, places } = site.coverage;
 
   return (
     <section aria-labelledby="coverage-heading" className="hover-glow overflow-hidden rounded-2xl border border-line bg-surface">
-      <div className="relative isolate h-72 md:h-96">
+      <div className="relative isolate h-[26rem] md:h-[34rem]">
         <Map />
         <div
           aria-hidden
@@ -32,7 +32,7 @@ export function CoverageMap() {
           </h2>
         </div>
         <p className="text-pretty text-base leading-relaxed text-foreground/85">
-          {`Based in the North West and travelling around ${radiusMiles} miles as standard. Further afield? Just ask.`}
+          {`Based in ${base} and travelling around ${radiusMiles} miles as standard. Further afield? Just ask.`}
         </p>
         <ul className="flex flex-wrap gap-2" aria-label="Areas covered">
           {places.map((p) => (

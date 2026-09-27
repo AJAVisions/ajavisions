@@ -19,18 +19,18 @@ export const site = {
   pricing: { monthlyFrom: "£400" },
   coverage: {
     region: "North West England",
-    center: [53.62, -2.62] as [number, number],
+    base: "Helsby, Cheshire",
+    center: [53.2745, -2.77] as [number, number],
     radiusMiles: 50,
     places: [
-      { name: "Manchester", position: [53.4808, -2.2426] },
-      { name: "Liverpool", position: [53.4084, -2.9916] },
-      { name: "Preston", position: [53.7632, -2.7031] },
-      { name: "Bolton", position: [53.5769, -2.4282] },
-      { name: "Wigan", position: [53.5448, -2.6318] },
-      { name: "Warrington", position: [53.39, -2.597] },
-      { name: "Blackpool", position: [53.8175, -3.0357] },
-      { name: "Chester", position: [53.1934, -2.8931] },
-    ] as { name: string; position: [number, number] }[],
+      { name: "Chester", position: [53.1934, -2.8931], label: "right" },
+      { name: "Warrington", position: [53.39, -2.597], label: "right" },
+      { name: "Liverpool", position: [53.4084, -2.9916], label: "left" },
+      { name: "North Wales", position: [53.1, -3.25], label: "right" },
+      { name: "Manchester", position: [53.4808, -2.2426], label: "left" },
+      { name: "Preston", position: [53.7632, -2.7031], label: "right" },
+      { name: "Blackpool", position: [53.8175, -3.0357], label: "left" },
+    ] as { name: string; position: [number, number]; label: "left" | "right" }[],
   },
 };
 
@@ -49,7 +49,7 @@ export const faqs = [
   },
   {
     q: "Which areas do you cover?",
-    a: "I'm based in the North West and cover the whole region, including Manchester, Liverpool, Preston, Chester and surrounding areas. Further afield? Just ask.",
+    a: "I'm based in Helsby, Cheshire and travel around 50 miles as standard, covering Chester, Warrington, Liverpool, North Wales, Manchester, Preston and Blackpool. Further afield? Just ask.",
   },
   {
     q: "Who owns the footage?",

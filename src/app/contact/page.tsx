@@ -48,7 +48,7 @@ export default function ContactPage() {
             </div>
             <div>
               <dt className="label-mono mb-2">Based in</dt>
-              <dd className="text-base">North West, UK</dd>
+              <dd className="text-base">{site.coverage.base}</dd>
             </div>
             <div>
               <dt className="label-mono mb-2">Travel</dt>
