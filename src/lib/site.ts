@@ -74,6 +74,11 @@ export const services = [
   points: ["Monthly filming days", "Reels, TikToks & Shorts", "Hooks & captions included"],
   },
   {
+  title: "Growth Strategy",
+  description: "Not sure what to post? We'll plan it together: what to film, when to share it, and how to turn views into customers.",
+  points: ["Content calendar", "Platform-by-platform plan", "Monthly results review"],
+  },
+  {
   title: "Event Coverage",
   description: "Launches, sports, conferences, club nights and more. I capture the whole day and turn it into content you can post for weeks.",
   points: ["Highlight film", "Vertical social cuts", "Fast turnaround"],
@@ -82,11 +87,6 @@ export const services = [
   title: "Brand Films",
   description: "A short film that sums up who you are. Perfect for pinning to your profile, your website or running as an ad.",
   points: ["Concept & planning", "Cinema-grade filming", "Web, ad & profile versions"],
-  },
-  {
-  title: "Growth Strategy",
-  description: "Not sure what to post? We'll plan it together: what to film, when to share it, and how to turn views into customers.",
-  points: ["Content calendar", "Platform-by-platform plan", "Monthly results review"],
   },
 ];
 
