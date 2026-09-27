@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { BookCall } from "@/components/contact/book-call";
 import { ContactForm } from "@/components/contact/contact-form";
 import { CoverageMap } from "@/components/contact/coverage-map";
 import { LocalTime } from "@/components/home/local-time";
@@ -93,7 +92,6 @@ export default function ContactPage() {
           <div id="enquiry" className="scroll-mt-24">
             <ContactForm />
           </div>
-          <BookCall />
         </div>
       </div>
 

@@ -13,8 +13,6 @@ export const site = {
     linkedin: "",
   },
   instagramHandle: "@aja.visions",
-  /** Your Calendly scheduling link, e.g. "https://calendly.com/aja-visions/intro-call". */
-  calendly: "",
   /** Link to your Google Business reviews page. */
   googleReviews: "",
   rating: { score: "5.0", count: 11 },
