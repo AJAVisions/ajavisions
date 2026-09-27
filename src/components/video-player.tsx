@@ -1,25 +1,41 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Play } from "lucide-react";
 
 const isFile = (url: string) => /\.(mp4|webm|mov)(\?|$)/i.test(url);
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function formatTimecode(frames: number) {
+  const s = Math.floor(frames / 25);
+  return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(frames % 25)}`;
+}
+
+// Writes to the DOM directly so a 25fps counter never triggers React re-renders.
 function Timecode() {
-  const [frames, setFrames] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setFrames((f) => f + 1), 1000 / 25);
-    return () => clearInterval(id);
+    const start = performance.now();
+    let lastFrame = -1;
+    let raf = 0;
+    const tick = (now: number) => {
+      const frame = Math.floor(((now - start) / 1000) * 25);
+      if (frame !== lastFrame && ref.current) {
+        lastFrame = frame;
+        ref.current.textContent = formatTimecode(frame);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, []);
 
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const ff = frames % 25;
-  const s = Math.floor(frames / 25);
   return (
-    <span className="tabular-nums">
-      {pad(Math.floor(s / 3600))}:{pad(Math.floor(s / 60) % 60)}:{pad(s % 60)}:{pad(ff)}
+    <span ref={ref} className="tabular-nums">
+      {formatTimecode(0)}
     </span>
   );
 }
