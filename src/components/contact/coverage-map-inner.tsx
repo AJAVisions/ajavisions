@@ -62,7 +62,7 @@ function RevealController({ circleRef }: { circleRef: React.RefObject<L.Circle |
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           observer.disconnect();
           reveal();
         }
