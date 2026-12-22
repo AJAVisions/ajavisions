@@ -38,7 +38,7 @@ export default function ContactPage() {
           <dl className="grid grid-cols-2 gap-6">
             <div>
               <dt className="label-mono mb-2">I usually reply</dt>
-              <dd className="text-base">Within a day or two</dd>
+              <dd className="text-base">Within a day</dd>
             </div>
             <div>
               <dt className="label-mono mb-2">My time</dt>
