@@ -1,33 +1,26 @@
-import type { Format } from "@/lib/video";
+export const categories = [
+  { name: "Social media", text: "Regular reels and TikToks filmed at your business, sent back ready to post." },
+  { name: "Ad creative", text: "Short videos built to run as paid ads, with a strong hook in the first few seconds." },
+  { name: "Brand films", text: "A short film that shows people who you are, for your website or the top of your profile." },
+] as const;
 
-export type Work = {
+export type Category = (typeof categories)[number]["name"];
+
+export type Piece = {
+  /** Matches the files in /public/work: slug.mp4 (full video), slug-loop.mp4 (silent preview) and slug.webp (still). */
+  slug: string;
   title: string;
-  text: string;
-  /** Shown small under the description. Leave empty if there is no client to name yet. */
-  clients: string[];
-  /** Vimeo links or .mp4 paths. "reel" is 9:16, "post" is 4:5, "film" is 16:9. */
-  videos?: { title: string; url: string; format: Format; poster?: string }[];
+  category: Category;
+  /** Set for widescreen videos. Everything else is treated as vertical. */
+  wide?: boolean;
 };
 
-export const work: Work[] = [
-  {
-    title: "Social media",
-    text: "Regular reels and TikToks filmed at your business, sent back ready to post.",
-    clients: ["FBA Charlotte", "Optimal Boxing"],
-  },
-  {
-    title: "Ad creative",
-    text: "Short videos built to run as paid ads, with a strong hook in the first few seconds.",
-    clients: [],
-  },
-  {
-    title: "Events",
-    text: "Launches, sport, conferences and club nights. One day of filming, weeks of content.",
-    clients: ["Talk Hub"],
-  },
-  {
-    title: "Brand films",
-    text: "One short film that shows people who you are, for your website or the top of your profile.",
-    clients: ["Strive Barber & Tattoo"],
-  },
+export const pieces: Piece[] = [
+  { slug: "leons-story", title: "Leon's Story", category: "Brand films" },
+  { slug: "beauty", title: "Beauty ad", category: "Ad creative" },
+  { slug: "rebel-rally", title: "Rebel Rally Experience", category: "Social media" },
+  { slug: "babyliss", title: "Branded content", category: "Ad creative" },
+  { slug: "evero", title: "EVERO", category: "Brand films", wide: true },
+  { slug: "talkhub", title: "Talk Hub at Go Ape", category: "Social media" },
+  { slug: "interview", title: "Interview", category: "Social media" },
 ];

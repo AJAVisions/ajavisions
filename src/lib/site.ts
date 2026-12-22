@@ -3,8 +3,6 @@ export const site = {
   owner: "Aidan Anderson",
   location: "North West, UK",
   timezone: "Europe/London",
-  /** Showreel: paste a Vimeo link, or an .mp4 path in /public. The section stays hidden until this is set. */
-  showreel: "",
   /** Contact links shown in the footer and on the contact page. Leave blank to hide. */
   links: {
     email: "",

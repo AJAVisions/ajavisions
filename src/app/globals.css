@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
-/* The page is black and white. Footage and photography are the only colour. */
+/* Colours come from Aidan's own photo: the petrol blue of the jacket and the amber of the autumn light. */
 @theme inline {
-  --color-background: #000000;
-  --color-surface: #0d0d0d;
-  --color-foreground: #ffffff;
-  --color-muted: #b8b8b8;
-  --color-line: rgb(255 255 255 / 0.26);
+  --color-background: #0b1c22;
+  --color-surface: #112a33;
+  --color-foreground: #f2ece1;
+  --color-muted: #a3b8bc;
+  --color-line: rgb(242 236 225 / 0.16);
+  --color-ink: #0b1c22;
+  --color-bone: #efe8dc;
+  --color-amber: #f2a93b;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --ease-pull: cubic-bezier(0.7, 0, 0.15, 1);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -20,262 +23,265 @@
   }
   body {
     @apply text-foreground font-sans antialiased;
-    font-size: 1.125rem;
-    line-height: 1.55;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
   ::selection {
-    background: var(--color-foreground);
-    color: var(--color-background);
+    background: var(--color-amber);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 2px solid currentColor;
     outline-offset: 4px;
   }
 }
 
 @utility container-x {
   width: 100%;
-  max-width: 1680px;
+  max-width: 85rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
     padding-inline: 2.5rem;
   }
 }
+@utility section {
+  padding-block: 5rem;
+  @media (width >= 48rem) {
+    padding-block: 8rem;
+  }
+}
 
-/* One heading style at three sizes. Everything else is body text. */
+/* One heading style at three sizes. */
 @utility heading {
-  font-weight: 700;
-  line-height: 0.98;
+  font-weight: 500;
+  line-height: 1.06;
   letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 @utility heading-1 {
-  font-size: clamp(3.1rem, 9.5vw, 9.5rem);
+  font-size: clamp(2.6rem, 4.3vw, 4rem);
 }
 @utility heading-2 {
-  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  font-size: clamp(2rem, 3.1vw, 2.9rem);
 }
 @utility heading-3 {
-  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-}
-@utility section {
-  padding-block: 6rem;
-  @media (width >= 48rem) {
-    padding-block: 9rem;
-  }
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 @utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  min-height: 3.25rem;
-  padding-inline: 1.75rem;
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  padding-inline: 1.6rem;
   border-radius: 9999px;
-  background: #fff;
-  color: #000;
-  font-weight: 600;
-  transition: background-color 0.25s;
+  border: 1px solid transparent;
+  background: var(--color-amber);
+  color: var(--color-ink);
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
   &:hover {
-    background: #cfcfcf;
+    background: #ffc15e;
   }
   &:disabled {
     opacity: 0.5;
     pointer-events: none;
   }
 }
-
-/* ---------- Hero: portrait to widescreen, driven by the scroll ---------- */
-.hero {
-  /* One unit for photo and type, so they keep their relationship on short or wide screens. */
-  --u: clamp(9px, min(1vw, 1.62svh), 20px);
-  --photo-w: calc(var(--u) * 58);
-  --size: calc(var(--u) * 10.6);
-  /* Set from the scroll position: 0 is the portrait frame, 1 is widescreen. */
-  --p: 0;
-  --q: calc(1 - var(--p));
-  position: relative;
-  isolation: isolate;
-  background: #000;
+@utility btn-quiet {
+  background: transparent;
+  border-color: rgb(242 236 225 / 0.32);
+  color: var(--color-foreground);
+  &:hover {
+    background: transparent;
+    border-color: var(--color-foreground);
+  }
 }
-.hero-pin {
+@utility btn-ink {
+  background: var(--color-ink);
+  color: var(--color-foreground);
+  &:hover {
+    background: #17363f;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.chip:hover {
+  border-color: var(--color-foreground);
+  color: var(--color-foreground);
+}
+.chip[aria-pressed="true"] {
+  border-color: var(--color-foreground);
+  background: var(--color-foreground);
+  color: var(--color-ink);
+}
+
+/* ---------- Hero ---------- */
+.hero {
   position: relative;
   overflow: clip;
+  /* A soft light behind the clips, like a lamp just out of frame. */
+  background: radial-gradient(52rem 36rem at 74% 42%, rgb(38 92 104 / 0.5), transparent 70%);
 }
-.hero-photo {
+.hero-reels {
+  --drift: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: center;
+}
+.hero-reel {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: var(--color-surface);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  translate: 0 calc(var(--offset, 0%) + var(--drift) * var(--pull, 0px));
+}
+.hero-reel:nth-child(odd) {
+  --offset: 7%;
+  --pull: -46px;
+}
+.hero-reel:nth-child(even) {
+  --offset: -7%;
+  --pull: 34px;
+}
+@media (width < 64rem) {
+  .hero-reels {
+    /* Wider than the phone, so the outer clips run off both edges. */
+    width: 132vw;
+    margin-left: calc(50% - 66vw);
+    gap: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *,
+  .hero-reel {
+    animation: rise 0.9s var(--ease-out) backwards;
+  }
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .hero-copy > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .hero-reel:nth-child(1) {
+    animation-delay: 0.15s;
+  }
+  .hero-reel:nth-child(2) {
+    animation-delay: 0.24s;
+  }
+  .hero-reel:nth-child(3) {
+    animation-delay: 0.33s;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+/* ---------- Work ---------- */
+.card-media video {
+  transition: scale 0.6s var(--ease-out);
+}
+.card:hover .card-media video {
+  scale: 1.04;
+}
+.card-play {
   position: absolute;
-  right: calc(max(0px, (100vw - 1680px) / 2) - var(--photo-w) * 0.045);
-  top: calc(var(--photo-w) * -0.05);
-  width: var(--photo-w);
-  aspect-ratio: 2 / 3;
-  pointer-events: none;
-  transform-origin: 0 0;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: var(--color-foreground);
+  color: var(--color-ink);
+  transition:
+    background-color 0.2s,
+    scale 0.3s var(--ease-out);
 }
-.hero-photo img {
+.card:hover .card-play {
+  background: var(--color-amber);
+  scale: 1.08;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-in {
+    animation: card-in 0.5s var(--ease-out) backwards;
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.player {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+}
+.player::backdrop {
+  background: rgb(5 14 17 / 0.88);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- About: portrait to widescreen ---------- */
+.about-stage {
+  --open: 0;
+  --shut: calc(1 - var(--open));
+  position: relative;
+  aspect-ratio: 5 / 4;
+  /* Starts as a portrait slice around Aidan, then opens to show the whole frame. */
+  clip-path: inset(0 calc(24% * var(--shut)) 0 calc(32% * var(--shut)) round 1.1rem);
+  translate: calc(-4% * var(--shut)) 0;
+}
+.about-stage img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
 }
-.hero-photo--frame {
-  z-index: 0;
-  clip-path: inset(calc(13.5% * var(--q)) calc(25.4% * var(--q)) calc(26.5% * var(--q)) calc(24% * var(--q)));
-}
-/* The backdrop brightens as it opens, so the cut-out settles back into the real photograph. */
-.hero-photo--frame img {
-  filter: brightness(calc(0.62 + 0.38 * var(--p))) saturate(1.05);
-}
-.hero-photo--cut {
-  z-index: 2;
-}
-.hero-title {
-  position: relative;
-  z-index: 1;
-  font-size: var(--size);
-  white-space: nowrap;
-}
-.hero-line {
-  display: block;
-  overflow: clip;
-  overflow-clip-margin: 0.2em;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-.hero-line > span {
-  display: block;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-line > span {
-    animation: line-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  .hero-line:nth-child(2) > span {
-    animation-delay: 0.09s;
-  }
-  .hero-line:nth-child(3) > span {
-    animation-delay: 0.18s;
-  }
-}
-@keyframes line-in {
-  from {
-    transform: translateY(115%);
-  }
-}
-
-@media (width >= 64rem) {
-  .hero-pin {
-    height: max(100svh, 38rem);
-  }
-  .hero-pin::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 9rem;
-    z-index: 2;
-    opacity: var(--q);
-    background: linear-gradient(transparent, #000);
-    pointer-events: none;
-  }
-  .hero-title,
-  .hero-copy {
-    opacity: calc(1 - var(--p) * 3);
-    transform: translateY(calc(var(--p) * -14vh));
-  }
-}
-@media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
-  .hero {
-    height: calc(max(100svh, 38rem) + 85svh);
-  }
-  .hero-pin {
-    position: sticky;
-    top: 0;
-  }
-  .hero-photo {
-    transform: translate(calc(var(--dx, 0px) * var(--p)), calc(var(--dy, 0px) * var(--p))) scale(calc(1 + (var(--s, 1) - 1) * var(--p)));
-  }
-}
-
-@media (width < 64rem) {
-  .hero {
-    --photo-w: min(118vw, 44rem);
-    --size: clamp(3.1rem, 17vw, 9rem);
-  }
-  .hero-stage {
-    position: relative;
-    height: calc(var(--photo-w) * 0.98);
-    margin-top: calc(var(--photo-w) * -0.19);
-    margin-inline: calc(50% - 50vw);
-    overflow: clip;
-  }
-  .hero-stage::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 7rem;
-    z-index: 2;
-    background: linear-gradient(transparent, #000);
-  }
-  .hero-photo {
-    right: auto;
-    left: 50%;
-    top: 0;
-    translate: -52% 0;
-  }
-  /* Widens to the edges of the phone and shortens slightly, so it finishes landscape. */
-  .hero-photo--frame {
-    clip-path: inset(calc(13.5% + 1.5% * var(--p)) calc(25.4% * var(--q)) calc(26.5% + 19% * var(--p)) calc(24% * var(--q)));
-  }
-}
-
-/* ---------- Work rows fill with white when pointed at, or when centred on a phone ---------- */
-.row {
-  position: relative;
-  isolation: isolate;
-}
-.row::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: #fff;
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.45s var(--ease-pull);
-}
-.row-title,
-.row-text,
-.row-clients {
-  transition:
-    color 0.3s 0.06s,
-    transform 0.45s var(--ease-pull);
-}
-.row-clients {
-  color: var(--color-muted);
-}
-.row[data-on="true"]::before {
-  transform: none;
-}
-.row[data-on="true"] :is(.row-title, .row-text) {
-  color: #000;
-}
-.row[data-on="true"] .row-clients {
-  color: #4a4a4a;
-}
-@media (width >= 64rem) {
-  .row[data-on="true"] .row-title {
-    transform: translateX(1.75rem);
-  }
-}
-
-.quote-in {
-  animation: quote-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes quote-in {
-  from {
-    opacity: 0;
-    transform: translateX(2.5rem);
+@media (width >= 48rem) {
+  .about-stage {
+    aspect-ratio: auto;
+    height: clamp(24rem, 68svh, 40rem);
+    clip-path: inset(0 calc(26% * var(--shut)) 0 calc(38% * var(--shut)) round 1.25rem);
+    translate: calc(-6% * var(--shut)) 0;
   }
 }
 
@@ -306,7 +312,7 @@
   width: 32px;
   height: 32px;
   line-height: 30px;
-  background: rgba(10, 10, 10, 0.8);
+  background: rgb(11 28 34 / 0.85);
   color: #f5f5f5;
   border-bottom-color: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(8px);
@@ -318,11 +324,11 @@
   color: #fff;
 }
 .coverage-map .leaflet-bar a.leaflet-disabled {
-  background: rgba(10, 10, 10, 0.8);
+  background: rgb(11 28 34 / 0.85);
   color: rgba(255, 255, 255, 0.3);
 }
 .coverage-map .leaflet-control-attribution {
-  background: rgba(10, 10, 10, 0.7);
+  background: rgb(11 28 34 / 0.75);
   color: rgba(255, 255, 255, 0.5);
   font-size: 9px;
   line-height: 1.4;

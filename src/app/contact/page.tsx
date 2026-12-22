@@ -22,7 +22,7 @@ export default function ContactPage() {
     <div className="container-x flex flex-col gap-28 pb-28 pt-32 md:gap-40 md:pb-40 md:pt-44">
       <section className="grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
-          <h1 className="heading heading-2">
+          <h1 className="heading heading-1">
             {"Let's make"}
             <br />
             something

@@ -1,62 +1,93 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Video } from "@/components/video";
-import { work } from "@/lib/work";
+import { LoopVideo } from "@/components/loop-video";
+import { categories, pieces, type Category, type Piece } from "@/lib/work";
 
-export function Work() {
-  const list = useRef<HTMLUListElement>(null);
-  const [active, setActive] = useState(-1);
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4 translate-x-px" fill="currentColor" aria-hidden>
+      <path d="M7 4.5v15l13-7.5z" />
+    </svg>
+  );
+}
 
-  // Phones have no pointer, so the row in the middle of the screen lights up instead.
+function Player({ piece, onClose }: { piece: Piece | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
-    if (!window.matchMedia("(hover: none)").matches) return;
-    const rows = Array.from(list.current?.querySelectorAll(".row") ?? []);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const i = rows.indexOf(e.target);
-          setActive((a) => (e.isIntersecting ? i : a === i ? -1 : a));
-        }
-      },
-      { rootMargin: "-46% 0px -46% 0px" },
-    );
-    rows.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (piece && !dialog.open) dialog.showModal();
+    if (!piece && dialog.open) dialog.close();
+  }, [piece]);
 
   return (
-    <section id="work" aria-labelledby="work-heading" className="section">
-      <h2 id="work-heading" className="heading heading-2 container-x">
-        What I film
-      </h2>
-      <ul ref={list} className="mt-12 border-b border-line md:mt-16">
-        {work.map((w, i) => (
-          <li key={w.title} className="border-t border-line">
-            <div
-              className="row"
-              data-on={i === active}
-              onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
-              onPointerLeave={(e) => e.pointerType === "mouse" && setActive(-1)}
-            >
-              <div className="container-x grid gap-4 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center lg:gap-10 xl:grid-cols-[minmax(0,1fr)_25rem]">
-                <h3 className="row-title heading heading-1 whitespace-nowrap">{w.title}</h3>
-                <div className="max-w-lg">
-                  <p className="row-text text-pretty">{w.text}</p>
-                  {w.clients.length > 0 && <p className="row-clients mt-3">{w.clients.join(", ")}</p>}
-                </div>
-              </div>
-            </div>
-            {w.videos && w.videos.length > 0 && (
-              <div className="container-x flex flex-col gap-5 pb-16 pt-2 sm:flex-row md:pb-24">
-                {w.videos.map((v) => (
-                  <Video key={v.url} {...v} />
-                ))}
-              </div>
-            )}
+    <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === ref.current && onClose()} aria-label={piece?.title} className="player">
+      {piece && (
+        <div className="flex flex-col items-end gap-3">
+          <button type="button" onClick={onClose} className="btn btn-quiet min-h-11 bg-background px-5">
+            Close
+          </button>
+          <video
+            key={piece.slug}
+            src={`/work/${piece.slug}.mp4`}
+            poster={`/work/${piece.slug}.webp`}
+            controls
+            autoPlay
+            playsInline
+            className={`rounded-2xl bg-black ${piece.wide ? "aspect-video w-[min(92vw,70rem,140svh)]" : "aspect-[9/16] w-[min(88vw,45svh,29rem)]"}`}
+          />
+        </div>
+      )}
+    </dialog>
+  );
+}
+
+export function Work() {
+  const [filter, setFilter] = useState<Category | "All">("All");
+  const [playing, setPlaying] = useState<Piece | null>(null);
+  const shown = pieces.filter((p) => filter === "All" || p.category === filter);
+  const note = categories.find((c) => c.name === filter)?.text ?? "A few recent projects. Pick a type of work to see more like it.";
+
+  return (
+    <section id="work" aria-labelledby="work-heading" className="container-x section scroll-mt-4">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h2 id="work-heading" className="heading heading-2">
+            Recent work
+          </h2>
+          <p aria-live="polite" className="mt-4 max-w-md text-pretty text-muted lg:min-h-[3.4em]">
+            {note}
+          </p>
+        </div>
+        <div role="group" aria-label="Filter the work by type" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:px-0">
+          {(["All", ...categories.map((c) => c.name)] as const).map((name) => (
+            <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)} className="chip">
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <ul key={filter} className="work-grid mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-14 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10">
+        {shown.map((p, i) => (
+          <li key={p.slug} style={{ animationDelay: `${i * 50}ms` }} className={`card-in flex ${p.wide ? "col-span-2" : ""}`}>
+            <button type="button" data-card onClick={() => setPlaying(p)} className="card group flex w-full cursor-pointer flex-col text-left">
+              <span className={`card-media relative block w-full overflow-hidden rounded-2xl bg-surface ${p.wide ? "aspect-video lg:aspect-auto lg:flex-1" : "aspect-[9/16]"}`}>
+                <LoopVideo slug={p.slug} trigger="hover" />
+                <span className="card-play">
+                  <PlayIcon />
+                </span>
+              </span>
+              <span className="mt-4 block font-medium">{p.title}</span>
+              <span className="block text-muted">{p.category}</span>
+            </button>
           </li>
         ))}
       </ul>
+
+      <Player piece={playing} onClose={() => setPlaying(null)} />
     </section>
   );
 }

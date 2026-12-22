@@ -18,7 +18,7 @@ export function CoverageMap() {
         <Map />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 z-[450] bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(10,10,10,0.85)_100%)]"
+          className="pointer-events-none absolute inset-0 z-[450] bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(11,28,34,0.9)_100%)]"
         />
         <span className="pointer-events-none absolute right-4 top-4 z-[460] rounded-full border border-line bg-background/80 px-3 py-1 text-base font-semibold backdrop-blur">
           {`${radiusMiles} mile radius`}

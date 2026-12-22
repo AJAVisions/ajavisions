@@ -8,7 +8,7 @@ import { SERVICES } from "@/app/contact/services";
 const initial: ContactState = { status: "idle" };
 
 const inputCls =
-  "peer w-full rounded-xl border border-[#767676] bg-background px-4 py-3.5 text-lg text-foreground placeholder:text-[#949494] outline-none transition-colors hover:border-foreground/50 focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:px-5 md:py-4";
+  "peer w-full rounded-xl border border-[#5d7a80] bg-background px-4 py-3.5 text-lg text-foreground placeholder:text-[#8ba3a8] outline-none transition-colors hover:border-foreground/60 focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:px-5 md:py-4";
 
 function Field({
   label,
@@ -56,7 +56,7 @@ export function ContactForm() {
         className="flex min-h-96 flex-col items-start justify-center gap-6 rounded-3xl border border-line bg-surface p-8 md:p-12"
       >
         <div>
-          <p className="heading heading-2">Got it, thank you!</p>
+          <p className="heading heading-2">Got it, thank you.</p>
           <p className="mt-3 text-muted">
             {"I'll give it a proper read and get back to you within a day. Speak soon, Aidan."}
           </p>

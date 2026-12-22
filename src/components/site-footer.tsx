@@ -9,27 +9,27 @@ export function SiteFooter() {
   const showCta = usePathname() !== "/contact";
 
   return (
-    <footer className="relative">
+    <footer>
       {showCta && (
-        <div className="bg-white text-black">
-          <div className="container-x section flex flex-col items-start gap-8">
-            <h2 className="heading heading-1">Got an idea?</h2>
-            <p>{"Even a rough one is fine. I'll reply within a day."}</p>
-            <Link href="/contact" className="btn !bg-black !text-white hover:!bg-[#333]">
+        <div className="container-x pb-20 md:pb-28">
+          <div className="flex flex-col items-start gap-6 rounded-3xl bg-amber px-7 py-14 text-ink md:px-14 md:py-20">
+            <h2 className="heading heading-2">Got an idea?</h2>
+            <p className="max-w-md text-pretty text-lg">{"Even a rough one is fine. Tell me about it and I'll reply within a day."}</p>
+            <Link href="/contact" className="btn btn-ink mt-2">
               Start a project
             </Link>
           </div>
         </div>
       )}
-      <div className="border-t border-line bg-black">
-        <div className="container-x flex flex-col gap-4 py-8 text-base text-muted sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-line">
+        <div className="container-x flex flex-col gap-3 py-8 text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}. Based in {site.coverage.base}.
           </p>
-          <ul className="-mx-2 flex flex-wrap">
+          <ul className="-mx-3 flex flex-wrap">
             {links.map((l) => (
               <li key={l.label}>
-                <a href={l.href} className="flex min-h-11 items-center px-2 text-white underline-offset-[6px] hover:underline">
+                <a href={l.href} className="flex min-h-11 items-center px-3 transition-colors hover:text-foreground">
                   {l.label}
                 </a>
               </li>

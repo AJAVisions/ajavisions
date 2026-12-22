@@ -2,15 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { AmbientField } from "@/components/ambient-field";
 import "./globals.css";
 
-const archivo = localFont({
-  src: "../fonts/archivo.woff2",
-  variable: "--font-archivo",
-  weight: "100 900",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
-});
+const inter = localFont({ src: "../fonts/inter.woff2", variable: "--font-inter", weight: "100 900" });
 
 export const metadata: Metadata = {
   title: {
@@ -18,22 +12,22 @@ export const metadata: Metadata = {
     template: "%s | AJA Visions",
   },
   description:
-    "Aidan Anderson films events, brands and monthly social content across the North West, cut for every screen.",
+    "Aidan Anderson films social content, ads and brand films for businesses across Cheshire and the North West.",
   openGraph: {
     title: "AJA Visions | Video production",
-    description: "A video production company that helps brands grow online. From live events to monthly social content.",
+    description: "Social content, ads and brand films for businesses across Cheshire and the North West.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#0b1c22",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={archivo.variable}>
+    <html lang="en-GB" className={inter.variable}>
       <body className="relative flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -41,7 +35,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <AmbientField />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="relative flex-1 outline-none">
           {children}
