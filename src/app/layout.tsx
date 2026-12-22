@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { AmbientField } from "@/components/ambient-field";
 import "./globals.css";
 
 const archivo = localFont({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
+        <AmbientField />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="relative flex-1 outline-none">
           {children}

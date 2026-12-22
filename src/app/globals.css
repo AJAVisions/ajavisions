@@ -49,6 +49,9 @@
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
+@utility heading-1 {
+  font-size: clamp(3.1rem, 9.5vw, 9.5rem);
+}
 @utility heading-2 {
   font-size: clamp(2.5rem, 5vw, 4.75rem);
 }
@@ -85,28 +88,22 @@
   }
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: portrait to widescreen, driven by the scroll ---------- */
 .hero {
   /* One unit for photo and type, so they keep their relationship on short or wide screens. */
-  --u: clamp(9px, min(1vw, 1.62svh), 17px);
+  --u: clamp(9px, min(1vw, 1.62svh), 20px);
   --photo-w: calc(var(--u) * 58);
   --size: calc(var(--u) * 10.6);
+  /* Set from the scroll position: 0 is the portrait frame, 1 is widescreen. */
+  --p: 0;
+  --q: calc(1 - var(--p));
+  position: relative;
+  isolation: isolate;
+  background: #000;
+}
+.hero-pin {
   position: relative;
   overflow: clip;
-  isolation: isolate;
-}
-/* Settles the jacket into the page instead of slicing it off. */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 9rem;
-  z-index: 2;
-  background: linear-gradient(transparent, #000);
-  pointer-events: none;
-}
-.hero-inner {
-  min-height: clamp(38rem, 100svh, 66rem);
 }
 .hero-photo {
   position: absolute;
@@ -115,6 +112,7 @@
   width: var(--photo-w);
   aspect-ratio: 2 / 3;
   pointer-events: none;
+  transform-origin: 0 0;
 }
 .hero-photo img {
   position: absolute;
@@ -124,14 +122,11 @@
 }
 .hero-photo--frame {
   z-index: 0;
-  clip-path: inset(15% 0 47.5% 0);
-  transition: clip-path 1.1s var(--ease-pull);
+  clip-path: inset(calc(13.5% * var(--q)) calc(25.4% * var(--q)) calc(26.5% * var(--q)) calc(24% * var(--q)));
 }
-.hero[data-settled="true"] .hero-photo--frame {
-  clip-path: inset(13.5% 25.4% 26.5% 24%);
-}
+/* The backdrop brightens as it opens, so the cut-out settles back into the real photograph. */
 .hero-photo--frame img {
-  filter: brightness(0.62) saturate(1.1);
+  filter: brightness(calc(0.62 + 0.38 * var(--p))) saturate(1.05);
 }
 .hero-photo--cut {
   z-index: 2;
@@ -142,28 +137,82 @@
   font-size: var(--size);
   white-space: nowrap;
 }
+.hero-line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero-line > span {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span {
+    animation: line-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .hero-line:nth-child(2) > span {
+    animation-delay: 0.09s;
+  }
+  .hero-line:nth-child(3) > span {
+    animation-delay: 0.18s;
+  }
+}
+@keyframes line-in {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@media (width >= 64rem) {
+  .hero-pin {
+    height: max(100svh, 38rem);
+  }
+  .hero-pin::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 9rem;
+    z-index: 2;
+    opacity: var(--q);
+    background: linear-gradient(transparent, #000);
+    pointer-events: none;
+  }
+  .hero-title,
+  .hero-copy {
+    opacity: calc(1 - var(--p) * 3);
+    transform: translateY(calc(var(--p) * -14vh));
+  }
+}
+@media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    height: calc(max(100svh, 38rem) + 85svh);
+  }
+  .hero-pin {
+    position: sticky;
+    top: 0;
+  }
+  .hero-photo {
+    transform: translate(calc(var(--dx, 0px) * var(--p)), calc(var(--dy, 0px) * var(--p))) scale(calc(1 + (var(--s, 1) - 1) * var(--p)));
+  }
+}
 
 @media (width < 64rem) {
   .hero {
     --photo-w: min(118vw, 44rem);
     --size: clamp(3.1rem, 17vw, 9rem);
   }
-  .hero-inner {
-    min-height: 0;
-  }
-  .hero::after {
-    display: none;
-  }
   .hero-stage {
     position: relative;
     height: calc(var(--photo-w) * 0.98);
     margin-top: calc(var(--photo-w) * -0.19);
-    overflow-y: clip;
+    margin-inline: calc(50% - 50vw);
+    overflow: clip;
   }
   .hero-stage::after {
     content: "";
     position: absolute;
-    inset: auto -100vw 0;
+    inset: auto 0 0;
     height: 7rem;
     z-index: 2;
     background: linear-gradient(transparent, #000);
@@ -173,6 +222,60 @@
     left: 50%;
     top: 0;
     translate: -52% 0;
+  }
+  /* Widens to the edges of the phone and shortens slightly, so it finishes landscape. */
+  .hero-photo--frame {
+    clip-path: inset(calc(13.5% + 1.5% * var(--p)) calc(25.4% * var(--q)) calc(26.5% + 19% * var(--p)) calc(24% * var(--q)));
+  }
+}
+
+/* ---------- Work rows fill with white when pointed at, or when centred on a phone ---------- */
+.row {
+  position: relative;
+  isolation: isolate;
+}
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s var(--ease-pull);
+}
+.row-title,
+.row-text,
+.row-clients {
+  transition:
+    color 0.3s 0.06s,
+    transform 0.45s var(--ease-pull);
+}
+.row-clients {
+  color: var(--color-muted);
+}
+.row[data-on="true"]::before {
+  transform: none;
+}
+.row[data-on="true"] :is(.row-title, .row-text) {
+  color: #000;
+}
+.row[data-on="true"] .row-clients {
+  color: #4a4a4a;
+}
+@media (width >= 64rem) {
+  .row[data-on="true"] .row-title {
+    transform: translateX(1.75rem);
+  }
+}
+
+.quote-in {
+  animation: quote-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateX(2.5rem);
   }
 }
 

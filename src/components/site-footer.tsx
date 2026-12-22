@@ -11,17 +11,17 @@ export function SiteFooter() {
   return (
     <footer className="relative">
       {showCta && (
-        <div className="border-t border-line">
+        <div className="bg-white text-black">
           <div className="container-x section flex flex-col items-start gap-8">
-            <h2 className="heading heading-2">Got an idea?</h2>
+            <h2 className="heading heading-1">Got an idea?</h2>
             <p>{"Even a rough one is fine. I'll reply within a day."}</p>
-            <Link href="/contact" className="btn">
+            <Link href="/contact" className="btn !bg-black !text-white hover:!bg-[#333]">
               Start a project
             </Link>
           </div>
         </div>
       )}
-      <div className="border-t border-line">
+      <div className="border-t border-line bg-black">
         <div className="container-x flex flex-col gap-4 py-8 text-base text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}. Based in {site.coverage.base}.
