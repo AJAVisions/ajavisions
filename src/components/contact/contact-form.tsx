@@ -61,7 +61,7 @@ export function ContactForm() {
         <div>
           <p className="text-4xl font-medium tracking-[-0.04em]">Got it, thank you!</p>
           <p className="mt-3 text-muted">
-            {"I'll give it a proper read and get back to you within a day or two. Speak soon, Aidan."}
+            {"I'll give it a proper read and get back to you within a day. Speak soon, Aidan."}
           </p>
         </div>
       </div>
