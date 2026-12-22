@@ -1,11 +1,24 @@
 "use client";
 
-import { useActionState } from "react";
+import { useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
-import { sendInquiry, type ContactState } from "@/app/contact/actions";
 import { SERVICES } from "@/app/contact/services";
+import { site } from "@/lib/site";
 
-const initial: ContactState = { status: "idle" };
+/** Netlify collects the form. The address and field names must match public/__forms.html. */
+const FORM_NAME = "contact";
+const FORM_URL = "/__forms.html";
+
+type Errors = Partial<Record<"name" | "email" | "message", string>>;
+
+function check(data: FormData): Errors {
+  const value = (key: string) => String(data.get(key) ?? "").trim();
+  const errors: Errors = {};
+  if (value("name").length < 2) errors.name = "What should I call you?";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value("email"))) errors.email = "I'll need a working email so I can reply.";
+  if (value("message").length < 10) errors.message = "Tell me a little more so I know how I can help.";
+  return errors;
+}
 
 const inputCls =
   "peer w-full rounded-xl border border-[#5d7a80] bg-background px-4 py-3.5 text-lg text-foreground placeholder:text-[#8ba3a8] outline-none transition-colors hover:border-foreground/60 focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:px-5 md:py-4";
@@ -40,8 +53,38 @@ function Field({
 }
 
 export function ContactForm() {
-  const [state, action, pending] = useActionState(sendInquiry, initial);
-  const err = state.fieldErrors ?? {};
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [err, setErr] = useState<Errors>({});
+  const pending = status === "sending";
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const errors = check(data);
+    setErr(errors);
+    const first = Object.keys(errors)[0];
+    if (first) {
+      form.querySelector<HTMLElement>(`#field-${first}`)?.focus();
+      return;
+    }
+
+    setStatus("sending");
+    const fields = new URLSearchParams();
+    data.forEach((value, key) => {
+      if (typeof value === "string") fields.append(key, value.trim());
+    });
+    try {
+      const response = await fetch(FORM_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: fields.toString(),
+      });
+      setStatus(response.ok ? "sent" : "failed");
+    } catch {
+      setStatus("failed");
+    }
+  };
   const aria = (name: keyof typeof err) => ({
     id: `field-${name}`,
     name,
@@ -49,7 +92,7 @@ export function ContactForm() {
     "aria-describedby": err[name] ? `field-${name}-error` : undefined,
   });
 
-  if (state.status === "success") {
+  if (status === "sent") {
     return (
       <div
         role="status"
@@ -67,7 +110,9 @@ export function ContactForm() {
 
   return (
     <form
-      action={action}
+      name={FORM_NAME}
+      method="POST"
+      onSubmit={submit}
       noValidate
       className="relative flex flex-col gap-8 rounded-3xl border border-line bg-surface p-5 sm:p-8 md:p-10"
     >
@@ -78,7 +123,6 @@ export function ContactForm() {
             autoComplete="name"
             required
             placeholder="What should I call you?"
-            defaultValue={state.values?.name}
             className={inputCls}
           />
         </Field>
@@ -89,7 +133,6 @@ export function ContactForm() {
             autoComplete="email"
             required
             placeholder="So I can get back to you"
-            defaultValue={state.values?.email}
             className={inputCls}
           />
         </Field>
@@ -101,7 +144,6 @@ export function ContactForm() {
           name="business"
           autoComplete="organization"
           placeholder="If you have one"
-          defaultValue={state.values?.business}
           className={inputCls}
         />
       </Field>
@@ -118,7 +160,6 @@ export function ContactForm() {
                 type="radio"
                 name="service"
                 value={s}
-                defaultChecked={state.values?.service === s}
                 className="peer sr-only"
               />
               <span className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-base text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground">
@@ -134,12 +175,13 @@ export function ContactForm() {
           {...aria("message")}
           rows={4}
           required
-          defaultValue={state.values?.message}
           placeholder="What you have in mind, when you need it, and a rough budget if you know it. Nothing's too small."
           className={`${inputCls} resize-none`}
         />
       </Field>
 
+      <input type="hidden" name="form-name" value={FORM_NAME} />
+      <input type="hidden" name="subject" value="New enquiry from the AJA Visions website" />
       <div aria-hidden className="absolute -left-[9999px]">
         <label htmlFor="company_website">Company website</label>
         <input id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />
@@ -147,7 +189,20 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p role="alert" className="text-base text-red-400 sm:order-2">
-          {state.status === "error" ? state.message : null}
+          {status === "failed" && (
+            <>
+              {"That didn't send, sorry. Please try again"}
+              {site.links.email && (
+                <>
+                  {" or email me at "}
+                  <a href={`mailto:${site.links.email}`} className="underline underline-offset-4">
+                    {site.links.email}
+                  </a>
+                </>
+              )}
+              .
+            </>
+          )}
         </p>
         <button type="submit" disabled={pending} className="btn sm:order-1">
           {pending ? (

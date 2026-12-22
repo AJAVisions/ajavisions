@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
 import { contactLinks, site } from "@/lib/site";
 
@@ -29,7 +29,6 @@ function Credits({ className }: { className: string }) {
 /** The last scene: an amber panel that grows to fill the screen as you reach the end of the page. */
 function Closing() {
   const ref = useRef<HTMLDivElement>(null);
-  const clip = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -38,24 +37,12 @@ function Closing() {
       el.style.setProperty("--grow", "1");
       return;
     }
-    // The clip only plays while the panel is on screen.
-    const video = clip.current;
-    const watch = new IntersectionObserver(([entry]) => {
-      if (!video) return;
-      if (entry?.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    });
-    watch.observe(el);
-    const stop = onScrollFrame(() => {
+    return onScrollFrame(() => {
       const vh = window.innerHeight;
       const grow = smooth(clamp((vh - el.getBoundingClientRect().top) / (vh * 0.85)));
       el.style.setProperty("--grow", grow.toFixed(4));
       el.dataset.header = grow > 0.98 ? "light" : "";
     });
-    return () => {
-      watch.disconnect();
-      stop();
-    };
   }, []);
 
   return (
@@ -69,8 +56,12 @@ function Closing() {
               Start a project
             </Link>
           </div>
-          <div className="closing-clip" aria-hidden>
-            <video ref={clip} src="/work/babyliss-loop.mp4" poster="/work/babyliss.webp" muted loop playsInline preload="none" tabIndex={-1} />
+          {/* Three stills that start as one pile and spread out like a hand of cards. Swap the files in /public/images to change them. */}
+          <div className="closing-fan" aria-hidden>
+            {[1, 2, 3].map((n, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={n} src={`/images/ending-${n}.webp`} alt="" loading="lazy" style={{ "--side": i - 1, zIndex: i === 1 ? 2 : 1 } as CSSProperties} />
+            ))}
           </div>
         </div>
         <Credits className="text-ink/75" />

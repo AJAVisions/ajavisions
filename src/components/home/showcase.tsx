@@ -76,7 +76,7 @@ export function Showcase() {
       const wide = desktop.matches;
 
       // Size of a clip when it is the one in the middle.
-      const fh = wide ? Math.min(H * 0.64, 700) : Math.min(H * 0.5, ((W * 0.66) / 9) * 16);
+      const fh = wide ? Math.min(H * 0.61, 680) : Math.min(H * 0.48, ((W * 0.66) / 9) * 16);
       const fw = (fh / 16) * 9;
       const ww = wide ? Math.min(W * 0.5, fh * 1.55) : W * 0.86;
       const sizes = pieces.map((p) => (p.wide ? { w: ww, h: (ww / 16) * 9 } : { w: fw, h: fh }));
@@ -86,7 +86,7 @@ export function Showcase() {
       for (let i = 1; i < sizes.length; i++) {
         centre[i] = centre[i - 1]! + ((sizes[i - 1]!.w + sizes[i]!.w) / 2) * ((1 + neighbour) / 2) + gap;
       }
-      const stripY = wide ? -H * 0.065 : -H * 0.1;
+      const stripY = wide ? -H * 0.08 : -H * 0.1;
 
       // Where the first three sit in the hero: beside the headline on a computer, under it on a phone.
       const pad = ((head.offsetParent as HTMLElement | null)?.offsetLeft ?? 0) + head.offsetLeft;
@@ -355,6 +355,7 @@ export function Showcase() {
             >
               <p className="text-amber">{p.category}</p>
               <p className="reel-title heading">{p.title}</p>
+              {(p.client || p.result) && <p className="reel-proof">{[p.client, p.result].filter(Boolean).join(". ")}.</p>}
             </div>
           ))}
 

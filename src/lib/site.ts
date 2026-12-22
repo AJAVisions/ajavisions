@@ -5,7 +5,7 @@ export const site = {
   timezone: "Europe/London",
   /** Contact links shown in the footer and on the contact page. Leave blank to hide. */
   links: {
-    email: "",
+    email: "aidan@ajavisions.co.uk",
     phone: "",
     instagram: "https://www.instagram.com/aja.visions/",
     linkedin: "",

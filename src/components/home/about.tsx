@@ -3,12 +3,6 @@
 import { useEffect, useRef } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
 
-const facts = [
-  { title: "One person, start to finish", text: "I plan it, film it and edit it, so nothing gets lost between people." },
-  { title: "Videos back within a week", text: "Most projects are delivered in the first week, ready to post." },
-  { title: "Two rounds of changes", text: "Included with every project, so it's right before it goes live." },
-];
-
 export function About() {
   const card = useRef<HTMLDivElement>(null);
 
@@ -48,17 +42,10 @@ export function About() {
             <h2 id="about-heading" className="heading heading-2">
               {"Hi, I'm Aidan."}
             </h2>
-            <p className="max-w-xl text-pretty text-lg">
+            <p className="max-w-xl text-pretty text-xl">
               {"I plan, film and edit everything myself, so you deal with one person from the first call to the final cut. I'm based in Helsby, Cheshire, and travel across the North West."}
             </p>
-            <dl className="about-facts">
-              {facts.map((f) => (
-                <div key={f.title}>
-                  <dt className="heading heading-3">{f.title}</dt>
-                  <dd className="text-pretty">{f.text}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="about-sign">Aidan Anderson, AJA Visions</p>
           </div>
         </div>
       </div>

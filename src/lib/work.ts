@@ -13,11 +13,18 @@ export type Piece = {
   category: Category;
   /** Set for widescreen videos. Everything else is treated as vertical. */
   wide?: boolean;
+  /** Shown under the title as "client. result". Leave either blank to hide it. */
+  client?: string;
+  result?: string;
 };
 
+// PLACEHOLDERS: swap in the real client and result for each video before the site goes public.
+const client = "Client name";
+const result = "One-line result goes here";
+
 export const pieces: Piece[] = [
-  { slug: "leons-story", title: "Leon's Story", category: "Brand films" },
-  { slug: "beauty", title: "Beauty ad", category: "Ad creative" },
-  { slug: "interview", title: "Interview", category: "Social media" },
-  { slug: "babyliss", title: "Branded content", category: "Ad creative" },
+  { slug: "leons-story", title: "Leon's Story", category: "Brand films", client, result },
+  { slug: "beauty", title: "Beauty ad", category: "Ad creative", client, result },
+  { slug: "interview", title: "Interview", category: "Social media", client, result },
+  { slug: "babyliss", title: "Branded content", category: "Ad creative", client, result },
 ];

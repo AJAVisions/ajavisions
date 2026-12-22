@@ -450,10 +450,15 @@ html[data-seen] .opening {
   font-size: clamp(1.6rem, 2.6vw, 2.4rem);
   white-space: nowrap;
 }
+.reel-proof {
+  margin-top: 0.3rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
 .reel-play {
   position: absolute;
   inset-inline: 0;
-  top: calc(var(--cap-top, 70%) + 4.3rem);
+  top: calc(var(--cap-top, 70%) + 5.9rem);
   display: flex;
   justify-content: center;
 }
@@ -472,6 +477,19 @@ html[data-seen] .opening {
 }
 .reel-foot .chip[aria-pressed="true"] {
   background: var(--color-foreground);
+}
+@media (width < 24rem) {
+  .reel-foot {
+    bottom: 1.9rem;
+  }
+  .reel-foot [role="group"] {
+    gap: 0.375rem;
+  }
+  .reel-foot .chip {
+    min-height: 2.5rem;
+    padding-inline: 0.65rem;
+    font-size: 0.8125rem;
+  }
 }
 .reel-count {
   color: var(--color-muted);
@@ -520,7 +538,7 @@ html[data-seen] .opening {
     width: 21rem;
   }
   .reel-play {
-    top: calc(var(--cap-top, 70%) + 5rem);
+    top: calc(var(--cap-top, 70%) + 6.6rem);
   }
   .reel-foot {
     bottom: 2.75rem;
@@ -642,18 +660,8 @@ html[data-seen] .opening {
   opacity: clamp(0, calc((var(--open) - 0.5) * 2.4), 1);
   translate: 0 calc(var(--shut) * 1.5rem);
 }
-.about-facts {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: 0.75rem;
-}
-.about-facts > div {
-  padding-top: 1.1rem;
-  border-top: 1px solid rgb(11 28 34 / 0.2);
-}
-.about-facts dd {
-  margin-top: 0.35rem;
-  opacity: 0.75;
+.about-sign {
+  font-weight: 550;
 }
 @media (width >= 64rem) {
   .about {
@@ -701,18 +709,10 @@ html[data-seen] .opening {
     margin: 0;
     padding: 3rem 3.5rem 3rem 3rem;
   }
-  .about-facts > div {
-    border-color: var(--color-line);
-  }
 }
 @media (width >= 80rem) {
   .about-copy {
     padding-inline: 3.5rem 4rem;
-  }
-  .about-facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
-    margin-top: 1.5rem;
   }
 }
 
@@ -770,8 +770,8 @@ html[data-seen] .opening {
 .closing-body > * {
   translate: 0 calc(var(--rest) * 3.5rem);
 }
-.closing-body > .closing-clip {
-  translate: 0 calc(var(--rest) * 7rem);
+.closing-body > .closing-fan {
+  translate: none;
 }
 .closing-body h2 {
   font-size: clamp(2.8rem, 6.4vw, 5.75rem);
@@ -782,23 +782,27 @@ html[data-seen] .opening {
   align-items: flex-start;
   gap: 1.5rem;
 }
-/* One clip in a tall rounded window, to end on moving pictures. */
-.closing-clip {
+/* Three stills that start as one pile and spread out like a hand of cards. */
+.closing-fan {
+  --w: 27vw;
   position: relative;
-  width: 10.5rem;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  border-radius: 9999px;
-  background: #d9952f;
-  box-shadow: 0 40px 70px -30px rgb(70 35 0 / 0.65);
-  scale: calc(0.86 + 0.14 * var(--grow));
+  align-self: center;
+  width: calc(var(--w) * 2.9);
+  height: calc(var(--w) * 16 / 9 + 2rem);
 }
-.closing-clip video {
+.closing-fan img {
+  --out: calc(var(--side) * var(--grow));
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  max-width: none;
+  aspect-ratio: 9 / 16;
+  border-radius: 1rem;
   object-fit: cover;
+  box-shadow: 0 30px 60px -25px rgb(70 35 0 / 0.6);
+  translate: calc(-50% + var(--out) * var(--w) * 0.92) calc(-50% + var(--rest) * 4rem + var(--out) * var(--out) * 1.4rem);
+  rotate: calc(var(--out) * 7deg);
 }
 @media (width >= 64rem) {
   .closing-body {
@@ -807,10 +811,92 @@ html[data-seen] .opening {
     justify-content: space-between;
     gap: 4rem;
   }
-  .closing-clip {
-    /* Never taller than about two thirds of the screen. */
-    width: min(clamp(15rem, 21vw, 21rem), 36svh);
-    margin-right: 6%;
+  .closing-fan {
+    --w: min(clamp(10rem, 14.5vw, 15rem), 30svh);
+    flex: none;
+    margin-right: 2%;
+  }
+}
+
+/* ---------- How it works: cards that stack as you scroll ---------- */
+.process {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: 1rem;
+}
+.process-cards {
+  display: grid;
+  gap: 1.25rem;
+  /* Room for the last card to rest on the pile before the section ends. */
+  padding-bottom: 2rem;
+}
+.process-card {
+  --covered: 0;
+  position: sticky;
+  /* Each card stops a little lower than the one before, so the edges of the pile stay visible. */
+  top: calc(5.75rem + var(--i) * 0.9rem);
+  display: grid;
+  gap: 1.5rem;
+  min-height: 17.5rem;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-surface), #2a5f6e calc(var(--i) * 13%));
+  box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.6);
+  scale: calc(1 - var(--covered) * 0.045);
+  transform-origin: 50% 0;
+}
+.process-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-ink);
+  opacity: calc(var(--covered) * 0.45);
+  pointer-events: none;
+}
+.process-number {
+  font-size: clamp(3.25rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--color-amber);
+}
+/* The last card has nothing to wait for, so it scrolls normally and can never be cut off on a short screen. */
+.process-price {
+  position: relative;
+  top: auto;
+  border-color: transparent;
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+.process-price .process-number {
+  color: var(--color-ink);
+}
+@media (height < 35rem) {
+  .process-card {
+    position: relative;
+    top: auto;
+  }
+}
+@media (width >= 64rem) {
+  .process {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .process-intro {
+    position: sticky;
+    top: 7rem;
+  }
+  .process-card {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    min-height: 19rem;
+    padding: 2.75rem;
+    top: calc(6.5rem + var(--i) * 1.1rem);
+  }
+  .process-price {
+    top: auto;
   }
 }
 

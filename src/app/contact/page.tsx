@@ -6,7 +6,7 @@ import { contactLinks, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell Aidan about your project: events, brand films, social content and video strategy.",
+  description: "Tell Aidan about your project: social content, ads, brand films and events across Cheshire and the North West.",
 };
 
 const steps = [
@@ -31,6 +31,9 @@ export default function ContactPage() {
           </h1>
           <p className="mt-8 max-w-md text-pretty">
             {`Tell me what you have in mind and I'll reply within a day. I'm based in ${site.coverage.base} and happy to come to you.`}
+          </p>
+          <p className="mt-4 max-w-md text-pretty text-muted">
+            {`Packages start from ${site.pricing.monthlyFrom} a month, and you always get a clear quote before anything is booked.`}
           </p>
           <ol className="mt-12 flex max-w-md list-decimal flex-col gap-5 pl-6 marker:font-semibold">
             {steps.map((s) => (

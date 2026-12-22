@@ -8,7 +8,25 @@ import "./globals.css";
 
 const inter = localFont({ src: "../fonts/inter.woff2", variable: "--font-inter", weight: "100 900" });
 
+/** The site's public address. Netlify supplies URL when it builds. Update the fallback once the domain is connected. */
+const siteUrl = process.env.URL ?? "https://ajavisions.netlify.app";
+
+/** Tells search engines this is a local video business, which helps with searches like "videographer Cheshire". */
+const listing = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "AJA Visions",
+  description: "Social content, ads and brand films for businesses across Cheshire and the North West.",
+  url: siteUrl,
+  email: "aidan@ajavisions.co.uk",
+  founder: { "@type": "Person", name: "Aidan Anderson" },
+  address: { "@type": "PostalAddress", addressLocality: "Helsby", addressRegion: "Cheshire", addressCountry: "GB" },
+  areaServed: ["Cheshire", "North West England", "North Wales"],
+  priceRange: "From £400 a month",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "AJA Visions | Video production",
     template: "%s | AJA Visions",
@@ -19,6 +37,8 @@ export const metadata: Metadata = {
     title: "AJA Visions | Video production",
     description: "Social content, ads and brand films for businesses across Cheshire and the North West.",
     type: "website",
+    locale: "en_GB",
+    siteName: "AJA Visions",
   },
 };
 
@@ -51,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listing) }} />
         <SmoothScroll />
         <Cursor />
       </body>
