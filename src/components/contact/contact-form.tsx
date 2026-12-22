@@ -1,14 +1,14 @@
 "use client";
 
 import { useActionState } from "react";
-import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { sendInquiry, type ContactState } from "@/app/contact/actions";
 import { SERVICES } from "@/app/contact/services";
 
 const initial: ContactState = { status: "idle" };
 
 const inputCls =
-  "peer w-full rounded-xl border border-line bg-background px-4 py-3.5 text-lg tracking-tight text-foreground placeholder:text-neutral-500 outline-none transition-colors hover:border-foreground/50 focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:px-5 md:py-4 md:text-xl";
+  "peer w-full rounded-xl border border-[#767676] bg-background px-4 py-3.5 text-lg text-foreground placeholder:text-[#949494] outline-none transition-colors hover:border-foreground/50 focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:px-5 md:py-4";
 
 function Field({
   label,
@@ -25,9 +25,9 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={`field-${name}`} className="label-mono flex items-center gap-3 text-foreground">
+      <label htmlFor={`field-${name}`} className="font-semibold">
         {label}
-        {optional && <span className="normal-case tracking-normal">(optional)</span>}
+        {optional && <span className="font-normal text-muted"> (optional)</span>}
       </label>
       {children}
       {error && (
@@ -53,13 +53,10 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="flex min-h-96 animate-fade flex-col items-start justify-center gap-6 rounded-md border border-line bg-surface p-8 md:p-12"
+        className="flex min-h-96 flex-col items-start justify-center gap-6 rounded-3xl border border-line bg-surface p-8 md:p-12"
       >
-        <span className="flex size-14 items-center justify-center rounded-full bg-foreground text-background">
-          <Check className="size-6" aria-hidden />
-        </span>
         <div>
-          <p className="text-4xl font-medium tracking-[-0.04em]">Got it, thank you!</p>
+          <p className="display text-5xl [font-stretch:80%] md:text-6xl">Got it, thank you!</p>
           <p className="mt-3 text-muted">
             {"I'll give it a proper read and get back to you within a day. Speak soon, Aidan."}
           </p>
@@ -110,9 +107,9 @@ export function ContactForm() {
       </Field>
 
       <fieldset className="flex flex-col gap-5">
-  <legend className="label-mono mb-4 text-foreground">
+  <legend className="mb-4 font-semibold">
   {"What can I help with?"}{" "}
-  <span className="whitespace-nowrap normal-case tracking-normal">(pick one if you know)</span>
+  <span className="font-normal text-muted">(pick one if you know)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {SERVICES.map((s) => (
@@ -152,14 +149,14 @@ export function ContactForm() {
         <p role="alert" className="text-base text-red-400 sm:order-2">
           {state.status === "error" ? state.message : null}
         </p>
-        <button type="submit" disabled={pending} className="btn btn-solid h-14 px-8 text-base sm:order-1">
+        <button type="submit" disabled={pending} className="btn btn-solid sm:order-1">
           {pending ? (
             <>
               Sending <Loader2 className="size-4 animate-spin" aria-hidden />
             </>
           ) : (
             <>
-              Send message <ArrowRight className="size-4" aria-hidden />
+              Send message
             </>
           )}
         </button>

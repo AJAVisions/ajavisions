@@ -1,60 +1,98 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { VideoPlayer } from "@/components/video-player";
-import { site } from "@/lib/site";
+import { useEffect, useState } from "react";
+import type { Format } from "@/lib/video";
+
+const formats: { id: Format; label: string; note: string; icon: string }[] = [
+  { id: "reel", label: "Reel", note: "Vertical, for Instagram, TikTok and Shorts.", icon: "h-6 w-[0.84rem]" },
+  { id: "post", label: "Post", note: "Portrait, for the feed and paid ads.", icon: "h-6 w-[1.2rem]" },
+  { id: "film", label: "Film", note: "Widescreen, for your website and YouTube.", icon: "h-[1.1rem] w-8" },
+];
+
+function Photo({ kind }: { kind: "frame" | "cut" }) {
+  const base = kind === "cut" ? "/images/aidan-cut" : "/images/aidan";
+  return (
+    <div className={`hero-photo hero-photo--${kind}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${base}-1440.webp`}
+        srcSet={`${base}-800.webp 800w, ${base}-1440.webp 1440w`}
+        sizes="(min-width: 64rem) 58vw, 118vw"
+        width={1440}
+        height={2160}
+        alt={kind === "cut" ? "Aidan Anderson with a cinema camera on his shoulder" : ""}
+        fetchPriority="high"
+      />
+    </div>
+  );
+}
 
 export function Hero() {
+  // Opens wide, then reframes to vertical once so visitors see what the buttons do.
+  const [format, setFormat] = useState<Format>("film");
+
+  useEffect(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const id = setTimeout(() => setFormat((f) => (f === "film" ? "reel" : f)), still ? 0 : 900);
+    return () => clearTimeout(id);
+  }, []);
+
+  const current = formats.find((f) => f.id === format) ?? formats[0]!;
+
   return (
-    <section id="top" aria-labelledby="hero-heading" className="container-x pb-16 pt-28 md:pb-24 md:pt-32">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
-        <div className="flex flex-col gap-8">
-          <p className="label-mono">{`${site.owner} — Video production`}</p>
-          <h1
-            id="hero-heading"
-            className="text-balance text-4xl font-medium leading-[1.05] tracking-[-0.04em] md:text-6xl"
-          >
-            {"Video production that helps brands grow online."}
-          </h1>
-          <p className="max-w-lg text-pretty text-lg leading-relaxed text-foreground/90 md:text-xl">
-            {"Hey, I'm "}
-            <span className="font-medium text-foreground">{site.owner.split(" ")[0]}</span>
-            {". From launches and live events to monthly social content, I film it all and turn it into videos that get your brand seen, remembered and chosen."}
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link href="/contact" className="btn btn-solid">
-              Start your project <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link href="/#work" className="btn btn-ghost">
-              See my work
-            </Link>
-          </div>
+    <section id="top" aria-labelledby="hero-heading" data-format={format} className="hero">
+      <div className="hero-inner container-x flex flex-col pb-14 pt-24 lg:pb-8 lg:pt-24">
+        <h1 id="hero-heading" className="hero-title display -ml-[0.04em]">
+          Video that
+          <br />
+          grows your
+          <br />
+          brand.
+        </h1>
+
+        <div className="hero-stage lg:contents">
+          <Photo kind="frame" />
+          <Photo kind="cut" />
         </div>
 
-        <figure className="w-full max-w-md lg:ml-auto">
-          <div className="relative aspect-[4/5] max-h-[70vh] overflow-hidden rounded-sm bg-line">
-            <Image
-              src="/images/aidan.jpg"
-              alt={`${site.owner} filming with a cinema camera on his shoulder`}
-              fill
-              priority
-              sizes="(min-width: 1024px) 28rem, 100vw"
-              className="object-cover object-[50%_30%]"
-            />
+        <div className="relative z-[3] flex flex-col gap-8 pt-6 lg:mt-auto lg:max-w-[27rem] lg:gap-6 lg:pt-6">
+          <div className="order-2 flex flex-col gap-7 lg:order-1 lg:gap-5">
+            <p className="text-pretty text-lg lg:leading-normal">
+              {"Hey, I'm Aidan. I film events, brands and monthly social content across the North West, then cut it for wherever your customers are watching."}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact" className="btn btn-solid">
+                Start a project
+              </Link>
+              <Link href="/#work" className="btn btn-ghost">
+                See my work
+              </Link>
+            </div>
           </div>
-          <figcaption className="mt-3 flex items-center justify-between">
-            <span className="label-mono">{site.owner}</span>
-            <span className="label-mono">{site.location}</span>
-          </figcaption>
-        </figure>
-      </div>
 
-      <div className="mt-20 md:mt-28">
-        <div className="mb-4 flex items-center justify-between border-t border-line pt-5">
-          <h2 className="label-mono text-foreground">Showreel</h2>
-          <span className="label-mono">2026</span>
+          <div className="order-1 lg:order-2">
+            <div role="group" aria-label="See the same shot in a different shape" className="flex gap-2">
+              {formats.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={f.id === format}
+                  onClick={() => setFormat(f.id)}
+                  className={`flex h-14 flex-1 cursor-pointer items-center justify-center gap-3 px-3 font-semibold transition-colors lg:flex-none lg:px-5 ${
+                    f.id === format ? "bg-white text-black" : "text-white hover:bg-white/15"
+                  }`}
+                >
+                  <span aria-hidden className={`block border-2 border-current ${f.icon}`} />
+                  {f.label}
+                </button>
+              ))}
+            </div>
+            <p aria-live="polite" className="mt-3 text-base text-muted lg:mt-2">
+              {current.note}
+            </p>
+          </div>
         </div>
-        <VideoPlayer title={`${site.name} Showreel`} label="Showreel 2026" url={site.showreel || undefined} />
       </div>
     </section>
   );

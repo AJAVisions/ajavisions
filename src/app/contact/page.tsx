@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { CoverageMap } from "@/components/contact/coverage-map";
-import { LocalTime } from "@/components/home/local-time";
+import { Faq } from "@/components/contact/faq";
 import { contactLinks, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell AJA Visions about your project — promotional films, social content and video strategy.",
+  description: "Tell Aidan about your project: events, brand films, social content and video strategy.",
 };
 
 const steps = [
@@ -20,84 +19,46 @@ export default function ContactPage() {
   const links = contactLinks();
 
   return (
-    <section className="container-x pb-24 pt-32 md:pb-36 md:pt-44">
-      <p className="label-mono animate-fade text-foreground">{"Now booking new projects"}</p>
-      <h1 className="mt-6 max-w-5xl text-[clamp(3rem,9vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.06em]">
-        <span className="-mb-[0.14em] block overflow-hidden pb-[0.2em]">
-          <span className="block animate-rise [animation-delay:100ms]">{"Let's make"}</span>
-        </span>
-        <span className="-mb-[0.14em] block overflow-hidden pb-[0.2em]">
-          <span className="block animate-rise [animation-delay:220ms]">
-            something good.
-          </span>
-        </span>
-      </h1>
-
-      <div className="mt-16 grid gap-16 border-t border-line pt-10 md:mt-24 md:grid-cols-12 md:gap-8">
-        <aside className="flex animate-fade flex-col gap-12 [animation-delay:500ms] md:col-span-4">
-          <dl className="grid grid-cols-2 gap-6">
-            <div>
-              <dt className="label-mono mb-2">I usually reply</dt>
-              <dd className="text-base">Within a day</dd>
-            </div>
-            <div>
-              <dt className="label-mono mb-2">My time</dt>
-              <dd className="text-base">
-                <LocalTime />
-              </dd>
-            </div>
-            <div>
-              <dt className="label-mono mb-2">Based in</dt>
-              <dd className="text-base">{site.coverage.base}</dd>
-            </div>
-            <div>
-              <dt className="label-mono mb-2">Travel</dt>
-              <dd className="text-base">Happy to come to you</dd>
-            </div>
-          </dl>
-
-          <div>
-            <p className="label-mono mb-5">What happens next</p>
-            <ol className="flex flex-col">
-              {steps.map((s, i) => (
-                <li key={s.title} className="flex gap-5 border-t border-line py-5">
-                  <span className="label-mono pt-1 text-foreground">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <p className="font-medium tracking-tight">{s.title}</p>
-                    <p className="mt-1 text-base leading-relaxed text-muted">{s.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
+    <div className="container-x flex flex-col gap-28 pb-28 pt-32 md:gap-40 md:pb-40 md:pt-44">
+      <section className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-6">
+          <h1 className="display text-[clamp(3.2rem,8.2vw,8.4rem)] [font-stretch:80%]">
+            {"Let's make"}
+            <br />
+            something
+            <br />
+            good.
+          </h1>
+          <p className="mt-8 max-w-md text-pretty text-xl leading-normal">
+            {`Tell me what you have in mind and I'll reply within a day. I'm based in ${site.coverage.base} and happy to come to you.`}
+          </p>
+          <ol className="mt-12 flex max-w-md list-decimal flex-col gap-5 pl-6 marker:font-semibold">
+            {steps.map((s) => (
+              <li key={s.title} className="pl-2">
+                <p className="font-semibold">{s.title}</p>
+                <p className="text-muted">{s.text}</p>
+              </li>
+            ))}
+          </ol>
           {links.length > 0 && (
-            <ul className="flex flex-col border-t border-line">
+            <ul className="mt-10 flex flex-wrap gap-x-6">
               {links.map((l) => (
-                <li key={l.label} className="border-b border-line">
-                  <a href={l.href} className="group flex items-center justify-between py-4 text-base">
-                    <span className="label-mono">{l.label}</span>
-                    <span className="flex items-center gap-2">
-                      {l.value}
-                      <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden />
-                    </span>
+                <li key={l.label}>
+                  <a href={l.href} className="flex min-h-11 items-center font-semibold underline underline-offset-[6px] hover:no-underline">
+                    {l.value}
                   </a>
                 </li>
               ))}
             </ul>
           )}
-        </aside>
-
-        <div className="flex animate-fade flex-col gap-8 [animation-delay:650ms] md:col-span-7 md:col-start-6">
-          <div id="enquiry" className="scroll-mt-24">
-            <ContactForm />
-          </div>
         </div>
-      </div>
+        <div id="enquiry" className="scroll-mt-24 lg:col-span-6">
+          <ContactForm />
+        </div>
+      </section>
 
-      <div className="mt-16 md:mt-24">
-        <CoverageMap />
-      </div>
-    </section>
+      <Faq />
+      <CoverageMap />
+    </div>
   );
 }

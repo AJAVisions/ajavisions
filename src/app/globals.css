@@ -1,79 +1,16 @@
 @import "tailwindcss";
 
+/* The page is black and white. Footage and photography are the only colour. */
 @theme inline {
   --color-background: #000000;
-  --color-surface: #0a0a0a;
-  --color-foreground: #f5f5f5;
-  --color-muted: #d4d4d4;
-  --color-line: rgb(255 255 255 / 0.28);
+  --color-surface: #0d0d0d;
+  --color-foreground: #ffffff;
+  --color-muted: #b8b8b8;
+  --color-line: rgb(255 255 255 / 0.26);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-rise: rise 1.2s cubic-bezier(0.19, 1, 0.22, 1) both;
-  --animate-fade: fade 1.2s cubic-bezier(0.19, 1, 0.22, 1) both;
-  --animate-sweep: sweep 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  --animate-blink: blink 1.6s steps(2, jump-none) infinite;
-  --animate-scroll-line: scroll-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  @keyframes rise {
-    from {
-      transform: translateY(110%);
-    }
-    to {
-      transform: translateY(0);
-    }
-  }
-  @keyframes fade {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes sweep {
-    from {
-      transform: translateX(-120%);
-    }
-    to {
-      transform: translateX(120%);
-    }
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-  @keyframes scroll-line {
-    0% {
-      transform: scaleY(0);
-      transform-origin: top;
-    }
-    45% {
-      transform: scaleY(1);
-      transform-origin: top;
-    }
-    55% {
-      transform: scaleY(1);
-      transform-origin: bottom;
-    }
-    100% {
-      transform: scaleY(0);
-      transform-origin: bottom;
-    }
-  }
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --ease-pull: cubic-bezier(0.7, 0, 0.15, 1);
+  --animate-spin: spin 1s linear infinite;
 }
 
 @layer base {
@@ -84,20 +21,22 @@
   }
   body {
     @apply text-foreground font-sans antialiased;
+    font-size: 1.125rem;
+    line-height: 1.55;
   }
   ::selection {
     background: var(--color-foreground);
     color: var(--color-background);
   }
   :focus-visible {
-    outline: 2px solid var(--color-foreground);
+    outline: 3px solid currentColor;
     outline-offset: 4px;
   }
 }
 
 @utility container-x {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1680px;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
@@ -105,13 +44,11 @@
   }
 }
 
-@utility label-mono {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.375rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-muted);
+/* Archivo runs from 62% to 125% wide. Headlines change width the way a frame changes shape. */
+@utility display {
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
 }
 
 @utility btn {
@@ -120,58 +57,159 @@
   justify-content: center;
   gap: 0.75rem;
   min-height: 3.25rem;
-  padding-inline: 1.75rem;
-  border-radius: 9999px;
-  font-size: 1rem;
-  font-weight: 500;
+  padding-inline: 1.6rem;
+  font-weight: 650;
+  font-size: 1.0625rem;
   transition:
-    background-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
-    color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
-    border-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
-    box-shadow 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-  &:hover {
-    box-shadow: 0 0 0 5px rgb(255 255 255 / 0.14);
-  }
-  & svg {
-    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-  }
-  &:hover svg {
-    transform: translateX(3px);
-  }
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
   &:disabled {
     opacity: 0.5;
     pointer-events: none;
   }
 }
-
-@utility hover-glow {
-  transition:
-    border-color 0.5s cubic-bezier(0.19, 1, 0.22, 1),
-    box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1),
-    background-color 0.5s cubic-bezier(0.19, 1, 0.22, 1),
-    translate 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-  &:hover {
-    border-color: rgb(255 255 255 / 0.75);
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.75),
-      0 0 40px -8px rgb(255 255 255 / 0.22);
-    translate: 0 -2px;
-  }
-}
-
 @utility btn-solid {
-  background: var(--color-foreground);
-  color: var(--color-background);
+  background: #fff;
+  color: #000;
   &:hover {
-    background: #ffffff;
+    background: #cfcfcf;
+  }
+}
+@utility btn-ghost {
+  border: 2px solid rgb(255 255 255 / 0.5);
+  color: #fff;
+  &:hover {
+    border-color: #fff;
+    background: #fff;
+    color: #000;
   }
 }
 
-@utility btn-ghost {
-  border: 1px solid var(--color-line);
-  color: var(--color-foreground);
-  &:hover {
-    border-color: var(--color-foreground);
+/* ---------- Hero: one shot, reframed ---------- */
+.hero {
+  /* One unit for photo and type, so they keep their relationship on short or wide screens. */
+  --u: clamp(9px, min(1vw, 1.62svh), 17px);
+  --photo-w: calc(var(--u) * 58);
+  --size: calc(var(--u) * 11.1);
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+/* Settles the jacket into the page instead of slicing it off. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 9rem;
+  z-index: 2;
+  background: linear-gradient(transparent, #000);
+  pointer-events: none;
+}
+.hero-inner {
+  min-height: clamp(38rem, 100svh, 66rem);
+}
+.hero-photo {
+  position: absolute;
+  right: calc(max(0px, (100vw - 1680px) / 2) - var(--photo-w) * 0.045);
+  top: calc(var(--photo-w) * -0.09);
+  width: var(--photo-w);
+  aspect-ratio: 2 / 3;
+  pointer-events: none;
+}
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-photo--frame {
+  z-index: 0;
+  transition: clip-path 1s var(--ease-pull);
+}
+.hero-photo--frame img {
+  filter: brightness(0.62) saturate(1.1);
+}
+.hero-photo--cut {
+  z-index: 2;
+}
+/* Each inset is a true 9:16, 4:5 or 16:9 crop of the same 2:3 photo. */
+.hero[data-format="reel"] .hero-photo--frame {
+  clip-path: inset(13.5% 25.4% 26.5% 24%);
+}
+.hero[data-format="post"] .hero-photo--frame {
+  clip-path: inset(13.5% 13.6% 24.5% 12%);
+}
+.hero[data-format="film"] .hero-photo--frame {
+  clip-path: inset(15% 0 47.5% 0);
+}
+.hero-title {
+  position: relative;
+  z-index: 1;
+  font-size: var(--size);
+  line-height: 0.95;
+  white-space: nowrap;
+  transition: font-stretch 1s var(--ease-pull);
+}
+.hero[data-format="reel"] .hero-title {
+  font-stretch: 101%;
+}
+.hero[data-format="post"] .hero-title {
+  font-stretch: 88%;
+}
+.hero[data-format="film"] .hero-title {
+  font-stretch: 70%;
+}
+
+@media (width < 64rem) {
+  .hero {
+    --photo-w: min(118vw, 44rem);
+    --size: clamp(3.1rem, 17.2vw, 9rem);
+  }
+  .hero-inner {
+    min-height: 0;
+  }
+  .hero-stage {
+    position: relative;
+    height: calc(var(--photo-w) * 0.98);
+    margin-top: calc(var(--photo-w) * -0.19);
+    overflow-y: clip;
+  }
+  .hero::after {
+    display: none;
+  }
+  .hero-stage::after {
+    content: "";
+    position: absolute;
+    inset: auto -100vw 0;
+    height: 7rem;
+    z-index: 2;
+    background: linear-gradient(transparent, #000);
+  }
+  .hero-photo {
+    right: auto;
+    left: 50%;
+    top: 0;
+    translate: -52% 0;
+  }
+}
+
+/* ---------- Names that widen when they are in focus ---------- */
+.widen {
+  font-stretch: 68%;
+  transition:
+    font-stretch 0.7s var(--ease-pull),
+    color 0.4s;
+}
+.widen[data-on="true"],
+a:hover > .widen,
+a:focus-visible > .widen {
+  font-stretch: 122%;
+}
+
+@media (hover: none) {
+  a > .widen {
+    font-stretch: 108%;
   }
 }
 
@@ -182,8 +220,8 @@
   block-size: 0;
   overflow: hidden;
   transition:
-    block-size 0.5s cubic-bezier(0.19, 1, 0.22, 1),
-    content-visibility 0.5s allow-discrete;
+    block-size 0.4s var(--ease-pull),
+    content-visibility 0.4s allow-discrete;
 }
 .faq-item[open]::details-content {
   block-size: auto;
