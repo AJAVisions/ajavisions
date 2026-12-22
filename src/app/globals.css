@@ -675,16 +675,16 @@ html[data-seen] .opening {
     clip-path: inset(0 calc((100% - var(--pw)) * var(--shut)) 0 0 round 1.5rem);
     translate: calc((100% - var(--pw)) / 2 * var(--shut)) 0;
   }
-  /* The out-of-focus background of the photo carries on past its edge. */
+  /* The out-of-focus background of the photo carries on past its edge and melts into the frame.
+     It is one soft layer that fades out on its own, so there are no joins to see. */
   .about-card::before {
     content: "";
     position: absolute;
     inset-block: 0;
-    left: var(--pw);
-    width: var(--pw);
-    background:
-      linear-gradient(90deg, rgb(11 28 34 / 0.3), var(--color-ink) 94%),
-      url("/images/aidan-blur.webp") left 30% / 100% auto no-repeat;
+    left: 0;
+    width: calc(var(--pw) * 2);
+    background: url("/images/aidan-blur.webp") left 30% / 100% auto no-repeat;
+    mask-image: linear-gradient(90deg, #000 44%, rgb(0 0 0 / 0.5) 56%, rgb(0 0 0 / 0.2) 74%, transparent 96%);
   }
   .about-photo {
     max-width: none;
@@ -692,12 +692,8 @@ html[data-seen] .opening {
     aspect-ratio: auto;
     height: 100%;
     clip-path: none;
-  }
-  .about-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent 72%, rgb(11 28 34 / 0.3));
+    /* The sharp photo dissolves into the soft layer behind it. */
+    mask-image: linear-gradient(90deg, #000 80%, transparent);
   }
   .about-copy {
     position: relative;
@@ -768,40 +764,53 @@ html[data-seen] .opening {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 3rem;
   padding-block: 7rem 3rem;
 }
 .closing-body > * {
   translate: 0 calc(var(--rest) * 3.5rem);
 }
+.closing-body > .closing-clip {
+  translate: 0 calc(var(--rest) * 7rem);
+}
 .closing-body h2 {
   font-size: clamp(2.8rem, 6.4vw, 5.75rem);
 }
-.closing-fan {
-  display: none;
+.closing-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+/* One clip in a tall rounded window, to end on moving pictures. */
+.closing-clip {
+  position: relative;
+  width: 10.5rem;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #d9952f;
+  box-shadow: 0 40px 70px -30px rgb(70 35 0 / 0.65);
+  scale: calc(0.86 + 0.14 * var(--grow));
+}
+.closing-clip video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 @media (width >= 64rem) {
-  .closing-fan {
-    --w: clamp(10rem, 13.5vw, 14rem);
-    position: absolute;
-    right: calc(8% + var(--w) * 1.25);
-    top: 48%;
-    display: block;
+  .closing-body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
   }
-  /* Three stills that start as one pile and spread out like a hand of cards. */
-  .closing-fan img {
-    --out: calc(var(--side) * var(--grow));
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: var(--w);
-    max-width: none;
-    aspect-ratio: 9 / 16;
-    border-radius: 1rem;
-    object-fit: cover;
-    box-shadow: 0 30px 60px -25px rgb(70 35 0 / 0.6);
-    translate: calc(-50% + var(--out) * var(--w) * 0.92) calc(-50% + var(--rest) * 6rem + var(--out) * var(--out) * 1.6rem);
-    rotate: calc(var(--out) * 7deg);
+  .closing-clip {
+    /* Never taller than about two thirds of the screen. */
+    width: min(clamp(15rem, 21vw, 21rem), 36svh);
+    margin-right: 6%;
   }
 }
 

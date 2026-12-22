@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
 import { contactLinks, site } from "@/lib/site";
 
@@ -29,6 +29,7 @@ function Credits({ className }: { className: string }) {
 /** The last scene: an amber panel that grows to fill the screen as you reach the end of the page. */
 function Closing() {
   const ref = useRef<HTMLDivElement>(null);
+  const clip = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -37,30 +38,40 @@ function Closing() {
       el.style.setProperty("--grow", "1");
       return;
     }
-    return onScrollFrame(() => {
+    // The clip only plays while the panel is on screen.
+    const video = clip.current;
+    const watch = new IntersectionObserver(([entry]) => {
+      if (!video) return;
+      if (entry?.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    watch.observe(el);
+    const stop = onScrollFrame(() => {
       const vh = window.innerHeight;
       const grow = smooth(clamp((vh - el.getBoundingClientRect().top) / (vh * 0.85)));
       el.style.setProperty("--grow", grow.toFixed(4));
       el.dataset.header = grow > 0.98 ? "light" : "";
     });
+    return () => {
+      watch.disconnect();
+      stop();
+    };
   }, []);
 
   return (
     <div ref={ref} className="closing">
       <div className="closing-panel">
-        {/* A hand of stills that fans out as the panel opens. */}
-        <div className="closing-fan" aria-hidden>
-          {["talkhub", "babyliss", "interview"].map((slug, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={slug} src={`/work/${slug}.webp`} alt="" loading="lazy" style={{ "--side": i - 1, zIndex: i === 1 ? 2 : 1 } as CSSProperties} />
-          ))}
-        </div>
         <div className="container-x closing-body">
-          <h2 className="heading heading-1">Got an idea?</h2>
-          <p className="max-w-md text-pretty text-lg">{"Even a rough one is fine. Tell me about it and I'll reply within a day."}</p>
-          <Link href="/contact" className="btn btn-ink mt-2">
-            Start a project
-          </Link>
+          <div className="closing-text">
+            <h2 className="heading heading-1">Got an idea?</h2>
+            <p className="max-w-md text-pretty text-lg">{"Even a rough one is fine. Tell me about it and I'll reply within a day."}</p>
+            <Link href="/contact" className="btn btn-ink mt-2">
+              Start a project
+            </Link>
+          </div>
+          <div className="closing-clip" aria-hidden>
+            <video ref={clip} src="/work/babyliss-loop.mp4" poster="/work/babyliss.webp" muted loop playsInline preload="none" tabIndex={-1} />
+          </div>
         </div>
         <Credits className="text-ink/75" />
       </div>

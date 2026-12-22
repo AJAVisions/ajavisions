@@ -18,9 +18,6 @@ export type Piece = {
 export const pieces: Piece[] = [
   { slug: "leons-story", title: "Leon's Story", category: "Brand films" },
   { slug: "beauty", title: "Beauty ad", category: "Ad creative" },
-  { slug: "rebel-rally", title: "Rebel Rally Experience", category: "Social media" },
-  { slug: "babyliss", title: "Branded content", category: "Ad creative" },
-  { slug: "evero", title: "EVERO", category: "Brand films", wide: true },
-  { slug: "talkhub", title: "Talk Hub at Go Ape", category: "Social media" },
   { slug: "interview", title: "Interview", category: "Social media" },
+  { slug: "babyliss", title: "Branded content", category: "Ad creative" },
 ];
