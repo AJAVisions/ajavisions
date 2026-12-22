@@ -1,0 +1,400 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Player } from "@/components/player";
+import { clamp, lerp, prefersReducedMotion, scrollToY, smooth } from "@/lib/scroll";
+import { categories, pieces, type Category, type Piece } from "@/lib/work";
+
+/**
+ * The opening scene. It starts as the hero (headline and three clips), and as you scroll the clips line up
+ * into one strip that passes through the middle of the screen, one video at a time.
+ *
+ * Scrolling is measured in steps: one step turns the hero into the strip, then one step per video.
+ * The step length is set in globals.css (.showcase --ratio) and must match RATIO below.
+ */
+const HERO_STEPS = 1;
+const TAIL_STEPS = 0.4;
+const STEPS = HERO_STEPS + (pieces.length - 1) + TAIL_STEPS;
+const RATIO = { phone: 0.62, desktop: 0.72 };
+
+type Layout = {
+  step: number;
+  height: number;
+  /** Hero position of each clip, from the centre of the screen. */
+  hero: { x: number; y: number; scale: number }[];
+  /** Position of each clip along the strip. */
+  centre: number[];
+  stripY: number;
+  neighbour: number;
+};
+
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+      <path d="M7 4.5v15l13-7.5z" />
+    </svg>
+  );
+}
+
+export function Showcase() {
+  const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
+  const items = useRef<(HTMLButtonElement | null)[]>([]);
+  const captions = useRef<(HTMLDivElement | null)[]>([]);
+  const backs = useRef<(HTMLImageElement | null)[]>([]);
+  const layout = useRef<Layout | null>(null);
+
+  const [active, setActive] = useState(0);
+  const [mode, setMode] = useState<"hero" | "reel">("hero");
+  const [playing, setPlaying] = useState<Piece | null>(null);
+  const live = useRef({ active: 0, mode: "hero" });
+
+  useEffect(() => {
+    const sec = section.current;
+    const stg = stage.current;
+    const head = copy.current;
+    if (!sec || !stg || !head) return;
+
+    const still = prefersReducedMotion();
+    const desktop = window.matchMedia("(width >= 64rem)");
+    const videos = items.current.map((el) => el?.querySelector("video") ?? null);
+    const wanted = pieces.map(() => false);
+    // The clips rise into place once the opening has lifted.
+    const painted = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? 0;
+    const introAt = still
+      ? -5000
+      : document.documentElement.dataset.seen
+        ? performance.now() + 150
+        : Math.max(performance.now() + 100, painted + 1350);
+    let frame = 0;
+
+    const measure = () => {
+      const W = stg.clientWidth;
+      const H = stg.clientHeight;
+      const wide = desktop.matches;
+
+      // Size of a clip when it is the one in the middle.
+      const fh = wide ? Math.min(H * 0.64, 700) : Math.min(H * 0.5, ((W * 0.66) / 9) * 16);
+      const fw = (fh / 16) * 9;
+      const ww = wide ? Math.min(W * 0.5, fh * 1.55) : W * 0.86;
+      const sizes = pieces.map((p) => (p.wide ? { w: ww, h: (ww / 16) * 9 } : { w: fw, h: fh }));
+      const neighbour = wide ? 0.74 : 0.84;
+      const gap = wide ? 34 : 14;
+      const centre = [0];
+      for (let i = 1; i < sizes.length; i++) {
+        centre[i] = centre[i - 1]! + ((sizes[i - 1]!.w + sizes[i]!.w) / 2) * ((1 + neighbour) / 2) + gap;
+      }
+      const stripY = wide ? -H * 0.065 : -H * 0.1;
+
+      // Where the first three sit in the hero: beside the headline on a computer, under it on a phone.
+      const pad = ((head.offsetParent as HTMLElement | null)?.offsetLeft ?? 0) + head.offsetLeft;
+      let hh: number;
+      let hx: (i: number) => number;
+      let hy: (i: number) => number;
+      if (wide) {
+        const hg = 20;
+        const room = W - pad * 2 - head.offsetWidth - 56;
+        const hw = Math.min((room - hg * 2) / 3, (H * 0.5 * 9) / 16);
+        hh = (hw / 9) * 16;
+        hx = (i) => W / 2 - pad - (2 - i) * (hw + hg) - hw / 2;
+        hy = (i) => H * 0.02 + (i % 2 ? -1 : 1) * H * 0.04;
+      } else {
+        const hg = 12;
+        const top = head.offsetTop + head.offsetHeight + 36;
+        const room = H - top - 22;
+        hh = Math.max(150, Math.min(room * 0.9, ((W * 0.46) / 9) * 16));
+        const hw = (hh / 16) * 9;
+        hx = (i) => (i - 1) * (hw + hg);
+        hy = (i) => top + room / 2 - H / 2 + (i % 2 ? -1 : 1) * hh * 0.045;
+      }
+      const hero = sizes.map((s, i) => ({ x: hx(i), y: hy(i), scale: (s.w > s.h ? hh * 0.6 : hh) / s.h }));
+
+      items.current.forEach((el, i) => {
+        if (!el) return;
+        el.style.width = `${sizes[i]!.w.toFixed(1)}px`;
+        el.style.height = `${sizes[i]!.h.toFixed(1)}px`;
+      });
+      stg.style.setProperty("--cap-top", `${(H / 2 + stripY + fh / 2 + (wide ? 24 : 16)).toFixed(1)}px`);
+      layout.current = { step: H * (wide ? RATIO.desktop : RATIO.phone), height: H, hero, centre, stripY, neighbour };
+    };
+
+    const render = () => {
+      frame = 0;
+      const L = layout.current;
+      if (!L) return;
+      const now = performance.now();
+      const rect = sec.getBoundingClientRect();
+      const t = clamp(-rect.top / L.step, 0, STEPS);
+      const over = clamp((-rect.top - STEPS * L.step) / L.height);
+      const onScreen = rect.bottom > 0 && rect.top < window.innerHeight && over < 1;
+
+      // a: how far the hero has turned into the strip. f: which video is in the middle (eased so each one lingers).
+      const a = smooth(clamp(t / HERO_STEPS));
+      const raw = clamp(t - HERO_STEPS, 0, pieces.length - 1);
+      const whole = Math.floor(raw);
+      const f = whole + smooth(clamp((raw - whole - 0.14) / 0.72));
+      const at = Math.min(whole, pieces.length - 2);
+      const stripX = lerp(L.centre[at]!, L.centre[at + 1]!, f - at);
+
+      stg.style.setProperty("--a", a.toFixed(4));
+      stg.style.setProperty("--f", f.toFixed(4));
+      stg.style.setProperty("--over", over.toFixed(3));
+
+      let rising = false;
+      items.current.forEach((el, i) => {
+        if (!el) return;
+        const d = Math.abs(i - f);
+        const near = clamp(d);
+        const h = L.hero[i]!;
+        const enter = clamp((now - introAt - i * 110) / 1000);
+        if (enter < 1) rising = true;
+        const up = 1 - Math.pow(1 - enter, 4);
+
+        const x = lerp(h.x, L.centre[i]! - stripX, a);
+        // Clips either side of the middle one sit a touch lower and lean away, like cards fanned on a table.
+        const side = clamp(i - f, -2, 2);
+        const y = lerp(h.y, L.stripY + side * side * L.height * 0.012, a) + (1 - up) * L.height * 0.09;
+        const scale = lerp(h.scale, lerp(1, L.neighbour, near), a);
+        const lean = side * 1.6 * a;
+        el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${lean.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+        el.style.opacity = (lerp(i < 3 ? 1 : 0, 1, a) * up).toFixed(3);
+        el.style.zIndex = String(10 - Math.round(d));
+        el.style.setProperty("--dim", (a * near * 0.6).toFixed(3));
+
+        const caption = captions.current[i];
+        if (caption) {
+          const show = clamp(1 - d * 2.6) * clamp((a - 0.6) * 2.5);
+          caption.style.opacity = show.toFixed(3);
+          caption.style.transform = `translate3d(0, ${((i - f) * 34).toFixed(1)}px, 0)`;
+        }
+        const back = backs.current[i];
+        if (back) back.style.opacity = (clamp(1 - d) * a).toFixed(3);
+
+        // Only the clips you can actually watch are playing.
+        const video = videos[i];
+        const want = !still && onScreen && (a < 0.98 ? i < 3 : d < 0.5);
+        if (video && want !== wanted[i]) {
+          wanted[i] = want;
+          if (want) video.play().catch(() => {});
+          else video.pause();
+        }
+        if (video && a > 0.5 && d < 1.6 && video.preload === "none") video.preload = "auto";
+      });
+
+      const nextActive = Math.round(f);
+      const nextMode = a > 0.5 ? "reel" : "hero";
+      if (nextActive !== live.current.active) setActive((live.current.active = nextActive));
+      if (nextMode !== live.current.mode) setMode((live.current.mode = nextMode) as "hero" | "reel");
+
+      if (rising) frame = requestAnimationFrame(render);
+    };
+
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+    const resize = () => {
+      measure();
+      request();
+    };
+
+    // When scrolling stops between two videos, ease to the nearer one so a video always ends up in the middle.
+    let rest = 0;
+    let touching = false;
+    let heading = 1;
+    let lastY = window.scrollY;
+    const settle = () => {
+      const L = layout.current;
+      if (!L || touching || still) return;
+      const t = -sec.getBoundingClientRect().top / L.step;
+      if (t < 0.12 || t > HERO_STEPS + pieces.length - 1 + 0.2) return;
+      // A small push in either direction is enough to carry on to the next one.
+      const part = t - Math.floor(t);
+      const target = Math.floor(t) + (heading > 0 ? (part > 0.16 ? 1 : 0) : part > 0.84 ? 1 : 0);
+      if (Math.abs(target - t) * L.step < 4) return;
+      scrollToY(window.scrollY + (target - t) * L.step + (target ? 2 : 0), 0.9);
+    };
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 1) heading = y > lastY ? 1 : -1;
+      lastY = y;
+      request();
+      window.clearTimeout(rest);
+      rest = window.setTimeout(settle, 180);
+    };
+    const onTouch = (e: TouchEvent) => {
+      touching = e.touches.length > 0;
+      if (!touching) onScroll();
+    };
+
+    measure();
+    render();
+    // The headline can change size once the font arrives.
+    document.fonts?.ready.then(resize).catch(() => {});
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", resize);
+    window.addEventListener("touchstart", onTouch, { passive: true });
+    window.addEventListener("touchend", onTouch, { passive: true });
+    window.addEventListener("touchcancel", onTouch, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(rest);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("touchstart", onTouch);
+      window.removeEventListener("touchend", onTouch);
+      window.removeEventListener("touchcancel", onTouch);
+    };
+  }, []);
+
+  /** Brings video i to the middle of the screen. */
+  const go = (i: number) => {
+    const sec = section.current;
+    const L = layout.current;
+    if (!sec || !L) return;
+    scrollToY(sec.getBoundingClientRect().top + window.scrollY + (HERO_STEPS + i) * L.step + 2);
+  };
+
+  const pick = (i: number) => {
+    if (mode === "reel" && active === i) setPlaying(pieces[i]!);
+    else go(i);
+  };
+
+  /** Jumps to the next video of that type after the current one. */
+  const jump = (category: Category) => {
+    for (let k = 1; k <= pieces.length; k++) {
+      const i = (active + k) % pieces.length;
+      if (pieces[i]!.category === category) return go(i);
+    }
+  };
+
+  const current = pieces[active]!;
+
+  return (
+    <section ref={section} id="top" aria-labelledby="hero-heading" className="showcase" style={{ "--steps": STEPS, "--hero-steps": HERO_STEPS, "--n": pieces.length } as CSSProperties}>
+      <span id="work" className="showcase-anchor" aria-hidden />
+
+      <div ref={stage} className="stage" data-mode={mode}>
+        <div className="stage-glow" aria-hidden />
+        {pieces.map((p, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={p.slug}
+            ref={(el) => {
+              backs.current[i] = el;
+            }}
+            src={`/work/${p.slug}-blur.webp`}
+            alt=""
+            className="stage-back"
+          />
+        ))}
+        <div className="stage-shade" aria-hidden />
+
+        <div className="hero-slot container-x">
+          <div ref={copy} className="hero-copy" inert={mode === "reel"}>
+            <h1 id="hero-heading" className="heading heading-1">
+              <span className="line">
+                <span>Video that grows</span>
+              </span>{" "}
+              <span className="line">
+                <span>your brand.</span>
+              </span>
+            </h1>
+            <p className="max-w-md text-pretty text-lg text-muted">
+              {"I'm Aidan. I film social content, ads and brand films for businesses across the North West."}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-3">
+              <Link href="/contact" className="btn">
+                Start a project
+              </Link>
+              <button type="button" onClick={() => go(0)} className="btn btn-quiet">
+                See the work
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="reel">
+          {pieces.map((p, i) => (
+            <button
+              key={p.slug}
+              type="button"
+              ref={(el) => {
+                items.current[i] = el;
+              }}
+              onClick={() => pick(i)}
+              onFocus={(e) => e.currentTarget.matches(":focus-visible") && go(i)}
+              aria-label={mode === "reel" && active === i ? `Play ${p.title} with sound` : `Show ${p.title}`}
+              data-cursor={mode === "reel" && active === i ? "Play" : undefined}
+              className="reel-item"
+            >
+              <video
+                src={`/work/${p.slug}-loop.mp4`}
+                poster={`/work/${p.slug}.webp`}
+                muted
+                loop
+                playsInline
+                preload={i < 3 ? "auto" : "none"}
+                aria-hidden
+                tabIndex={-1}
+              />
+            </button>
+          ))}
+        </div>
+
+        <div className="reel-ui" inert={mode === "hero"}>
+          {pieces.map((p, i) => (
+            <div
+              key={p.slug}
+              ref={(el) => {
+                captions.current[i] = el;
+              }}
+              aria-hidden={active !== i}
+              className="reel-caption"
+            >
+              <p className="text-amber">{p.category}</p>
+              <p className="reel-title heading">{p.title}</p>
+            </div>
+          ))}
+
+          <div className="reel-play">
+            <button type="button" onClick={() => setPlaying(current)} className="btn min-h-11 px-5">
+              <PlayIcon />
+              Play with sound
+            </button>
+          </div>
+
+          <div className="reel-foot container-x">
+            <div className="flex flex-col items-center gap-3 lg:items-start">
+              <h2 className="heading heading-3 max-lg:sr-only">Recent work</h2>
+              <div role="group" aria-label="Jump to a type of work" className="flex gap-2">
+                {categories.map((c) => (
+                  <button key={c.name} type="button" aria-pressed={current.category === c.name} onClick={() => jump(c.name)} className="chip">
+                    {c.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="reel-count max-lg:hidden" aria-label={`Video ${active + 1} of ${pieces.length}`}>
+              <span className="text-foreground">{active + 1}</span> / {pieces.length}
+            </p>
+          </div>
+
+          <div className="reel-timeline" aria-hidden>
+            {pieces.map((p, i) => (
+              <span key={p.slug} style={{ left: `${(i / (pieces.length - 1)) * 100}%` }} />
+            ))}
+            <i />
+          </div>
+        </div>
+
+        <p className="scroll-cue" aria-hidden>
+          Scroll
+        </p>
+      </div>
+
+      <Player piece={playing} onClose={() => setPlaying(null)} />
+    </section>
+  );
+}

@@ -2,41 +2,84 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
 import { contactLinks, site } from "@/lib/site";
 
-export function SiteFooter() {
+function Credits({ className }: { className: string }) {
   const links = contactLinks();
-  const showCta = usePathname() !== "/contact";
+  return (
+    <div className={`container-x flex flex-col gap-3 py-8 sm:flex-row sm:items-center sm:justify-between ${className}`}>
+      <p>
+        © {new Date().getFullYear()} {site.name}. Based in {site.coverage.base}.
+      </p>
+      <ul className="-mx-3 flex flex-wrap">
+        {links.map((l) => (
+          <li key={l.label}>
+            <a href={l.href} className="flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The last scene: an amber panel that grows to fill the screen as you reach the end of the page. */
+function Closing() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (prefersReducedMotion()) {
+      el.style.setProperty("--grow", "1");
+      return;
+    }
+    return onScrollFrame(() => {
+      const vh = window.innerHeight;
+      const grow = smooth(clamp((vh - el.getBoundingClientRect().top) / (vh * 0.85)));
+      el.style.setProperty("--grow", grow.toFixed(4));
+      el.dataset.header = grow > 0.98 ? "light" : "";
+    });
+  }, []);
+
+  return (
+    <div ref={ref} className="closing">
+      <div className="closing-panel">
+        {/* A hand of stills that fans out as the panel opens. */}
+        <div className="closing-fan" aria-hidden>
+          {["talkhub", "babyliss", "interview"].map((slug, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={slug} src={`/work/${slug}.webp`} alt="" loading="lazy" style={{ "--side": i - 1, zIndex: i === 1 ? 2 : 1 } as CSSProperties} />
+          ))}
+        </div>
+        <div className="container-x closing-body">
+          <h2 className="heading heading-1">Got an idea?</h2>
+          <p className="max-w-md text-pretty text-lg">{"Even a rough one is fine. Tell me about it and I'll reply within a day."}</p>
+          <Link href="/contact" className="btn btn-ink mt-2">
+            Start a project
+          </Link>
+        </div>
+        <Credits className="text-ink/75" />
+      </div>
+    </div>
+  );
+}
+
+export function SiteFooter() {
+  const pathname = usePathname();
 
   return (
     <footer>
-      {showCta && (
-        <div className="container-x pb-20 md:pb-28">
-          <div className="flex flex-col items-start gap-6 rounded-3xl bg-amber px-7 py-14 text-ink md:px-14 md:py-20">
-            <h2 className="heading heading-2">Got an idea?</h2>
-            <p className="max-w-md text-pretty text-lg">{"Even a rough one is fine. Tell me about it and I'll reply within a day."}</p>
-            <Link href="/contact" className="btn btn-ink mt-2">
-              Start a project
-            </Link>
-          </div>
+      {pathname === "/contact" ? (
+        <div className="border-t border-line">
+          <Credits className="text-muted" />
         </div>
+      ) : (
+        <Closing key={pathname} />
       )}
-      <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-3 py-8 text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {site.name}. Based in {site.coverage.base}.
-          </p>
-          <ul className="-mx-3 flex flex-wrap">
-            {links.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} className="flex min-h-11 items-center px-3 transition-colors hover:text-foreground">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
     </footer>
   );
 }

@@ -1,13 +1,11 @@
 import { About } from "@/components/home/about";
-import { Hero } from "@/components/home/hero";
 import { Reviews } from "@/components/home/reviews";
-import { Work } from "@/components/home/work";
+import { Showcase } from "@/components/home/showcase";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Work />
+      <Showcase />
       <About />
       <Reviews />
     </>
