@@ -56,7 +56,7 @@ export function ContactForm() {
         className="flex min-h-96 flex-col items-start justify-center gap-6 rounded-3xl border border-line bg-surface p-8 md:p-12"
       >
         <div>
-          <p className="display text-5xl [font-stretch:80%] md:text-6xl">Got it, thank you!</p>
+          <p className="heading heading-2">Got it, thank you!</p>
           <p className="mt-3 text-muted">
             {"I'll give it a proper read and get back to you within a day. Speak soon, Aidan."}
           </p>
@@ -149,7 +149,7 @@ export function ContactForm() {
         <p role="alert" className="text-base text-red-400 sm:order-2">
           {state.status === "error" ? state.message : null}
         </p>
-        <button type="submit" disabled={pending} className="btn btn-solid sm:order-1">
+        <button type="submit" disabled={pending} className="btn sm:order-1">
           {pending ? (
             <>
               Sending <Loader2 className="size-4 animate-spin" aria-hidden />

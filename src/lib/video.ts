@@ -2,11 +2,9 @@ export type Format = "reel" | "post" | "film";
 
 export const isVideoFile = (url: string) => /\.(mp4|webm|mov)(\?|$)/i.test(url);
 
-/** Accepts any normal YouTube or Vimeo link and returns the address used to embed it. */
+/** Turns a normal Vimeo link into the address used to embed it, with Vimeo's own titles and badges hidden. */
 export function toEmbed(url: string): string {
-  const youtube = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
-  if (youtube) return `https://www.youtube-nocookie.com/embed/${youtube[1]}?rel=0&playsinline=1`;
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
-  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}?dnt=1${vimeo[2] ? `&h=${vimeo[2]}` : ""}`;
-  return url;
+  if (!vimeo) return url;
+  return `https://player.vimeo.com/video/${vimeo[1]}?dnt=1&title=0&byline=0&portrait=0${vimeo[2] ? `&h=${vimeo[2]}` : ""}`;
 }

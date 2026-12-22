@@ -27,11 +27,11 @@ export function CoverageMap() {
       <div className="flex flex-col gap-4 border-t border-line p-6 md:p-8">
         <div className="flex items-center gap-3">
           <MapPin className="size-5 shrink-0" aria-hidden />
-          <h2 id="coverage-heading" className="text-2xl font-bold tracking-tight md:text-3xl">
+          <h2 id="coverage-heading" className="heading heading-3">
             {`Covering ${region}`}
           </h2>
         </div>
-        <p className="text-pretty text-lg">
+        <p className="text-pretty">
           {`Based in ${base} and travelling around ${radiusMiles} miles as standard. Further afield? Just ask.`}
         </p>
         <ul className="flex flex-wrap gap-2" aria-label="Areas covered">

@@ -1,34 +1,18 @@
-import { testimonials, type Testimonial } from "@/lib/testimonials";
-
-function By({ t }: { t: Testimonial }) {
-  return (
-    <figcaption className="mt-6">
-      <span className="font-semibold">{t.name}</span>
-      <span className="text-muted">, {t.company}</span>
-    </figcaption>
-  );
-}
+import { testimonials } from "@/lib/testimonials";
 
 export function Reviews() {
-  const [lead, ...rest] = testimonials;
-  if (!lead) return null;
-
   return (
-    <section aria-labelledby="reviews-heading" className="container-x py-28 md:py-40">
-      <h2 id="reviews-heading" className="sr-only">
+    <section aria-labelledby="reviews-heading" className="container-x section pt-0">
+      <h2 id="reviews-heading" className="heading heading-2">
         What clients say
       </h2>
-      <figure>
-        <blockquote className="text-pretty text-[clamp(1.9rem,4.4vw,4.6rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-          {`\u201C${lead.quote}\u201D`}
-        </blockquote>
-        <By t={lead} />
-      </figure>
-      <div className="mt-20 grid gap-14 md:mt-28 md:grid-cols-2 md:gap-16">
-        {rest.map((t) => (
-          <figure key={t.name}>
-            <blockquote className="max-w-xl text-pretty text-xl leading-snug md:text-2xl">{`\u201C${t.quote}\u201D`}</blockquote>
-            <By t={t} />
+      <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-3 lg:gap-10">
+        {testimonials.map((t) => (
+          <figure key={t.name} className="border-t border-line pt-8">
+            <blockquote className="max-w-xl text-pretty">{`\u201C${t.quote}\u201D`}</blockquote>
+            <figcaption className="mt-5 text-muted">
+              {t.name}, {t.company}
+            </figcaption>
           </figure>
         ))}
       </div>

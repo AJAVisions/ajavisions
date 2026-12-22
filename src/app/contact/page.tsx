@@ -22,14 +22,14 @@ export default function ContactPage() {
     <div className="container-x flex flex-col gap-28 pb-28 pt-32 md:gap-40 md:pb-40 md:pt-44">
       <section className="grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
-          <h1 className="display text-[clamp(3.2rem,8.2vw,8.4rem)] [font-stretch:80%]">
+          <h1 className="heading heading-2">
             {"Let's make"}
             <br />
             something
             <br />
             good.
           </h1>
-          <p className="mt-8 max-w-md text-pretty text-xl leading-normal">
+          <p className="mt-8 max-w-md text-pretty">
             {`Tell me what you have in mind and I'll reply within a day. I'm based in ${site.coverage.base} and happy to come to you.`}
           </p>
           <ol className="mt-12 flex max-w-md list-decimal flex-col gap-5 pl-6 marker:font-semibold">

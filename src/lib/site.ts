@@ -3,7 +3,7 @@ export const site = {
   owner: "Aidan Anderson",
   location: "North West, UK",
   timezone: "Europe/London",
-  /** Showreel: paste a YouTube or Vimeo link, or an .mp4 path in /public. The section stays hidden until this is set. */
+  /** Showreel: paste a Vimeo link, or an .mp4 path in /public. The section stays hidden until this is set. */
   showreel: "",
   /** Contact links shown in the footer and on the contact page. Leave blank to hide. */
   links: {
@@ -77,26 +77,6 @@ export const faqs = [
   {
     q: "Do you film weddings?",
     a: "No. I focus on businesses and brands: events, launches, social content and promotional films.",
-  },
-];
-
-export const services: { title: string; description: string; monthly?: boolean }[] = [
-  {
-    title: "Social content",
-    description: "Regular reels and TikToks filmed at your business. I come in, film, and send back clips that are ready to post.",
-    monthly: true,
-  },
-  {
-    title: "Growth strategy",
-    description: "Not sure what to post? We'll plan it together: what to film, when to share it, and how to turn views into customers.",
-  },
-  {
-    title: "Event coverage",
-    description: "Launches, sports, conferences, club nights and more. I capture the whole day and turn it into content you can post for weeks.",
-  },
-  {
-    title: "Brand films",
-    description: "A short film that sums up who you are. Perfect for pinning to your profile, your website or running as an ad.",
   },
 ];
 

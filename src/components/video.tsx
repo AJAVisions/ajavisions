@@ -8,7 +8,7 @@ const shape: Record<Format, string> = {
 
 export function Video({ title, url, format = "film", poster }: { title: string; url: string; format?: Format; poster?: string }) {
   return (
-    <div className={`relative w-full overflow-hidden bg-surface ${shape[format]}`}>
+    <div className={`relative w-full overflow-hidden rounded-lg bg-surface ${shape[format]}`}>
       {isVideoFile(url) ? (
         <video src={url} poster={poster} controls playsInline preload="metadata" aria-label={title} className="absolute inset-0 size-full object-cover" />
       ) : (

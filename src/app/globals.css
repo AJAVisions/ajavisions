@@ -10,7 +10,6 @@
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --ease-pull: cubic-bezier(0.7, 0, 0.15, 1);
-  --animate-spin: spin 1s linear infinite;
 }
 
 @layer base {
@@ -44,11 +43,25 @@
   }
 }
 
-/* Archivo runs from 62% to 125% wide. Headlines change width the way a frame changes shape. */
-@utility display {
-  font-weight: 800;
-  line-height: 0.88;
+/* One heading style at three sizes. Everything else is body text. */
+@utility heading {
+  font-weight: 700;
+  line-height: 0.98;
   letter-spacing: -0.035em;
+}
+@utility heading-2 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+}
+@utility heading-3 {
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+@utility section {
+  padding-block: 6rem;
+  @media (width >= 48rem) {
+    padding-block: 9rem;
+  }
 }
 
 @utility btn {
@@ -57,41 +70,27 @@
   justify-content: center;
   gap: 0.75rem;
   min-height: 3.25rem;
-  padding-inline: 1.6rem;
-  font-weight: 650;
-  font-size: 1.0625rem;
-  transition:
-    background-color 0.25s,
-    color 0.25s,
-    border-color 0.25s;
+  padding-inline: 1.75rem;
+  border-radius: 9999px;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+  transition: background-color 0.25s;
+  &:hover {
+    background: #cfcfcf;
+  }
   &:disabled {
     opacity: 0.5;
     pointer-events: none;
   }
 }
-@utility btn-solid {
-  background: #fff;
-  color: #000;
-  &:hover {
-    background: #cfcfcf;
-  }
-}
-@utility btn-ghost {
-  border: 2px solid rgb(255 255 255 / 0.5);
-  color: #fff;
-  &:hover {
-    border-color: #fff;
-    background: #fff;
-    color: #000;
-  }
-}
 
-/* ---------- Hero: one shot, reframed ---------- */
+/* ---------- Hero ---------- */
 .hero {
   /* One unit for photo and type, so they keep their relationship on short or wide screens. */
   --u: clamp(9px, min(1vw, 1.62svh), 17px);
   --photo-w: calc(var(--u) * 58);
-  --size: calc(var(--u) * 11.1);
+  --size: calc(var(--u) * 10.6);
   position: relative;
   overflow: clip;
   isolation: isolate;
@@ -112,7 +111,7 @@
 .hero-photo {
   position: absolute;
   right: calc(max(0px, (100vw - 1680px) / 2) - var(--photo-w) * 0.045);
-  top: calc(var(--photo-w) * -0.09);
+  top: calc(var(--photo-w) * -0.05);
   width: var(--photo-w);
   aspect-ratio: 2 / 3;
   pointer-events: none;
@@ -125,7 +124,11 @@
 }
 .hero-photo--frame {
   z-index: 0;
-  transition: clip-path 1s var(--ease-pull);
+  clip-path: inset(15% 0 47.5% 0);
+  transition: clip-path 1.1s var(--ease-pull);
+}
+.hero[data-settled="true"] .hero-photo--frame {
+  clip-path: inset(13.5% 25.4% 26.5% 24%);
 }
 .hero-photo--frame img {
   filter: brightness(0.62) saturate(1.1);
@@ -133,50 +136,29 @@
 .hero-photo--cut {
   z-index: 2;
 }
-/* Each inset is a true 9:16, 4:5 or 16:9 crop of the same 2:3 photo. */
-.hero[data-format="reel"] .hero-photo--frame {
-  clip-path: inset(13.5% 25.4% 26.5% 24%);
-}
-.hero[data-format="post"] .hero-photo--frame {
-  clip-path: inset(13.5% 13.6% 24.5% 12%);
-}
-.hero[data-format="film"] .hero-photo--frame {
-  clip-path: inset(15% 0 47.5% 0);
-}
 .hero-title {
   position: relative;
   z-index: 1;
   font-size: var(--size);
-  line-height: 0.95;
   white-space: nowrap;
-  transition: font-stretch 1s var(--ease-pull);
-}
-.hero[data-format="reel"] .hero-title {
-  font-stretch: 101%;
-}
-.hero[data-format="post"] .hero-title {
-  font-stretch: 88%;
-}
-.hero[data-format="film"] .hero-title {
-  font-stretch: 70%;
 }
 
 @media (width < 64rem) {
   .hero {
     --photo-w: min(118vw, 44rem);
-    --size: clamp(3.1rem, 17.2vw, 9rem);
+    --size: clamp(3.1rem, 17vw, 9rem);
   }
   .hero-inner {
     min-height: 0;
+  }
+  .hero::after {
+    display: none;
   }
   .hero-stage {
     position: relative;
     height: calc(var(--photo-w) * 0.98);
     margin-top: calc(var(--photo-w) * -0.19);
     overflow-y: clip;
-  }
-  .hero::after {
-    display: none;
   }
   .hero-stage::after {
     content: "";
@@ -191,25 +173,6 @@
     left: 50%;
     top: 0;
     translate: -52% 0;
-  }
-}
-
-/* ---------- Names that widen when they are in focus ---------- */
-.widen {
-  font-stretch: 68%;
-  transition:
-    font-stretch 0.7s var(--ease-pull),
-    color 0.4s;
-}
-.widen[data-on="true"],
-a:hover > .widen,
-a:focus-visible > .widen {
-  font-stretch: 122%;
-}
-
-@media (hover: none) {
-  a > .widen {
-    font-stretch: 108%;
   }
 }
 

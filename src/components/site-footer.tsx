@@ -11,11 +11,14 @@ export function SiteFooter() {
   return (
     <footer className="relative">
       {showCta && (
-        <div className="overflow-clip border-t border-line">
-          <Link href="/contact" className="container-x block py-20 md:py-28">
-            <span className="widen display block whitespace-nowrap text-[clamp(2.7rem,11.4vw,13rem)]">Start a project</span>
-            <span className="mt-6 block text-lg text-muted md:text-xl">Got an idea? Even a rough one is fine.</span>
-          </Link>
+        <div className="border-t border-line">
+          <div className="container-x section flex flex-col items-start gap-8">
+            <h2 className="heading heading-2">Got an idea?</h2>
+            <p>{"Even a rough one is fine. I'll reply within a day."}</p>
+            <Link href="/contact" className="btn">
+              Start a project
+            </Link>
+          </div>
         </div>
       )}
       <div className="border-t border-line">
