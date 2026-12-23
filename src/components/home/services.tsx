@@ -7,7 +7,7 @@ import { categories } from "@/lib/work";
 
 /** The form on the contact page uses these names for its options, and each row previews one clip of that type. */
 const rows: Record<string, { option: string; clip: string }> = {
-  "Social media": { option: "Social media", clip: "interview" },
+  "Social media": { option: "Social media", clip: "fba-charlotte" },
   "Ad creative": { option: "Ad creative", clip: "beauty" },
   "Brand films": { option: "Brand film", clip: "leons-story" },
 };
