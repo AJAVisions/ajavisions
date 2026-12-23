@@ -72,6 +72,10 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 - Check reduced motion still shows everything.
 - iPhone Safari has not been tested by machine. Ask Aidan to check on his phone after visible changes.
 
+## Design checklist
+
+Read `docs/design-checklist.md` before any design work. It lists the signs of an AI-built site Aidan wants to avoid, an open task to replace the Inter font, and galleries to use as references.
+
 ## Next task Aidan has asked for
 
 Do this in order. Explain each step to Aidan in plain English as you go.
