@@ -1,78 +1,43 @@
 @import "tailwindcss";
 
+/*
+  One dark slate surface and one warm off-white for text. There is no accent colour:
+  the colour on the page comes from whichever video is in view (see .wash).
+*/
 @theme inline {
-  --color-background: #000000;
-  --color-surface: #0a0a0a;
-  --color-foreground: #f5f5f5;
-  --color-muted: #d4d4d4;
-  --color-line: rgb(255 255 255 / 0.28);
+  --color-background: #141b1f;
+  --color-surface: rgb(243 239 233 / 0.06);
+  --color-foreground: #f3efe9;
+  --color-muted: #b1b8b8;
+  --color-line: rgb(243 239 233 / 0.16);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-rise: rise 1.2s cubic-bezier(0.19, 1, 0.22, 1) both;
-  --animate-fade: fade 1.2s cubic-bezier(0.19, 1, 0.22, 1) both;
-  --animate-sweep: sweep 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  --animate-blink: blink 1.6s steps(2, jump-none) infinite;
-  --animate-scroll-line: scroll-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
+:root {
+  /* Space at the page edges, the height of the header, and the height of the bar under the videos. */
+  --pad: 1.25rem;
+  --head: 4rem;
+  --rail: 3.25rem;
+}
+@media (width >= 48rem) {
+  :root {
+    --pad: 2.5rem;
+    --head: 4.75rem;
+    --rail: 4.5rem;
   }
-  @keyframes rise {
-    from {
-      transform: translateY(110%);
-    }
-    to {
-      transform: translateY(0);
-    }
+}
+@media (width >= 64rem) {
+  :root {
+    --pad: 3.5rem;
   }
-  @keyframes fade {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes sweep {
-    from {
-      transform: translateX(-120%);
-    }
-    to {
-      transform: translateX(120%);
-    }
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-  @keyframes scroll-line {
-    0% {
-      transform: scaleY(0);
-      transform-origin: top;
-    }
-    45% {
-      transform: scaleY(1);
-      transform-origin: top;
-    }
-    55% {
-      transform: scaleY(1);
-      transform-origin: bottom;
-    }
-    100% {
-      transform: scaleY(0);
-      transform-origin: bottom;
-    }
+}
+/* A phone held sideways: little height to work with. */
+@media (width >= 48rem) and (height <= 30rem) {
+  :root {
+    --head: 3.25rem;
+    --rail: 2.75rem;
   }
 }
 
@@ -80,262 +45,918 @@
   html {
     color-scheme: dark;
     background: var(--color-background);
+    /* The page scrolls freely. Settling onto a video happens after scrolling stops (see feed.tsx), so nothing holds you. */
     scroll-behavior: smooth;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  /* The page behind the full video stays still while it is open. */
+  html[data-locked] {
+    overflow: hidden;
+  }
+  /* On very large screens the whole page scales up so it does not sit small in the middle. */
+  @media (width >= 125rem) {
+    html {
+      font-size: 115%;
+    }
+  }
+  @media (width >= 150rem) {
+    html {
+      font-size: 130%;
+    }
+  }
   body {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    overflow-x: clip;
+    /* iPhones colour the browser's own bars from this, so it must be set here and not only on html. */
+    background-color: var(--color-background);
     @apply text-foreground font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  main {
+    flex: 1;
+    outline: none;
   }
   ::selection {
     background: var(--color-foreground);
     color: var(--color-background);
   }
   :focus-visible {
-    outline: 2px solid var(--color-foreground);
+    outline: 2px solid currentColor;
     outline-offset: 4px;
   }
 }
 
-@utility container-x {
-  width: 100%;
-  max-width: 1600px;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-  @media (width >= 48rem) {
-    padding-inline: 2.5rem;
+/* ---------- Shared pieces ---------- */
+
+.heading {
+  font-size: clamp(1.9rem, 1.25rem + 1.9vw, 2.9rem);
+  font-weight: 380;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 32rem;
+  color: rgb(243 239 233 / 0.84);
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 6px;
+  background: var(--color-foreground);
+  padding-inline: 1.35rem;
+  color: var(--color-background);
+  font-weight: 540;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+.btn:hover {
+  background: #fff;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.btn-quiet {
+  border: 1px solid rgb(243 239 233 / 0.4);
+  background: rgb(20 27 31 / 0.6);
+  color: var(--color-foreground);
+}
+.btn-quiet:hover {
+  border-color: var(--color-foreground);
+  background: rgb(20 27 31 / 0.6);
+}
+.play-mark {
+  width: 0;
+  height: 0;
+  border-block: 0.36rem solid transparent;
+  border-left: 0.56rem solid currentColor;
+}
+.link {
+  padding-block: 0.6rem;
+  text-decoration: underline;
+  text-decoration-color: rgb(243 239 233 / 0.5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.25s;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  background: var(--color-foreground);
+  padding: 0.75rem 1.25rem;
+  color: var(--color-background);
+  font-weight: 540;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  height: var(--head);
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--pad);
+  transition: background-color 0.4s;
+}
+/* See-through over the videos. A backing appears once they have scrolled away, and on every other page. */
+html[data-past] .site-header,
+body:not(:has(.feed)) .site-header {
+  background: rgb(20 27 31 / 0.88);
+  backdrop-filter: blur(14px);
+}
+.site-name {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+.site-header nav {
+  display: flex;
+  margin-right: -0.75rem;
+}
+.site-header nav a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.75rem;
+  color: rgb(243 239 233 / 0.86);
+  font-size: 0.95rem;
+  transition: color 0.25s;
+}
+.site-header nav a:hover {
+  color: var(--color-foreground);
+}
+@media (width >= 48rem) {
+  .site-header nav a {
+    padding-inline: 1.1rem;
+  }
+  .site-header nav {
+    margin-right: -1.1rem;
   }
 }
 
-@utility label-mono {
-  font-family: var(--font-mono);
+/* ---------- The feed: the first screen, then one screen per video ---------- */
+
+.feed {
+  position: relative;
+}
+
+/* A soft, blurred copy of the video in view sits behind everything and fades to the next one as you scroll. */
+.wash {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wash > div {
+  position: absolute;
+  inset: -12%;
+  background-position: center;
+  background-size: cover;
+  filter: blur(44px) saturate(1.3);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.wash > div[data-on] {
+  opacity: 1;
+}
+.wash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgb(20 27 31 / 0.8) 0%, rgb(20 27 31 / 0.56) 55%, rgb(20 27 31 / 0.4) 100%);
+  transition: background-color 0.9s ease;
+}
+/* Below the videos the colour stays, but much quieter, so the text sections read easily. */
+html[data-past] .wash::after {
+  background-color: rgb(20 27 31 / 0.62);
+}
+
+.slide {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: clip;
+  padding: var(--head) var(--pad) calc(var(--rail) + 0.35rem);
+}
+/* Phones: the video fills the screen, as it would in a feed. */
+.slide-media {
+  position: absolute;
+  inset: 0;
+  background: var(--color-background);
+}
+.slide-media img,
+.slide-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Darkens the top for the header and the bottom third for the words. The middle, where faces and captions sit, is left clear. */
+.slide-media::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7.5rem;
+  background: linear-gradient(180deg, rgb(12 17 20 / 0.62), rgb(12 17 20 / 0));
+}
+.slide-words {
+  position: relative;
+  isolation: isolate;
+  max-width: 44rem;
+}
+/* On phones a shade sits behind the words and nowhere else, so it is always exactly as tall as the text needs.
+   The middle of the video, where faces and captions sit, is left clear. */
+.slide-words::before {
+  content: "";
+  position: absolute;
+  inset: -5.5rem calc(var(--pad) * -1) calc((var(--rail) + 0.35rem) * -1);
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(12 17 20 / 0) 0, rgb(12 17 20 / 0.72) 5rem, rgb(12 17 20 / 0.92) 100%);
+  pointer-events: none;
+}
+.slide-title {
+  max-width: 11.5em;
+  font-size: clamp(1.85rem, 1.2rem + 2.6vw, 4.4rem);
+  font-weight: 380;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.slide-client {
+  margin-bottom: 0.4rem;
+  color: rgb(243 239 233 / 0.78);
+  font-size: 0.9rem;
+}
+.slide-text {
+  max-width: 27em;
+  margin-top: 0.7rem;
+  color: rgb(243 239 233 / 0.86);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.slide-result {
+  margin-top: 0.55rem;
+  font-size: 0.95rem;
+}
+.slide-acts {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 1.15rem;
+}
+.slide-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.5rem;
+  margin-top: 0.9rem;
+  color: rgb(243 239 233 / 0.74);
   font-size: 0.875rem;
-  line-height: 1.375rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+}
+.slide-facts span {
+  color: var(--color-foreground);
+}
+.slide-facts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (width < 48rem) and (height <= 44rem) {
+  .slide-title {
+    font-size: 1.65rem;
+  }
+  .slide-text {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+  }
+  .slide-acts {
+    margin-top: 0.9rem;
+  }
+  .slide-facts {
+    margin-top: 0.7rem;
+    font-size: 0.82rem;
+  }
+  .btn {
+    min-height: 2.75rem;
+  }
+}
+
+/* The words of each screen ease in as its video arrives. Without scripts, or with reduced motion, they are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .feed[data-live] .slide-words > * {
+    transition:
+      opacity 0.55s ease,
+      transform 0.8s var(--ease-out);
+  }
+  .feed[data-live] .slide[data-active] .slide-words > :nth-child(2) {
+    transition-delay: 0.06s;
+  }
+  .feed[data-live] .slide[data-active] .slide-words > :nth-child(3) {
+    transition-delay: 0.12s;
+  }
+  .feed[data-live] .slide[data-active] .slide-words > :nth-child(n + 4) {
+    transition-delay: 0.18s;
+  }
+  .feed[data-live] .slide:not([data-active]) .slide-words > * {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+
+/* Tablets and computers: the words sit on the left and one tall video stands on the right. */
+@media (width >= 48rem) {
+  .slide {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding-bottom: var(--rail);
+  }
+  .slide-media {
+    position: relative;
+    inset: auto;
+    flex: none;
+    order: 2;
+    height: min(100svh - var(--head) - var(--rail) - 1.75rem, 42vw * 16 / 9);
+    aspect-ratio: 9 / 16;
+    margin-right: clamp(0rem, (100vw - 64rem) * 0.42, 16rem);
+    overflow: hidden;
+    border-radius: 1.1rem;
+    box-shadow: 0 2.5rem 5.5rem rgb(0 0 0 / 0.42);
+  }
+  .slide-media[data-plays] {
+    cursor: pointer;
+  }
+  .slide-media::after,
+  .slide-words::before {
+    display: none;
+  }
+  .slide-words {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-bottom: 1.5rem;
+  }
+  .slide-client {
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+  }
+  .slide-text {
+    margin-top: 1.35rem;
+    font-size: 1.125rem;
+  }
+  .slide-result {
+    margin-top: 1.1rem;
+    font-size: 1rem;
+  }
+  .slide-acts {
+    gap: 1.75rem;
+    margin-top: 2.1rem;
+  }
+  .slide-facts {
+    margin-top: 1.9rem;
+  }
+}
+@media (width >= 48rem) and (height <= 30rem) {
+  .slide-title {
+    font-size: 1.7rem;
+  }
+  .slide-words {
+    padding-bottom: 0;
+  }
+  .slide-client {
+    margin-bottom: 0.3rem;
+  }
+  .slide-text {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+  }
+  .slide-result {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+  }
+  .slide-acts {
+    margin-top: 0.9rem;
+  }
+  .slide-facts {
+    margin-top: 0.7rem;
+  }
+  .btn {
+    min-height: 2.75rem;
+  }
+}
+
+/* The bar along the bottom: where you are, and a way to jump. It stays in view for as long as the videos do. */
+.rail {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  height: var(--rail);
+  margin-top: calc(var(--rail) * -1);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding-inline: var(--pad);
+  transition: opacity 0.3s;
+}
+/* Once the videos are leaving the screen the bar steps aside. */
+html[data-past] .rail {
+  opacity: 0;
+  pointer-events: none;
+}
+.rail a {
+  position: relative;
+  display: block;
+  color: rgb(243 239 233 / 0.62);
+  font-size: 0.875rem;
+  transition: color 0.3s;
+}
+.rail a::before {
+  content: "";
+  position: absolute;
+  inset: 1.2rem 0 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(243 239 233 / 0.28);
+  transition: background-color 0.3s;
+}
+.rail a[data-done]::before {
+  background: rgb(243 239 233 / 0.62);
+}
+.rail a[aria-current]::before {
+  background: var(--color-foreground);
+}
+.rail a[aria-current],
+.rail a:hover {
+  color: var(--color-foreground);
+}
+/* On phones the bar shows five marks. The names are still read out by screen readers. */
+.rail span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (width >= 48rem) {
+  .rail {
+    grid-template-columns: 0.7fr 1fr 1fr 1.35fr 1fr;
+    gap: 0.6rem;
+  }
+  .rail a::before {
+    top: 0;
+    height: 2px;
+  }
+  .rail span {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    padding-top: 0.8rem;
+    clip-path: none;
+    text-overflow: ellipsis;
+  }
+}
+@media (width >= 48rem) and (height <= 30rem) {
+  .rail span {
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- The full video, with sound ---------- */
+
+.player {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.player::backdrop {
+  background: rgb(9 13 15 / 0.9);
+}
+.player-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.player video {
+  width: min(88vw, 45svh, 29rem);
+  aspect-ratio: 9 / 16;
+  border-radius: 1rem;
+  background: #000;
+}
+
+/* ---------- Everything below the videos ---------- */
+
+.block {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 2.75rem var(--pad);
+  scroll-margin-top: 1.5rem;
+}
+.feed + .block {
+  padding-top: 5rem;
+}
+main > .block:last-child {
+  padding-bottom: 5rem;
+}
+.page-top {
+  padding-top: calc(var(--head) + 3rem);
+}
+.split {
+  display: grid;
+  gap: 1.75rem;
+}
+@media (width >= 48rem) {
+  .block {
+    padding-block: 4.5rem;
+  }
+  .feed + .block {
+    padding-top: 8rem;
+  }
+  main > .block:last-child {
+    padding-bottom: 8rem;
+  }
+  .page-top {
+    padding-top: calc(var(--head) + 5rem);
+  }
+}
+@media (width >= 60rem) {
+  /* The same left edge as the header and the videos. The right-hand column never grows wider than is comfortable to read. */
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+  .split > :last-child {
+    max-width: 44rem;
+  }
+}
+
+/* About: the portrait photo with a few lines beside it. */
+.about-card {
+  display: grid;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 1.75rem 1.5rem 2rem;
+}
+.about-sign {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+@media (width >= 48rem) {
+  .about-card {
+    --photo: 21rem;
+    grid-template-columns: var(--photo) minmax(0, 1fr);
+  }
+  .about-photo img {
+    aspect-ratio: 2 / 3;
+    object-position: center;
+  }
+  .about-copy {
+    padding: 3rem clamp(2rem, 5vw, 4.5rem);
+  }
+  /* The frame starts as the portrait photo on its own, then opens sideways into a wide rectangle as it scrolls into view.
+     Browsers that cannot do this, and visitors with reduced motion, see it already open. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .about-card {
+        animation: about-open linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 29%;
+      }
+    }
+  }
+}
+/* Wide screens: the card runs the full width of the page, and its words line up with the right-hand column of the
+   sections below it. The photo grows a little with the screen but stays a modest size. */
+@media (width >= 60rem) {
+  .about-card {
+    --photo: clamp(21rem, 24vw, 28rem);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 4rem;
+  }
+  .about-photo {
+    width: var(--photo);
+  }
+  .about-copy {
+    padding: 3rem 3rem 3rem 0;
+  }
+}
+@keyframes about-open {
+  from {
+    clip-path: inset(0 calc(100% - var(--photo)) 0 0 round 1rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1rem);
+  }
+}
+
+/* Reviews */
+.quotes {
+  display: grid;
+  gap: 2.5rem;
+}
+.quotes blockquote {
+  max-width: 40rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.quotes figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+}
+.quotes figcaption span {
   color: var(--color-muted);
 }
 
-@utility btn {
-  display: inline-flex;
+/* Questions */
+.faq details {
+  border-top: 1px solid var(--color-line);
+}
+.faq details:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+.faq summary {
+  display: flex;
+  min-height: 3.75rem;
   align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  min-height: 3.25rem;
-  padding-inline: 1.75rem;
-  border-radius: 9999px;
-  font-size: 1rem;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1rem;
   font-weight: 500;
-  transition:
-    background-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
-    color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
-    border-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
-    box-shadow 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-  &:hover {
-    box-shadow: 0 0 0 5px rgb(255 255 255 / 0.14);
-  }
-  & svg {
-    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-  }
-  &:hover svg {
-    transform: translateX(3px);
-  }
-  &:disabled {
-    opacity: 0.5;
-    pointer-events: none;
-  }
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+/* A plus that turns into a cross when the answer is open. */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  transition: transform 0.3s var(--ease-out);
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq details p {
+  max-width: 38rem;
+  padding: 0 2rem 1.4rem 0;
+  color: var(--color-muted);
+  text-wrap: pretty;
 }
 
-@utility hover-glow {
-  transition:
-    border-color 0.5s cubic-bezier(0.19, 1, 0.22, 1),
-    box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1),
-    background-color 0.5s cubic-bezier(0.19, 1, 0.22, 1),
-    translate 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-  &:hover {
-    border-color: rgb(255 255 255 / 0.75);
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.75),
-      0 0 40px -8px rgb(255 255 255 / 0.22);
-    translate: 0 -2px;
+/* Enquiry form */
+.form {
+  display: grid;
+  gap: 1.35rem;
+}
+.form-pair {
+  display: grid;
+  gap: 1.35rem;
+}
+@media (width >= 40rem) {
+  .form-pair {
+    grid-template-columns: 1fr 1fr;
   }
 }
-
-@utility btn-solid {
-  background: var(--color-foreground);
-  color: var(--color-background);
-  &:hover {
-    background: #ffffff;
-  }
+.field {
+  display: grid;
+  gap: 0.45rem;
 }
-
-@utility btn-ghost {
-  border: 1px solid var(--color-line);
+.field label {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.field label span {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid rgb(243 239 233 / 0.24);
+  border-radius: 6px;
+  background-color: rgb(243 239 233 / 0.06);
+  padding: 0.7rem 0.95rem;
   color: var(--color-foreground);
-  &:hover {
-    border-color: var(--color-foreground);
-  }
+  /* 16px or more, so iPhones do not zoom in when a field is tapped. */
+  font-size: 1.0625rem;
+  outline: none;
+  transition: border-color 0.25s;
+}
+.field textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+.field select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right 1.3rem center,
+    right 0.95rem center;
+  background-repeat: no-repeat;
+  background-size: 0.36rem 0.36rem;
+  padding-right: 2.5rem;
+}
+.field ::placeholder {
+  color: rgb(243 239 233 / 0.5);
+}
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: rgb(243 239 233 / 0.5);
+}
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--color-foreground);
+  outline: 1px solid var(--color-foreground);
+  outline-offset: 0;
+}
+.field [aria-invalid="true"] {
+  border-color: #ffb3a7;
+}
+.field-error {
+  color: #ffb3a7;
+  font-size: 0.95rem;
+}
+.field-error:empty {
+  display: none;
+}
+.field-error a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.form-trap {
+  position: absolute;
+  left: -9999px;
+}
+.form-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+.form-note {
+  max-width: 21rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+.form-note a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.form-sent {
+  border-radius: 1rem;
+  background: var(--color-surface);
+  padding: 2rem 1.5rem;
 }
 
-.faq-item {
-  interpolate-size: allow-keywords;
+/* The short list of facts on the contact page. */
+.facts {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 2.5rem;
 }
-.faq-item::details-content {
-  block-size: 0;
-  overflow: hidden;
-  transition:
-    block-size 0.5s cubic-bezier(0.19, 1, 0.22, 1),
-    content-visibility 0.5s allow-discrete;
-}
-.faq-item[open]::details-content {
-  block-size: auto;
+.facts dt {
+  color: var(--color-muted);
+  font-size: 0.9rem;
 }
 
-.coverage-map .leaflet-tile-pane {
-  filter: grayscale(1) contrast(1.1) brightness(0.9);
-}
-.coverage-map .leaflet-bar {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: none;
-}
-.coverage-map .leaflet-bar a {
-  width: 32px;
-  height: 32px;
-  line-height: 30px;
-  background: rgba(10, 10, 10, 0.8);
-  color: #f5f5f5;
-  border-bottom-color: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  transition: background-color 0.2s ease;
-}
-.coverage-map .leaflet-bar a:hover,
-.coverage-map .leaflet-bar a:focus-visible {
-  background: rgba(40, 40, 40, 0.95);
-  color: #fff;
-}
-.coverage-map .leaflet-bar a.leaflet-disabled {
-  background: rgba(10, 10, 10, 0.8);
-  color: rgba(255, 255, 255, 0.3);
-}
-.coverage-map .leaflet-control-attribution {
-  background: rgba(10, 10, 10, 0.7);
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 9px;
-  line-height: 1.4;
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.coverage-map .leaflet-control-attribution a {
-  color: rgba(255, 255, 255, 0.7);
-}
+/* ---------- Footer ---------- */
 
-.map-home {
+.site-footer {
   position: relative;
-  display: block;
-  width: 18px;
-  height: 18px;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem var(--pad) 2rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
 }
-.map-home-dot {
-  position: absolute;
-  inset: 3px;
-  border-radius: 9999px;
-  background: #fff;
-  box-shadow: 0 0 0 2px #0a0a0a, 0 0 18px 4px rgba(255, 255, 255, 0.55);
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -0.75rem;
 }
-.map-home-label {
-  position: absolute;
-  left: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+.site-footer a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.75rem;
+  transition: color 0.25s;
 }
-.map-home-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
-  animation: map-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-.map-home-ring--late {
-  animation-delay: 1.2s;
-}
-@keyframes map-pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(5);
-    opacity: 0;
-  }
+.site-footer a:hover {
+  color: var(--color-foreground);
 }
 
-.map-town {
-  position: relative;
-  display: block;
-  width: 8px;
-  height: 8px;
-  opacity: 0;
-  transform: translateY(-6px) scale(0.6);
-}
-.is-revealed .map-town {
-  animation: map-town-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.map-town-dot {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.9);
-}
-.map-town-label {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-}
-.map-town-label--left {
-  left: auto;
-  right: 14px;
-}
-@keyframes map-town-in {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
+/* ---------- Privacy, terms and cookies ---------- */
 
-@media (prefers-reduced-motion: reduce) {
-  .map-town {
-    opacity: 1;
-    transform: none;
-  }
-  .map-home-ring {
-    display: none;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+.legal > * {
+  max-width: 46rem;
+}
+.legal-body {
+  margin-top: 2.5rem;
+  color: var(--color-muted);
+}
+.legal-body h2 {
+  margin-top: 2.75rem;
+  color: var(--color-foreground);
+  font-size: 1.5rem;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}
+.legal-body h3 {
+  margin-top: 1.75rem;
+  color: var(--color-foreground);
+  font-weight: 540;
+}
+.legal-body p,
+.legal-body ul {
+  margin-top: 0.9rem;
+  text-wrap: pretty;
+}
+.legal-body ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.legal-body li + li {
+  margin-top: 0.4rem;
+}
+.legal-body a {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.legal-body a:hover {
+  text-decoration: none;
 }

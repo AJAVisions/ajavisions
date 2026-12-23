@@ -1,21 +1,16 @@
-import { Faq } from "@/components/home/faq";
-import { Hero } from "@/components/home/hero";
-import { Marquee } from "@/components/home/marquee";
-import { Pricing } from "@/components/home/pricing";
-import { SelectedWork } from "@/components/home/selected-work";
-import { Services } from "@/components/home/services";
-import { Testimonials } from "@/components/home/testimonials";
+import { About } from "@/components/home/about";
+import { Feed } from "@/components/home/feed";
+import { Enquiry, Faq, Price, Reviews } from "@/components/home/sections";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Marquee />
-      <Services />
-      <Pricing />
-      <SelectedWork />
+      <Feed />
+      <About />
+      <Price />
+      <Reviews />
       <Faq />
-      <Testimonials />
+      <Enquiry />
     </>
   );
 }

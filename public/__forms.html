@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>AJA Visions forms</title>
+  </head>
+  <body>
+    <!-- Netlify reads this file when the site is built so it knows the enquiry form exists.
+         The real form is on the home page and the contact page, and sends to this address.
+         Field names here must match src/components/enquiry-form.tsx. -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company_website" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" name="subject" />
+      <input name="company_website" />
+      <input name="name" type="text" />
+      <input name="email" type="email" />
+      <input name="service" type="text" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
