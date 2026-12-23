@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  const { person, status } = site.legal;
+  const { person, status, address } = site.legal;
   const email = site.links.email;
 
   return (
@@ -17,7 +17,8 @@ export default function TermsPage() {
       <h2>About this site</h2>
       <p>
         This website is run by {person}, {status}{site.name === person ? "" : `, trading as ${site.name}`}. You can reach me at{" "}
-        <a href={`mailto:${email}`}>{email}</a>. By using the site you agree to these terms.
+        <a href={`mailto:${email}`}>{email}</a>
+        {address ? ` or by post at ${address}` : ""}. By using the site you agree to these terms.
       </p>
 
       <h2>What the site is for</h2>

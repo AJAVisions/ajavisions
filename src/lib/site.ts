@@ -5,12 +5,12 @@ export const site = {
   location: "North West, UK",
   /**
    * Who is legally behind the site. Shown in the footer and the policy pages.
-   * UK rules expect a business website to give a postal address as well: add one here when you have one to use.
+   * The postal address is only shown on the policy pages, not in the footer or on the contact page.
    */
   legal: {
     person: "Aidan Anderson",
     status: "a sole trader based in Cheshire, England",
-    address: "",
+    address: "31 Telegraph Way, Helsby, WA6 0FY",
   },
   timezone: "Europe/London",
   /** Contact links shown in the footer and on the contact page. Leave blank to hide. */

@@ -36,6 +36,8 @@
     }
   }
   body {
+    /* iPhones colour the browser's own bars from this, so it must be set here and not only on html. */
+    background-color: var(--color-background);
     @apply text-foreground font-sans antialiased;
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -1201,6 +1203,12 @@ body::after {
   background: url("/images/grain.png");
   opacity: 0.035;
   pointer-events: none;
+}
+/* Phones and tablets skip the grain: it is too fine to see there, and iPhones tint their bars from full-screen layers. */
+@media (hover: none) {
+  body::after {
+    display: none;
+  }
 }
 
 /* ---------- Small proof line in the hero ---------- */
