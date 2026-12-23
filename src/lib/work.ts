@@ -15,8 +15,11 @@ export type Piece = {
   result?: string;
 };
 
-/** The brand story. It plays on the first screen only and has no full version with sound. */
-export const heroClip = "leons-story";
+/**
+ * The silent montage on the first screen: short cuts from the ad creative, social media and interview videos.
+ * It shows work, not a person, so nobody reads the face beside "I'm Aidan" as Aidan. It has no full version with sound.
+ */
+export const heroClip = "intro";
 
 /**
  * The four videos, in the order they play down the page.

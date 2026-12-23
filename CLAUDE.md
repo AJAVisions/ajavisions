@@ -29,7 +29,7 @@ A portfolio site for AJA Visions, Aidan Anderson's freelance videography side bu
 
 The idea: the site moves like the phone feed Aidan's videos are made for. One tall video at a time, full size.
 
-1. `src/components/home/feed.tsx`: the first screen (headline and the brand story clip), then one screen per video. This is the most delicate file.
+1. `src/components/home/feed.tsx`: the first screen (headline and a silent montage), then one screen per video. This is the most delicate file.
    - The page scrolls normally. Nothing pins or takes over the scroll. When scrolling stops between two videos, a small script eases on to the next one in the direction of travel. Any new scroll cancels it, a fast scroll goes straight through, and it is off with reduced motion.
    - Computers and tablets: words on the left, one tall video on the right. Phones: the video fills the screen with the words over the bottom, on a shade that is only as tall as the text. Keep the phone text short so it stays clear of faces and captions in the middle of the frame.
    - The bar along the bottom (`.rail`) shows where you are and jumps to any video. It is ordinary links to `#work`, `#social-media`, `#interviews` and `#branded-content`.
@@ -48,7 +48,7 @@ Other pages: `/contact` (the same short form, for direct links), `/privacy`, `/t
 - `src/lib/site.ts`: name, email, pricing, Google reviews link, the four questions, legal details. The business name is one setting (`site.name`).
 - `src/lib/work.ts`: the four videos and their order. Do not reorder them without asking Aidan.
 - `client` and `result` are optional on each video. Only FBA Charlotte has real ones. Leave them out until Aidan supplies real ones: never write placeholder text, because it would show on the site.
-- Each video has four files in `public/work`: `slug.mp4` (full, 720x1280, with sound), `slug-loop.mp4` (silent preview, 540x960), `slug.webp` (still), `slug-blur.webp` (96x54 blurred still for the background wash). The brand story (`leons-story`) has no full version and plays on the first screen only.
+- Each video has four files in `public/work`: `slug.mp4` (full, 720x1280, with sound), `slug-loop.mp4` (silent preview, 540x960), `slug.webp` (still), `slug-blur.webp` (96x54 blurred still for the background wash). The first screen plays `intro-loop.mp4`, a silent montage cut from the ad creative, social media and interview videos (still `intro.webp`, wash `intro-blur.webp`). It deliberately has no close-up talking heads, so nobody takes a face beside "I'm Aidan" for Aidan: the interview is shown as a tight crop on the microphone. The brand story video is not used anywhere on the site.
 - Source footage is on Aidan's PC in `Desktop\Video Examples`. Keep web files small: full videos around 1.8 Mbps, previews under 700 kbps.
 - Do not change the wording on the site without asking Aidan.
 
@@ -58,7 +58,7 @@ Other pages: `/contact` (the same short form, for direct links), `/privacy`, `/t
 - The page should feel like an experience as you scroll, and it must work well on phones.
 - Colours: dark slate `#141b1f` and warm off-white `#f3efe9`, with colour coming from the videos. No cream panels and no orange. Type is Mona Sans (`src/fonts`, open licence) at a light weight.
 - No town, map or location line anywhere. His postal address appears only on the privacy and terms pages. "Cheshire and the North West" in the intro sentence is the area he serves and stays.
-- No YouTube embeds. No phone number. No brand story video outside the first screen.
+- No YouTube embeds. No phone number. The brand story video is not shown at all.
 - He likes his photo starting as a portrait and opening to a rectangle. He does not like it shown close up.
 - Videos are titled by type of work, not by client.
 - Reference sites are for ideas only. Never copy another site's text, images, video, logos or code, and never let the site look recognisably like one of them.
@@ -66,7 +66,7 @@ Other pages: `/contact` (the same short form, for direct links), `/privacy`, `/t
 ## Legal and security decisions
 
 - The site sets no cookies and stores nothing in the browser, so there is no cookie banner. Do not add localStorage, sessionStorage or third-party tags without revisiting this. A Meta pixel or Google Ads tag would need a consent banner.
-- A Content Security Policy and other headers are set in `next.config.ts`. A new outside service must be added there or the browser will block it. Aidan has said the policy must not change without asking. It still allows map images from `server.arcgisonline.com` from the old contact page map, which is no longer used: removing that line would only make it stricter, but ask first.
+- A Content Security Policy and other headers are set in `next.config.ts`. A new outside service must be added there or the browser will block it. Aidan has said the policy must not change without asking. The one change he approved (23 Dec 2026) was removing the old map company from it.
 - Statistics: PostHog is wired in (`src/lib/track.ts`, `src/components/analytics.tsx`) but only runs when `NEXT_PUBLIC_POSTHOG_KEY` is set in Netlify. It uses no cookies. The cookies page has an opt-out.
 - The policy pages describe what the site does today. If behaviour changes, update them.
 
@@ -87,7 +87,6 @@ Read `docs/design-checklist.md` before any design work. It lists the signs of an
 - Real client names and results for the videos.
 - A behind-the-scenes photo for the about section, if he finds one.
 - Confirm in Netlify that enquiries are emailed to him (see "Hosting").
-- A full version with sound of the brand story, if he wants it playable.
 - A PostHog key, if he wants statistics on.
 - Going public: connect the domain, remove Netlify's visitor login, set the real address in `robots.txt`, `sitemap.ts` and `layout.tsx` (they fall back to ajavisions.netlify.app).
 - The business was a limited company and becomes a sole trader. The policy pages already say sole trader.

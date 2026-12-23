@@ -6,13 +6,13 @@ const statsHost = process.env.NEXT_PUBLIC_POSTHOG_KEY ? ` ${process.env.NEXT_PUB
 
 /**
  * Content Security Policy: the browser refuses anything not listed here.
- * The site only loads its own files, plus map images from Esri on the contact page.
+ * The site only loads its own files.
  */
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://server.arcgisonline.com",
+  "img-src 'self' data: blob:",
   "font-src 'self'",
   "media-src 'self'",
   `connect-src 'self'${statsHost}`,

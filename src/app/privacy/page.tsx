@@ -30,7 +30,8 @@ export default function PrivacyPage() {
       <p>
         The enquiry form asks for your name, your email address, the type of video you are interested in if you choose one,
         and your message. I use these only to reply to you and, if you want to go ahead, to plan and quote for
-        the work. I do not add you to a mailing list and I do not sell or share your details for marketing.
+        the work. Your enquiry is stored by Netlify, the company that hosts
+        this site. I do not add you to a mailing list and I do not sell or share your details for marketing.
       </p>
       <p>
         The legal basis is my legitimate interest in answering people who contact me, and taking the steps you have asked for

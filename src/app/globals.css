@@ -636,7 +636,6 @@ main > .block:last-child {
 /* About: the portrait photo with a few lines beside it. */
 .about-card {
   display: grid;
-  max-width: 62rem;
   overflow: hidden;
   border-radius: 1rem;
   background: var(--color-surface);
@@ -681,6 +680,21 @@ main > .block:last-child {
         animation-range: entry 10% cover 29%;
       }
     }
+  }
+}
+/* Wide screens: the card runs the full width of the page, and its words line up with the right-hand column of the
+   sections below it. The photo grows a little with the screen but stays a modest size. */
+@media (width >= 60rem) {
+  .about-card {
+    --photo: clamp(21rem, 24vw, 28rem);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 4rem;
+  }
+  .about-photo {
+    width: var(--photo);
+  }
+  .about-copy {
+    padding: 3rem 3rem 3rem 0;
   }
 }
 @keyframes about-open {
