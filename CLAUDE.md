@@ -76,6 +76,10 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 - Check reduced motion still shows everything.
 - iPhone Safari has not been tested by machine. Ask Aidan to check on his phone after visible changes.
 
+## Design checklist
+
+Read `docs/design-checklist.md` before any design work. It lists the signs of an AI-built site Aidan wants to avoid, an open task to replace the Inter font, and galleries to use as references.
+
 ## The 3D experiment
 
 Aidan asked for one 3D effect from https://threeui.com, built on its own branch so he can compare it with the working preview.
