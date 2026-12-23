@@ -12,7 +12,7 @@ export function SiteHeader() {
   const ref = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
-  // Steps out of the way on the way down, comes back on the way up, and switches to dark text over the pale sections.
+  // Steps out of the way on the way down and comes back on the way up.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -27,14 +27,6 @@ export function SiteHeader() {
       last = el.dataset.hidden === "true" ? Math.max(last, y) : Math.min(last, y);
       if (el.dataset.hidden !== String(hidden)) last = y;
       el.dataset.solid = String(y > 120);
-
-      let light = false;
-      for (const s of document.querySelectorAll<HTMLElement>("[data-header='light']")) {
-        const r = s.getBoundingClientRect();
-        if (r.top <= 40 && r.bottom >= 40) light = true;
-      }
-      el.dataset.theme = light ? "light" : "dark";
-
     });
   }, [pathname]);
 
@@ -47,7 +39,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header ref={ref} className="site-header" data-theme="dark" data-hidden="false">
+    <header ref={ref} className="site-header" data-hidden="false">
       <div className="container-x flex h-20 items-center justify-between">
         <Link href="/" className="flex min-h-11 items-center text-lg font-semibold tracking-[-0.02em]">
           {site.name}

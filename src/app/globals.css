@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
-/* Colours come from Aidan's own photo: the petrol blue of the jacket and the amber of the autumn light. */
+/*
+  The background is a dark slate with soft, blurred colour from whichever video is showing (see .wash).
+  Text is a warm off-white. Amber is the one accent, used for buttons and small details.
+*/
 @theme inline {
-  --color-background: #0b1c22;
-  --color-surface: #112a33;
-  --color-foreground: #f2ece1;
-  --color-muted: #a3b8bc;
-  --color-line: rgb(242 236 225 / 0.16);
-  --color-ink: #0b1c22;
-  --color-bone: #efe8dc;
+  --color-background: #141b1f;
+  --color-surface: #1d262b;
+  --color-foreground: #f3efe9;
+  --color-muted: #b1b8b8;
+  --color-line: rgb(243 239 233 / 0.16);
+  --color-ink: #141b1f;
+  --color-bone: #f3efe9;
   --color-amber: #f2a93b;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -38,6 +41,8 @@
   body {
     /* iPhones colour the browser's own bars from this, so it must be set here and not only on html. */
     background-color: var(--color-background);
+    /* Lets the colour wash sit behind everything on the page but in front of this plain colour. */
+    isolation: isolate;
     @apply text-foreground font-sans antialiased;
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -114,7 +119,7 @@
 }
 @utility btn-quiet {
   background: transparent;
-  border-color: rgb(242 236 225 / 0.32);
+  border-color: rgb(243 239 233 / 0.32);
   color: var(--color-foreground);
   &:hover {
     background: transparent;
@@ -125,7 +130,7 @@
   background: var(--color-ink);
   color: var(--color-foreground);
   &:hover {
-    background: #17363f;
+    background: #263238;
   }
 }
 
@@ -235,22 +240,16 @@ html[data-seen] .opening {
 .site-header[data-hidden="true"]:not(:focus-within) {
   transform: translateY(-100%);
 }
-.site-header[data-theme="light"] {
-  color: var(--color-ink);
-}
 /* Once you are down the page the header gets a soft backing so it stays readable over whatever is behind it. */
 .site-header::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgb(11 28 34 / 0.7);
+  background: rgb(20 27 31 / 0.72);
   backdrop-filter: blur(16px);
   opacity: 0;
   transition: opacity 0.3s;
-}
-.site-header[data-theme="light"]::before {
-  background: rgb(239 232 220 / 0.6);
 }
 .site-header[data-solid="true"]::before {
   opacity: 1;
@@ -297,6 +296,52 @@ html[data-seen] .opening {
   scale: 1;
 }
 
+/* ---------- The background: colour from whichever video is showing ---------- */
+.wash {
+  position: fixed;
+  inset: 0 0 auto;
+  /* The tallest the screen gets, so it does not resize when a phone's address bar slides away. */
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-background);
+}
+.wash > div {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.wash > div[data-on] {
+  opacity: 1;
+}
+/* A slate veil over the colour: heavier on the left, where most of the words are. */
+.wash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgb(20 27 31 / 0.8) 0%, rgb(20 27 31 / 0.56) 55%, rgb(20 27 31 / 0.4) 100%);
+  transition: background-color 0.9s ease;
+}
+/* On a phone the words run the full width, so the veil is heaviest at the top instead, where the first screen's words are. */
+@media (width < 48rem) {
+  .wash::after {
+    background: linear-gradient(180deg, rgb(20 27 31 / 0.8) 0%, rgb(20 27 31 / 0.66) 55%, rgb(20 27 31 / 0.54) 100%);
+  }
+}
+/* Below the videos, and on the other pages, the colour stays but much quieter, so the text reads easily. */
+html[data-past] .wash[data-tone="page"]::after,
+.wash[data-tone="calm"]::after {
+  background-color: rgb(20 27 31 / 0.6);
+}
+/* The closing panel: a lighter, even veil, so it glows against the calm page around it while its words stay readable. */
+.wash[data-tone="warm"]::after {
+  background: linear-gradient(100deg, rgb(20 27 31 / 0.64) 0%, rgb(20 27 31 / 0.58) 100%);
+}
+
 /* ---------- Opening scene: the hero that turns into a strip of videos ---------- */
 .showcase {
   /* Length of one scroll step, as a share of the screen height. Matches RATIO in showcase.tsx. */
@@ -317,39 +362,22 @@ html[data-seen] .opening {
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: var(--color-background);
 }
 .stage::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 40;
-  background: #050e11;
+  background: #0b1013;
   opacity: calc(var(--over) * 0.6);
   pointer-events: none;
 }
-/* A soft light behind the clips, like a lamp just out of frame. */
-.stage-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(34rem 26rem at 50% 76%, rgb(38 92 104 / 0.5), transparent 70%);
-  opacity: calc(1 - var(--a));
-}
-/* The colours of whichever video is in the middle wash across the whole screen. */
-.stage-back {
-  position: absolute;
-  inset: -6%;
-  width: 112%;
-  max-width: none;
-  height: 112%;
-  object-fit: cover;
-  opacity: 0;
-}
+/* In the strip the edges of the screen darken a little, so the title and button under the video read clearly. */
 .stage-shade {
   position: absolute;
   inset: 0;
   opacity: var(--a);
-  background: radial-gradient(120% 85% at 50% 44%, rgb(11 28 34 / 0.4), rgb(11 28 34 / 0.94));
+  background: radial-gradient(120% 85% at 50% 40%, rgb(20 27 31 / 0), rgb(20 27 31 / 0.62));
 }
 
 .hero-slot {
@@ -376,6 +404,11 @@ html[data-seen] .opening {
 }
 .hero-copy h1 {
   font-size: clamp(2.5rem, 3.9vw, 3.6rem);
+}
+/* The first screen has the most colour behind it, so its grey text is a shade lighter than elsewhere. */
+.hero-copy .text-muted,
+.hero-copy .hero-proof {
+  color: #d6d4cf;
 }
 .line {
   display: block;
@@ -421,8 +454,10 @@ html[data-seen] .opening {
   cursor: pointer;
   will-change: transform;
 }
+.reel-item img,
 .reel-item video {
   position: absolute;
+  max-width: none;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -474,9 +509,11 @@ html[data-seen] .opening {
 .reel-play {
   position: absolute;
   inset-inline: 0;
-  top: calc(var(--cap-top, 70%) + 5.9rem);
+  /* --cap-lines is the room taken by the client name and result, when a video has them. */
+  top: calc(var(--cap-top, 70%) + 2.1rem + var(--cap-lines, 3.8rem));
   display: flex;
   justify-content: center;
+  transition: top 0.5s var(--ease-out);
 }
 .reel-foot {
   position: absolute;
@@ -489,12 +526,22 @@ html[data-seen] .opening {
 .reel-foot .chip {
   padding-inline: 0.85rem;
   font-size: 0.9375rem;
-  background: rgb(11 28 34 / 0.35);
+  background: rgb(20 27 31 / 0.35);
 }
 .reel-foot .chip[aria-pressed="true"] {
   background: var(--color-foreground);
 }
 @media (width < 24rem) {
+  /* A narrow phone: the headline stays on two lines and the two buttons share one row, which leaves room for the clips. */
+  .hero-copy {
+    gap: 1.1rem;
+  }
+  .hero-copy h1 {
+    font-size: 2.2rem;
+  }
+  .hero-copy .btn {
+    padding-inline: 1.15rem;
+  }
   .reel-foot {
     bottom: 1.9rem;
   }
@@ -525,7 +572,7 @@ html[data-seen] .opening {
   top: -3px;
   width: 1px;
   height: 7px;
-  background: rgb(242 236 225 / 0.45);
+  background: rgb(243 239 233 / 0.45);
 }
 .reel-timeline i {
   position: absolute;
@@ -543,9 +590,6 @@ html[data-seen] .opening {
   .showcase {
     --ratio: 0.72;
   }
-  .stage-glow {
-    background: radial-gradient(52rem 36rem at 74% 46%, rgb(38 92 104 / 0.5), transparent 70%);
-  }
   .hero-slot {
     align-items: center;
     padding-top: 0;
@@ -554,7 +598,7 @@ html[data-seen] .opening {
     width: 21rem;
   }
   .reel-play {
-    top: calc(var(--cap-top, 70%) + 6.6rem);
+    top: calc(var(--cap-top, 70%) + 2.8rem + var(--cap-lines, 3.8rem));
   }
   .reel-foot {
     bottom: 2.75rem;
@@ -608,7 +652,7 @@ html[data-seen] .opening {
   .reel-play,
   .reel-foot,
   .reel-proof,
-  .reel-caption > p:first-child {
+  .reel-client {
     display: none;
   }
   .reel-title {
@@ -652,11 +696,11 @@ html[data-seen] .opening {
   color: inherit;
 }
 .player::backdrop {
-  background: rgb(5 14 17 / 0.88);
+  background: rgb(11 16 19 / 0.88);
   backdrop-filter: blur(6px);
 }
 
-/* ---------- About: a pale sheet that slides up over the videos ---------- */
+/* ---------- About: a sheet that slides up over the videos ---------- */
 .about {
   position: relative;
   z-index: 2;
@@ -669,8 +713,19 @@ html[data-seen] .opening {
   align-items: center;
   min-height: 100svh;
   border-radius: 2rem;
-  background: var(--color-bone);
-  color: var(--color-ink);
+  /* The sheet carries its own copy of the background. This cuts that copy to the sheet's rounded shape. */
+  clip-path: inset(0 round 2rem);
+}
+/* A faint lift and a lit top edge, so the sheet reads as a layer of its own as it comes over the videos. */
+.about::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(243 239 233 / 0.035);
+  box-shadow: inset 0 1px 0 rgb(243 239 233 / 0.14);
+  pointer-events: none;
 }
 .about-card {
   --open: 0;
@@ -711,6 +766,7 @@ html[data-seen] .opening {
   .about {
     padding-block: 7rem 8rem;
     border-radius: 2.5rem;
+    clip-path: inset(0 round 2.5rem);
   }
   /* On a computer the photo is the left end of one wide frame. The frame opens to the right and the words sit in it. */
   .about-card {
@@ -722,8 +778,7 @@ html[data-seen] .opening {
     min-height: var(--ph);
     overflow: hidden;
     border-radius: 1.5rem;
-    background: var(--color-ink);
-    color: var(--color-foreground);
+    background: rgb(11 16 19 / 0.55);
     clip-path: inset(0 calc((100% - var(--pw)) * var(--shut)) 0 0 round 1.5rem);
     translate: calc((100% - var(--pw)) / 2 * var(--shut)) 0;
   }
@@ -820,7 +875,6 @@ html[data-seen] .opening {
 /* ---------- Contact page ---------- */
 .contact-hero {
   padding-block: 7.5rem 3rem;
-  background: radial-gradient(40rem 30rem at 80% 22%, rgb(38 92 104 / 0.42), transparent 70%);
 }
 .contact-grid {
   display: grid;
@@ -906,7 +960,7 @@ html[data-seen] .opening {
   }
 }
 
-/* ---------- Closing: an amber panel that grows to fill the screen ---------- */
+/* ---------- Closing: a panel of warm colour that grows to fill the screen ---------- */
 .closing {
   --grow: 0;
   --rest: calc(1 - var(--grow));
@@ -916,8 +970,7 @@ html[data-seen] .opening {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  background: var(--color-amber);
-  color: var(--color-ink);
+  /* Holds its own copy of the background at full strength. The clip below is what gives the panel its shape. */
   clip-path: inset(0 calc(5vw * var(--rest)) 0 calc(5vw * var(--rest)) round calc(2.5rem * var(--rest)) calc(2.5rem * var(--rest)) 0 0);
 }
 .closing-body {
@@ -962,7 +1015,7 @@ html[data-seen] .opening {
   aspect-ratio: 9 / 16;
   border-radius: 1rem;
   object-fit: cover;
-  box-shadow: 0 30px 60px -25px rgb(70 35 0 / 0.6);
+  box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.6);
   translate: calc(-50% + var(--out) * var(--w) * 0.92) calc(-50% + var(--rest) * 4rem + var(--out) * var(--out) * 1.4rem);
   rotate: calc(var(--out) * 7deg);
 }
@@ -1002,7 +1055,7 @@ html[data-seen] .opening {
   padding: 1.5rem 1.75rem;
   border-radius: 1.5rem;
   border: 1px solid var(--color-line);
-  background: color-mix(in srgb, var(--color-surface), #2a5f6e calc(var(--i) * 13%));
+  background: color-mix(in srgb, var(--color-surface), #46545b calc(var(--i) * 16%));
   box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.6);
   scale: calc(1 - var(--covered) * 0.045);
   transform-origin: 50% 0;
@@ -1148,7 +1201,7 @@ html[data-seen] .opening {
   .service:hover,
   .service:focus-visible {
     padding-inline: 1.5rem;
-    background: rgb(17 42 51 / 0.6);
+    background: rgb(243 239 233 / 0.05);
   }
   .service-ask {
     justify-self: end;
@@ -1253,10 +1306,20 @@ body::after {
 /* ---------- Small proof line in the hero ---------- */
 .hero-proof {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.3rem 1.25rem;
   color: var(--color-muted);
   font-size: 0.9375rem;
+}
+.hero-proof > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hero-proof > span:first-child {
+  color: var(--color-foreground);
+  font-weight: 550;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-proof {
@@ -1333,15 +1396,15 @@ body::after {
   interpolate-size: allow-keywords;
   border: 1px solid var(--color-line);
   border-radius: 1.25rem;
-  background: rgb(17 42 51 / 0.55);
+  background: rgb(243 239 233 / 0.05);
   transition:
     background-color 0.3s,
     border-color 0.3s;
 }
 .faq-item:hover,
 .faq-item[open] {
-  border-color: rgb(242 236 225 / 0.3);
-  background: var(--color-surface);
+  border-color: rgb(243 239 233 / 0.3);
+  background: rgb(243 239 233 / 0.09);
 }
 .faq-item::details-content {
   block-size: 0;
@@ -1354,145 +1417,7 @@ body::after {
   block-size: auto;
 }
 
-.coverage-map .leaflet-tile-pane {
-  filter: grayscale(1) contrast(1.1) brightness(0.9);
-}
-.coverage-map .leaflet-bar {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: none;
-}
-.coverage-map .leaflet-bar a {
-  width: 32px;
-  height: 32px;
-  line-height: 30px;
-  background: rgb(11 28 34 / 0.85);
-  color: #f5f5f5;
-  border-bottom-color: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  transition: background-color 0.2s ease;
-}
-.coverage-map .leaflet-bar a:hover,
-.coverage-map .leaflet-bar a:focus-visible {
-  background: rgba(40, 40, 40, 0.95);
-  color: #fff;
-}
-.coverage-map .leaflet-bar a.leaflet-disabled {
-  background: rgb(11 28 34 / 0.85);
-  color: rgba(255, 255, 255, 0.3);
-}
-.coverage-map .leaflet-control-attribution {
-  background: rgb(11 28 34 / 0.75);
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 9px;
-  line-height: 1.4;
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.coverage-map .leaflet-control-attribution a {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.map-home {
-  position: relative;
-  display: block;
-  width: 18px;
-  height: 18px;
-}
-.map-home-dot {
-  position: absolute;
-  inset: 3px;
-  border-radius: 9999px;
-  background: #fff;
-  box-shadow: 0 0 0 2px #0a0a0a, 0 0 18px 4px rgba(255, 255, 255, 0.55);
-}
-.map-home-label {
-  position: absolute;
-  left: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-}
-.map-home-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
-  animation: map-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-.map-home-ring--late {
-  animation-delay: 1.2s;
-}
-@keyframes map-pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(5);
-    opacity: 0;
-  }
-}
-
-.map-town {
-  position: relative;
-  display: block;
-  width: 8px;
-  height: 8px;
-  opacity: 0;
-  transform: translateY(-6px) scale(0.6);
-}
-.is-revealed .map-town {
-  animation: map-town-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.map-town-dot {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.9);
-}
-.map-town-label {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-}
-.map-town-label--left {
-  left: auto;
-  right: 14px;
-}
-@keyframes map-town-in {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .map-town {
-    opacity: 1;
-    transform: none;
-  }
-  .map-home-ring {
-    display: none;
-  }
   html:not(.lenis) {
     scroll-behavior: auto;
   }

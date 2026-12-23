@@ -21,17 +21,20 @@ export type Piece = {
   wide?: boolean;
 };
 
-// PLACEHOLDERS: swap in the real client and result for each video before the site goes public.
-const client = "Client name";
-const result = "One-line result goes here";
+/**
+ * The clip in the first place of the hero, beside the headline. It slides away as the strip forms.
+ * It must not be a close-up of a man's face: next to "I'm Aidan" visitors take that person for Aidan.
+ * This one shows hands and clippers only. It is also the last video in the strip.
+ */
+export const heroClip = "babyliss";
 
-/** Plays in the hero only. It is not one of the videos in the strip. */
-export const heroClip = "leons-story";
-
-/** The videos in the strip, in order. The first two also sit in the hero. */
+/**
+ * The videos in the strip, in order. The first two also sit in the hero.
+ * Only add a client and result that Aidan has given. With neither, the video shows its title alone.
+ */
 export const pieces: Piece[] = [
-  { slug: "beauty", category: "Ad creative", client, result },
+  { slug: "beauty", category: "Ad creative" },
   { slug: "fba-charlotte", category: "Social media", client: "FBA Charlotte", result: "Millions of views over the past year" },
-  { slug: "interview", category: "Social media interviews", client, result },
-  { slug: "babyliss", category: "Branded content", client, result },
+  { slug: "interview", category: "Social media interviews" },
+  { slug: "babyliss", category: "Branded content" },
 ];

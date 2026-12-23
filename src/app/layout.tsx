@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { Analytics } from "@/components/analytics";
 import { StickyCta } from "@/components/sticky-cta";
 import { Reveal } from "@/components/reveal";
+import { PageWash } from "@/components/wash";
 import "./globals.css";
 
 const inter = localFont({ src: "../fonts/inter.woff2", variable: "--font-inter", weight: "100 900" });
@@ -24,7 +25,6 @@ const listing = {
   url: siteUrl,
   email: "aidan@ajavisions.co.uk",
   founder: { "@type": "Person", name: "Aidan Anderson" },
-  address: { "@type": "PostalAddress", addressLocality: "Helsby", addressRegion: "Cheshire", addressCountry: "GB" },
   areaServed: ["Cheshire", "North West England", "North Wales"],
   priceRange: "From £400 a month",
 };
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1c22",
+  themeColor: "#141b1f",
   colorScheme: "dark",
 };
 
@@ -61,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="relative flex min-h-dvh flex-col">
         {/* The opening plays once per visit. This runs before the first paint so it never flashes on later pages. */}
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />
+        <PageWash />
         <div className="opening" aria-hidden>
           <span className="opening-mark">{site.name}</span>
           <span className="opening-line" />

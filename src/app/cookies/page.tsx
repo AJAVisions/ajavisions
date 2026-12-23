@@ -34,8 +34,8 @@ export default function CookiesPage() {
 
       <h2>Other services</h2>
       <p>
-        The coverage map on the contact page loads its map images from Esri, and the &ldquo;Read them on Google&rdquo; link opens
-        Google. Those companies have their own cookie and privacy policies, which apply once you are on their services.
+        The &ldquo;Read them on Google&rdquo; link opens Google. Google has its own cookie and privacy policies, which apply
+        once you are on its services.
       </p>
 
       <h2>More</h2>

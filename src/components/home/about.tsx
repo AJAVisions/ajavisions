@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
+import { Wash } from "@/components/wash";
 import { site } from "@/lib/site";
 
 export function About() {
@@ -23,7 +24,9 @@ export function About() {
   }, []);
 
   return (
-    <section id="about" aria-labelledby="about-heading" data-header="light" className="about">
+    <section id="about" aria-labelledby="about-heading" className="about">
+      {/* The sheet's own copy of the background, kept calm so the words read easily. */}
+      <Wash tone="calm" />
       <div className="container-x">
         <div ref={card} className="about-card">
           <div className="about-photo">
@@ -44,7 +47,7 @@ export function About() {
               {"Hi, I'm Aidan."}
             </h2>
             <p className="max-w-xl text-pretty text-xl">
-              {"I plan, film and edit everything myself, so you deal with one person from the first call to the final cut. I'm based in Helsby, Cheshire, and travel across the North West."}
+              {"I plan, film and edit everything myself, so you deal with one person from the first call to the final cut. I travel across the North West."}
             </p>
             <p className="about-sign">{site.name === site.legal.person ? site.name : `${site.legal.person}, ${site.name}`}</p>
           </div>

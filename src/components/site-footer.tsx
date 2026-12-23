@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
+import { Wash } from "@/components/wash";
 import { contactLinks, tradingLine } from "@/lib/site";
 import { track } from "@/lib/track";
 
@@ -38,7 +39,7 @@ function Credits({ className }: { className: string }) {
   );
 }
 
-/** The last scene: an amber panel that grows to fill the screen as you reach the end of the page. */
+/** The last scene: a panel of warm colour that grows to fill the screen as you reach the end of the page. */
 function Closing() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -53,18 +54,19 @@ function Closing() {
       const vh = window.innerHeight;
       const grow = smooth(clamp((vh - el.getBoundingClientRect().top) / (vh * 0.85)));
       el.style.setProperty("--grow", grow.toFixed(4));
-      el.dataset.header = grow > 0.98 ? "light" : "";
     });
   }, []);
 
   return (
     <div ref={ref} className="closing">
       <div className="closing-panel">
+        {/* The panel's own copy of the background: the warm colours of the still at the front of the fan, brighter than the page around it. */}
+        <Wash tone="warm" show={0} />
         <div className="container-x closing-body">
           <div className="closing-text">
             <h2 className="heading heading-1">Got an idea?</h2>
             <p className="max-w-md text-pretty text-lg">{"Even a rough one is fine. Tell me about it and I'll reply within a day."}</p>
-            <Link href="/contact" onClick={() => track("cta_clicked", { where: "ending" })} className="btn btn-ink mt-2">
+            <Link href="/contact" onClick={() => track("cta_clicked", { where: "ending" })} className="btn mt-2">
               Start a project
             </Link>
           </div>
@@ -76,7 +78,7 @@ function Closing() {
             ))}
           </div>
         </div>
-        <Credits className="text-ink" />
+        <Credits className="text-foreground" />
       </div>
     </div>
   );

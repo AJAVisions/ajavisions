@@ -30,7 +30,8 @@ export default function PrivacyPage() {
       <p>
         The contact form asks for your name, your email address, your business name if you have one, the type of video you are
         interested in, and your message. I use these only to reply to you and, if you want to go ahead, to plan and quote for
-        the work. I do not add you to a mailing list and I do not sell or share your details for marketing.
+        the work. Your enquiry is stored by Netlify, the company that hosts this site. I do not add you to a mailing list and I
+        do not sell or share your details for marketing.
       </p>
       <p>
         The legal basis is my legitimate interest in answering people who contact me, and taking the steps you have asked for
@@ -45,10 +46,6 @@ export default function PrivacyPage() {
       <p>
         The company that hosts this site records standard technical details for every visit, such as your IP address, browser
         type and the pages requested. This is used to keep the site running and secure, which is my legitimate interest.
-      </p>
-      <p>
-        The coverage map on the contact page loads its map images from Esri, a mapping company. Your browser asks Esri for
-        those images directly, so Esri sees your IP address when you open that page.
       </p>
       {ANALYTICS_KEY ? (
         <p>

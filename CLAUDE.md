@@ -19,7 +19,8 @@ A portfolio site for AJA Visions, Aidan Anderson's freelance videography side bu
 ## Hosting and how changes go live
 
 - Netlify free plan, project `ajavisions` (ajavisions.netlify.app). A second project, `ajavisions-3ad0`, is a duplicate Aidan can delete.
-- Work happens on the branch `claude/redesign`, pull request #5. Netlify builds a preview for each push: https://deploy-preview-5--ajavisions.netlify.app
+- This branch, `claude/saved-colours`, is the old site (`claude/saved-2026-12-23`) with a new background and a few fixes. Aidan chose it over the "Feed" rebuild (`claude/reimagine`, pull request #8) on 23 December 2026: he prefers the old layout and scroll effects and liked only Feed's background colours. Keep the layout, sections and effects as they are unless he asks.
+- Never change `claude/saved-2026-12-23` or `claude/reimagine`. Netlify builds a preview for each push to a pull request.
 - Never push to `main` and never merge the pull request. Aidan merges it himself when he is happy.
 - Enquiries use Netlify Forms. `public/__forms.html` is the static copy Netlify detects at build time. The real form (`src/components/contact/contact-form.tsx`) posts to `/__forms.html`. Field names in the two files must match.
 
@@ -30,14 +31,25 @@ The home page is a scroll-led sequence. Scroll effects are hand-written (no GSAP
 1. Opening curtain (`.opening` in `globals.css`, markup in `src/app/layout.tsx`). Skipped when arriving from another page of the site.
 2. `src/components/home/showcase.tsx`: the hero that turns into a pinned strip of videos. This is the most delicate file.
    - Scroll is measured in steps. `RATIO` in the file must match `--ratio` on `.showcase` in `globals.css`, including the two media queries (64rem, and the sideways-phone query).
-   - The first hero clip (`heroClip` in `src/lib/work.ts`) appears in the hero only and slides away. The first two videos of the strip are the other two hero clips.
+   - The first hero clip (`heroClip` in `src/lib/work.ts`) sits beside the headline and slides away. It must not be a close-up of a man's face: next to "I'm Aidan" visitors take him for Aidan. It is the hands-and-clippers clip, which is also the last video of the strip. The first two videos of the strip are the other two hero clips. The brand story (barber) clip and the Feed montage are not used.
+   - Video loading is light: every clip shows its still, and the moving preview is added only for the three hero clips, then the video in the middle of the strip and the one after it. Visitors with reduced motion or data saver get stills only.
+   - The strip tells the background which video is in the middle (`showWash`), and sets `data-past` on the page once the about sheet has covered the videos.
    - When scrolling stops between two videos it eases to the nearer one.
    - Full videos open in `src/components/player.tsx`. Playback is started inside the click so iPhones allow sound.
-3. `about.tsx`: a pale sheet slides over the strip; the photo frame opens from portrait to a wide rectangle.
+3. `about.tsx`: a sheet slides over the strip; the photo frame opens from portrait to a wide rectangle.
 4. `services.tsx`: one row per type of work, linking to `/contact?service=...` so the form arrives with that option picked.
 5. `process.tsx`: "How it works" cards that stack using `position: sticky`, plus the price card.
 6. `reviews.tsx`: Google score beside quotes whose words light up on scroll.
-7. `site-footer.tsx`: amber closing panel that grows to fill the screen, with a fan of three stills.
+7. `site-footer.tsx`: closing panel of warm colour that grows to fill the screen, with a fan of three stills.
+
+### The background
+
+The whole site sits on one background: soft, blurred colour from whichever video is in the middle of the strip, under a slate veil (`.wash` in `globals.css`, `src/components/wash.tsx`, `src/lib/wash.ts`). It is fixed, so the page scrolls over it.
+
+- Three tones: `page` (full colour beside the videos, calmer once they are passed), `calm` (other pages and the about sheet) and `warm` (the closing panel, fixed to the first video's colours).
+- The about sheet and the closing panel slide over other things, so each holds its own copy, cut to its shape with `clip-path`. Do not swap those for `background-attachment: fixed`: iPhones ignore it.
+- The colour images are baked (256x144, already blurred), so nothing is blurred in the browser. Keep it that way for phones.
+- Text must stay readable on every video's colours. The veil strengths were set by measuring contrast; if they change, measure again (4.5 to 1 for normal text).
 
 Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 
@@ -45,23 +57,23 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 
 - `src/lib/site.ts`: name, email, pricing, Google reviews link, FAQ, legal details. The business name is one setting (`site.name`).
 - `src/lib/work.ts`: the videos in the strip and the types of work.
-- Each video has four files in `public/work`: `slug.mp4` (full, 720x1280, with sound), `slug-loop.mp4` (silent 6 second preview, 540x960), `slug.webp` (still), `slug-blur.webp` (96x54 blurred still for the background wash).
+- Each video has four files in `public/work`: `slug.mp4` (full, 720x1280, with sound), `slug-loop.mp4` (silent 6 second preview, 540x960), `slug.webp` (still), `slug-blur.webp` (256x144, heavily blurred and slightly saturated, for the background).
 - Source footage is on Aidan's PC in `Desktop\Video Examples`. Keep web files small: full videos around 1.8 Mbps, previews under 700 kbps.
-- Placeholders still to replace before going public: `client` and `result` in `work.ts` ("Client name", "One-line result goes here").
+- A video shows a client name and result only when Aidan has given real ones (so far FBA Charlotte). No placeholder text.
 
 ## Aidan's design preferences
 
 - Clean and premium. Not much on the page. He dislikes big bold headings, stark black and white, and anything busy.
-- Palette comes from his photo: petrol `#0b1c22`, bone `#efe8dc`, amber `#f2a93b`. Type is Inter, medium weight.
+- Colours: slate `#141b1f` under the video-coloured background, warm off-white text `#f3efe9`, amber `#f2a93b` for buttons and small details. The old petrol, bone and amber backgrounds are gone. Type is Inter, medium weight.
 - He wants the page to feel like an experience as you scroll (his reference is landonorris.com), and it must work well on phones.
-- No YouTube embeds. No phone number. His postal address appears only on the privacy and terms pages.
+- No YouTube embeds. No phone number. No town and no map anywhere. His postal address appears only on the privacy and terms pages.
 - He likes his photo starting as a portrait and opening to a rectangle. He does not like it shown close up.
 - Videos are titled by type of work, not by client.
 
 ## Legal and security decisions
 
 - The site sets no cookies and stores nothing in the browser, so there is no cookie banner. Do not add localStorage, sessionStorage or third-party tags without revisiting this. A Meta pixel or Google Ads tag would need a consent banner.
-- A Content Security Policy and other headers are set in `next.config.ts`. A new outside service must be added there or the browser will block it.
+- A Content Security Policy and other headers are set in `next.config.ts`. A new outside service must be added there or the browser will block it. Aidan has said the policy must not change without asking. The one change he approved was removing the old map company from it.
 - Statistics: PostHog is wired in (`src/lib/track.ts`, `src/components/analytics.tsx`) but only runs when `NEXT_PUBLIC_POSTHOG_KEY` is set in Netlify. It uses no cookies. The cookies page has an opt-out.
 - The policy pages describe what the site does today. If behaviour changes, update them.
 

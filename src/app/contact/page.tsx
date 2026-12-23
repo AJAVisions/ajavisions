@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/contact-form";
-import { CoverageMap } from "@/components/contact/coverage-map";
 import { Faq } from "@/components/contact/faq";
 import { site } from "@/lib/site";
 
@@ -77,10 +76,6 @@ export default function ContactPage() {
       </section>
 
       <Faq />
-
-      <div className="container-x pb-24 md:pb-32">
-        <CoverageMap />
-      </div>
     </>
   );
 }

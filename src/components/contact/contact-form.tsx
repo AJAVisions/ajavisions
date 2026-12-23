@@ -23,7 +23,7 @@ function check(data: FormData): Errors {
 }
 
 const inputCls =
-  "peer w-full rounded-xl border border-[#5d7a80] bg-background px-4 py-3.5 text-lg text-foreground placeholder:text-[#8ba3a8] outline-none transition-colors hover:border-foreground/60 focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:px-5 md:py-4";
+  "peer w-full rounded-xl border border-[#6b7679] bg-background px-4 py-3.5 text-lg text-foreground placeholder:text-[#98a1a2] outline-none transition-colors hover:border-foreground/60 focus:border-foreground focus-visible:outline-none aria-[invalid=true]:border-red-400 md:px-5 md:py-4";
 
 function Field({
   label,

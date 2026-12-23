@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { Player } from "@/components/player";
 import { clamp, lerp, prefersReducedMotion, scrollToY, smooth } from "@/lib/scroll";
 import { site } from "@/lib/site";
 import { track } from "@/lib/track";
+import { showWash } from "@/lib/wash";
 import { heroClip, pieces, type Piece } from "@/lib/work";
 
 /**
@@ -35,6 +36,18 @@ type Layout = {
   neighbour: number;
 };
 
+/** Moving previews are skipped for visitors who asked for reduced motion or who are saving data. They see the stills. */
+const QUIET = "(prefers-reduced-motion: reduce)";
+function watchQuiet(tell: () => void) {
+  const query = window.matchMedia(QUIET);
+  query.addEventListener("change", tell);
+  return () => query.removeEventListener("change", tell);
+}
+function isQuiet() {
+  const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  return window.matchMedia(QUIET).matches || Boolean(saving);
+}
+
 function PlayIcon() {
   return (
     <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
@@ -49,14 +62,19 @@ export function Showcase() {
   const copy = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const captions = useRef<(HTMLDivElement | null)[]>([]);
-  const backs = useRef<(HTMLImageElement | null)[]>([]);
   const lead = useRef<HTMLButtonElement>(null);
   const layout = useRef<Layout | null>(null);
+  const redraw = useRef(() => {});
 
   const [active, setActive] = useState(0);
   const [mode, setMode] = useState<"hero" | "reel">("hero");
   const [playing, setPlaying] = useState<Piece | null>(null);
   const live = useRef({ active: 0, mode: "hero" });
+  // The server sends stills only. Previews are added in the browser once we know the visitor is happy with motion.
+  const quiet = useSyncExternalStore(watchQuiet, isQuiet, () => true);
+  // Which previews have been asked for so far. It starts with the two in the hero, then the one in the middle
+  // of the strip and the one after it, so nothing is downloaded before it is about to be seen.
+  const [loaded, setLoaded] = useState(() => pieces.map((_, i) => i < 2));
 
   useEffect(() => {
     const sec = section.current;
@@ -68,8 +86,8 @@ export function Showcase() {
     const desktop = window.matchMedia("(width >= 64rem)");
     // A phone held sideways is short and wide, so it gets the side-by-side layout too. Matches globals.css.
     const sideways = window.matchMedia("(height < 31.25rem) and (width >= 37.5rem)");
-    const videos = items.current.map((el) => el?.querySelector("video") ?? null);
-    const wanted = pieces.map(() => false);
+    const asked = pieces.map((_, i) => i < 2);
+    let past = false;
     // The clips rise into place once the opening has lifted.
     const painted = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? 0;
     const introAt = still
@@ -78,7 +96,6 @@ export function Showcase() {
         ? performance.now() + 150
         : Math.max(performance.now() + 100, painted + 1100);
     let frame = 0;
-    let leadWanted = false;
     // On a computer the hero clips drift a little with the pointer, the nearer ones more than the others.
     const drift = { x: 0, y: 0, toX: 0, toY: 0 };
     const depth = [0.7, 1.5, 1];
@@ -120,7 +137,8 @@ export function Showcase() {
         hh = Math.max(150, Math.min(room * 0.9, ((W * 0.46) / 9) * 16));
         const hw = (hh / 16) * 9;
         hx = (i) => (i - 1) * (hw + hg);
-        hy = (i) => top + room / 2 - H / 2 + (i % 2 ? -1 : 1) * hh * 0.045;
+        // On a short screen the clips start just under the words and run off the bottom, so they never cover the words.
+        hy = (i) => top + Math.max(room, hh * 1.09) / 2 - H / 2 + (i % 2 ? -1 : 1) * hh * 0.045;
       }
       // The hero-only clip takes the first place, then the first two videos of the strip.
       const hero = sizes.map((s, i) => ({ x: hx(i + 1), y: hy(i + 1), scale: (s.w > s.h ? hh * 0.6 : hh) / s.h }));
@@ -181,8 +199,7 @@ export function Showcase() {
         first.style.pointerEvents = a > 0.45 ? "none" : "";
         const video = first.querySelector("video");
         const want = !still && onScreen && a < 0.55;
-        if (video && want !== leadWanted) {
-          leadWanted = want;
+        if (video && want === video.paused) {
           if (want) video.play().catch(() => {});
           else video.pause();
         }
@@ -215,24 +232,37 @@ export function Showcase() {
           caption.style.opacity = show.toFixed(3);
           caption.style.transform = `translate3d(0, ${((i - f) * 34).toFixed(1)}px, 0)`;
         }
-        const back = backs.current[i];
-        if (back) back.style.opacity = (clamp(1 - d) * a).toFixed(3);
-
         // Only the clips you can actually watch are playing.
-        const video = videos[i];
+        const video = el.querySelector("video");
         const want = !still && onScreen && (a < 0.98 ? i < 2 : d < 0.5);
-        if (video && want !== wanted[i]) {
-          wanted[i] = want;
+        if (video && want === video.paused) {
           if (want) video.play().catch(() => {});
           else video.pause();
         }
-        if (video && a > 0.5 && d < 1.6 && video.preload === "none") video.preload = "auto";
       });
 
       const nextActive = Math.round(f);
       const nextMode = a > 0.5 ? "reel" : "hero";
-      if (nextActive !== live.current.active) setActive((live.current.active = nextActive));
+      if (nextActive !== live.current.active) {
+        setActive((live.current.active = nextActive));
+        // The background takes its colour from the video in the middle.
+        showWash(nextActive);
+      }
       if (nextMode !== live.current.mode) setMode((live.current.mode = nextMode) as "hero" | "reel");
+
+      // In the strip, ask for the preview in the middle and the one after it.
+      if (nextMode === "reel") {
+        let more = false;
+        for (const i of [nextActive, nextActive + 1]) {
+          if (i < pieces.length && !asked[i]) more = asked[i] = true;
+        }
+        if (more) setLoaded([...asked]);
+      }
+      // Once the next section has covered the videos, the background calms down for the text below.
+      if (over >= 0.98 !== past) {
+        past = over >= 0.98;
+        document.documentElement.toggleAttribute("data-past", past);
+      }
 
       if (rising) frame = requestAnimationFrame(render);
     };
@@ -282,6 +312,7 @@ export function Showcase() {
 
     measure();
     render();
+    redraw.current = request;
     // The headline can change size once the font arrives.
     document.fonts?.ready.then(resize).catch(() => {});
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -293,6 +324,8 @@ export function Showcase() {
     return () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(rest);
+      redraw.current = () => {};
+      document.documentElement.removeAttribute("data-past");
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointer);
@@ -301,6 +334,9 @@ export function Showcase() {
       window.removeEventListener("touchcancel", onTouch);
     };
   }, []);
+
+  // A preview that has just been added starts playing without waiting for the next scroll.
+  useEffect(() => redraw.current(), [loaded, quiet]);
 
   /** Brings video i to the middle of the screen. */
   const go = (i: number) => {
@@ -324,25 +360,14 @@ export function Showcase() {
   };
 
   const current = pieces[active]!;
+  // Room under the title for the client name and the result. Videos without them keep the button close to the title.
+  const lines = (current.client ? 1.85 : 0) + (current.result ? 1.95 : 0) || 0.5;
 
   return (
     <section ref={section} id="top" aria-labelledby="hero-heading" className="showcase" style={{ "--steps": STEPS, "--hero-steps": HERO_STEPS, "--n": pieces.length } as CSSProperties}>
       <span id="work" className="showcase-anchor" aria-hidden />
 
       <div ref={stage} className="stage" data-mode={mode}>
-        <div className="stage-glow" aria-hidden />
-        {pieces.map((p, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={p.slug}
-            ref={(el) => {
-              backs.current[i] = el;
-            }}
-            src={`/work/${p.slug}-blur.webp`}
-            alt=""
-            className="stage-back"
-          />
-        ))}
         <div className="stage-shade" aria-hidden />
 
         <div className="hero-slot container-x">
@@ -367,10 +392,11 @@ export function Showcase() {
               </button>
             </div>
             <p className="hero-proof">
-              <svg viewBox="0 0 24 24" className="size-5 text-amber" fill="currentColor" aria-hidden>
-                <path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" />
-              </svg>
+              <span>From {site.pricing.monthlyFrom} a month</span>
               <span>
+                <svg viewBox="0 0 24 24" className="size-5 text-amber" fill="currentColor" aria-hidden>
+                  <path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" />
+                </svg>
                 Rated {site.rating.score} on Google from {site.rating.count} reviews
               </span>
             </p>
@@ -379,7 +405,9 @@ export function Showcase() {
 
         <div className="reel">
           <button type="button" ref={lead} onClick={() => go(0)} aria-label="Scroll to the videos" tabIndex={mode === "reel" ? -1 : 0} className="reel-item">
-            <video src={`/work/${heroClip}-loop.mp4`} poster={`/work/${heroClip}.webp`} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/work/${heroClip}.webp`} alt="" />
+            {!quiet && <video src={`/work/${heroClip}-loop.mp4`} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />}
           </button>
           {pieces.map((p, i) => (
             <button
@@ -394,21 +422,15 @@ export function Showcase() {
               data-cursor={mode === "reel" && active === i ? "Play" : undefined}
               className="reel-item"
             >
-              <video
-                src={`/work/${p.slug}-loop.mp4`}
-                poster={`/work/${p.slug}.webp`}
-                muted
-                loop
-                playsInline
-                preload={i < 2 ? "auto" : "none"}
-                aria-hidden
-                tabIndex={-1}
-              />
+              {/* The still is always there. The moving preview is added on top only when it is about to be seen. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/work/${p.slug}.webp`} alt="" loading={i < 2 ? "eager" : "lazy"} />
+              {!quiet && loaded[i] && <video src={`/work/${p.slug}-loop.mp4`} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />}
             </button>
           ))}
         </div>
 
-        <div className="reel-ui" inert={mode === "hero"}>
+        <div className="reel-ui" inert={mode === "hero"} style={{ "--cap-lines": `${lines}rem` } as CSSProperties}>
           {pieces.map((p, i) => (
             <div
               key={p.slug}
@@ -418,7 +440,7 @@ export function Showcase() {
               aria-hidden={active !== i}
               className="reel-caption"
             >
-              {p.client && <p className="text-amber">{p.client}</p>}
+              {p.client && <p className="reel-client text-amber">{p.client}</p>}
               <p className="reel-title heading">{p.category}</p>
               {p.result && <p className="reel-proof">{p.result}.</p>}
             </div>
