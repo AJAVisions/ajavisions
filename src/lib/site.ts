@@ -12,7 +12,7 @@ export const site = {
   },
   instagramHandle: "@aja.visions",
   /** Link to your Google Business reviews page. */
-  googleReviews: "",
+  googleReviews: "https://www.google.com/maps/search/?api=1&query=AJA%20Visions&query_place_id=ChIJy7kahdC_UA4RfCDYiimRfLM",
   rating: { score: "5.0", count: 11 },
   pricing: { monthlyFrom: "£400" },
   coverage: {

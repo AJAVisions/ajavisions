@@ -361,20 +361,20 @@ html[data-seen] .opening {
 .stage[data-mode="reel"] .hero-copy {
   pointer-events: none;
 }
-.hero-copy .line {
+.line {
   display: block;
   overflow: hidden;
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
 }
-.hero-copy .line > span {
+.line > span {
   display: block;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy .line > span {
+  .line > span {
     animation: line-up 1s var(--ease-out) var(--intro) backwards;
   }
-  .hero-copy .line:nth-child(2) > span {
+  .line:nth-child(2) > span {
     animation-delay: calc(var(--intro) + 0.09s);
   }
   .hero-copy > p,
@@ -716,10 +716,38 @@ html[data-seen] .opening {
   }
 }
 
-/* ---------- Reviews: the words light up as they pass ---------- */
+/* ---------- Reviews: the score on one side, words that light up on the other ---------- */
+.reviews {
+  display: grid;
+  gap: 3rem;
+}
+.reviews-number {
+  margin-top: 1.25rem;
+  font-size: clamp(4.5rem, 9vw, 7.5rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.reviews-stars {
+  display: flex;
+  gap: 0.2rem;
+  margin-top: 1.1rem;
+  color: var(--color-amber);
+}
+.reviews-stars span {
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 0.4s var(--ease-out) calc(var(--i) * 90ms + 0.15s),
+    scale 0.6s var(--ease-out) calc(var(--i) * 90ms + 0.15s);
+}
+.reviews[data-seen] .reviews-stars span {
+  opacity: 1;
+  scale: 1;
+}
 .review {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 .review-quote {
   --lit: 1;
@@ -734,13 +762,103 @@ html[data-seen] .opening {
   opacity: clamp(0.22, calc((var(--lit) * 1.15 - var(--at)) * 7 + 0.22), 1);
 }
 @media (width >= 64rem) {
-  .review {
-    grid-template-columns: 16rem minmax(0, 1fr);
-    gap: 3rem;
+  .reviews {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
   }
-  .review figcaption {
-    order: -1;
-    padding-top: 0.55rem;
+  .reviews-score {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+/* ---------- Contact page ---------- */
+.contact-hero {
+  padding-block: 7.5rem 3rem;
+  background: radial-gradient(40rem 30rem at 80% 22%, rgb(38 92 104 / 0.42), transparent 70%);
+}
+.contact-grid {
+  display: grid;
+  gap: 3rem;
+}
+.contact-facts {
+  display: grid;
+  margin-top: 2.5rem;
+  max-width: 26rem;
+  border-top: 1px solid var(--color-line);
+}
+.contact-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.contact-facts dt {
+  color: var(--color-muted);
+}
+.contact-facts dd {
+  font-weight: 550;
+}
+.contact-steps {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 2.5rem;
+}
+.contact-steps li {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+.contact-step-number {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-amber);
+}
+.faq {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-intro > p,
+  .contact-intro > dl {
+    animation: rise 0.9s var(--ease-out) calc(var(--intro) + 0.25s) backwards;
+  }
+  .contact-card {
+    animation: rise 1s var(--ease-out) calc(var(--intro) + 0.2s) backwards;
+  }
+}
+@media (width >= 64rem) {
+  .contact-hero {
+    padding-block: 11rem 5rem;
+  }
+  .contact-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 5rem;
+    align-items: start;
+  }
+  /* The intro stays in view while you fill in the form. */
+  .contact-intro {
+    position: sticky;
+    top: 8rem;
+  }
+  .contact-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+  .faq {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .faq-intro {
+    position: sticky;
+    top: 7rem;
   }
 }
 
@@ -902,6 +1020,17 @@ html[data-seen] .opening {
 
 .faq-item {
   interpolate-size: allow-keywords;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: rgb(17 42 51 / 0.55);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.faq-item:hover,
+.faq-item[open] {
+  border-color: rgb(242 236 225 / 0.3);
+  background: var(--color-surface);
 }
 .faq-item::details-content {
   block-size: 0;

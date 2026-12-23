@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/contact-form";
 import { CoverageMap } from "@/components/contact/coverage-map";
 import { Faq } from "@/components/contact/faq";
-import { contactLinks, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -16,52 +16,71 @@ const steps = [
 ];
 
 export default function ContactPage() {
-  const links = contactLinks();
+  const email = site.links.email;
 
   return (
-    <div className="container-x flex flex-col gap-28 pb-28 pt-32 md:gap-40 md:pb-40 md:pt-44">
-      <section className="grid gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-6">
-          <h1 className="heading heading-1">
-            {"Let's make"}
-            <br />
-            something
-            <br />
-            good.
-          </h1>
-          <p className="mt-8 max-w-md text-pretty">
-            {`Tell me what you have in mind and I'll reply within a day. I'm based in ${site.coverage.base} and happy to come to you.`}
-          </p>
-          <p className="mt-4 max-w-md text-pretty text-muted">
-            {`Packages start from ${site.pricing.monthlyFrom} a month, and you always get a clear quote before anything is booked.`}
-          </p>
-          <ol className="mt-12 flex max-w-md list-decimal flex-col gap-5 pl-6 marker:font-semibold">
-            {steps.map((s) => (
-              <li key={s.title} className="pl-2">
-                <p className="font-semibold">{s.title}</p>
-                <p className="text-muted">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-          {links.length > 0 && (
-            <ul className="mt-10 flex flex-wrap gap-x-6">
-              {links.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="flex min-h-11 items-center font-semibold underline underline-offset-[6px] hover:no-underline">
-                    {l.value}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div id="enquiry" className="scroll-mt-24 lg:col-span-6">
-          <ContactForm />
+    <>
+      <section className="contact-hero">
+        <div className="container-x contact-grid">
+          <div className="contact-intro">
+            <h1 className="heading heading-1 reveal">
+              <span className="line">
+                <span>{"Let's make"}</span>
+              </span>{" "}
+              <span className="line">
+                <span>something good.</span>
+              </span>
+            </h1>
+            <p className="mt-7 max-w-md text-pretty text-lg text-muted">{"Tell me what you have in mind, even if it's rough, and I'll reply within a day."}</p>
+            <dl className="contact-facts">
+              <div>
+                <dt>Starting price</dt>
+                <dd>From {site.pricing.monthlyFrom} a month</dd>
+              </div>
+              <div>
+                <dt>Reply time</dt>
+                <dd>Within a day</dd>
+              </div>
+              {email && (
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${email}`} className="underline underline-offset-[6px] hover:no-underline">
+                      {email}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+          <div id="enquiry" className="contact-card scroll-mt-24">
+            <ContactForm />
+          </div>
         </div>
       </section>
 
+      <section aria-labelledby="next-heading" className="container-x section">
+        <h2 id="next-heading" className="heading heading-2">
+          What happens next
+        </h2>
+        <ol className="contact-steps">
+          {steps.map((s, i) => (
+            <li key={s.title}>
+              <span className="contact-step-number" aria-hidden>
+                {i + 1}
+              </span>
+              <h3 className="heading heading-3">{s.title}</h3>
+              <p className="mt-2 text-pretty text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <Faq />
-      <CoverageMap />
-    </div>
+
+      <div className="container-x pb-24 md:pb-32">
+        <CoverageMap />
+      </div>
+    </>
   );
 }

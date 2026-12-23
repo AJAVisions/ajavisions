@@ -69,6 +69,9 @@ export function Showcase() {
         ? performance.now() + 150
         : Math.max(performance.now() + 100, painted + 1350);
     let frame = 0;
+    // On a computer the hero clips drift a little with the pointer, the nearer ones more than the others.
+    const drift = { x: 0, y: 0, toX: 0, toY: 0 };
+    const depth = [0.7, 1.5, 1];
 
     const measure = () => {
       const W = stg.clientWidth;
@@ -142,7 +145,11 @@ export function Showcase() {
       stg.style.setProperty("--f", f.toFixed(4));
       stg.style.setProperty("--over", over.toFixed(3));
 
-      let rising = false;
+      drift.x += (drift.toX - drift.x) * 0.07;
+      drift.y += (drift.toY - drift.y) * 0.07;
+      const drifting = a < 1 && (Math.abs(drift.toX - drift.x) > 0.003 || Math.abs(drift.toY - drift.y) > 0.003);
+
+      let rising = drifting;
       items.current.forEach((el, i) => {
         if (!el) return;
         const d = Math.abs(i - f);
@@ -152,10 +159,11 @@ export function Showcase() {
         if (enter < 1) rising = true;
         const up = 1 - Math.pow(1 - enter, 4);
 
-        const x = lerp(h.x, L.centre[i]! - stripX, a);
+        const sway = (1 - a) * (depth[i % 3] ?? 1);
+        const x = lerp(h.x, L.centre[i]! - stripX, a) + drift.x * sway * 16;
         // Clips either side of the middle one sit a touch lower and lean away, like cards fanned on a table.
         const side = clamp(i - f, -2, 2);
-        const y = lerp(h.y, L.stripY + side * side * L.height * 0.012, a) + (1 - up) * L.height * 0.09;
+        const y = lerp(h.y, L.stripY + side * side * L.height * 0.012, a) + (1 - up) * L.height * 0.09 + drift.y * sway * 12;
         const scale = lerp(h.scale, lerp(1, L.neighbour, near), a);
         const lean = side * 1.6 * a;
         el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${lean.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
@@ -223,6 +231,12 @@ export function Showcase() {
       window.clearTimeout(rest);
       rest = window.setTimeout(settle, 180);
     };
+    const onPointer = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || still) return;
+      drift.toX = (e.clientX / window.innerWidth - 0.5) * -2;
+      drift.toY = (e.clientY / window.innerHeight - 0.5) * -2;
+      request();
+    };
     const onTouch = (e: TouchEvent) => {
       touching = e.touches.length > 0;
       if (!touching) onScroll();
@@ -234,6 +248,7 @@ export function Showcase() {
     document.fonts?.ready.then(resize).catch(() => {});
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", onPointer, { passive: true });
     window.addEventListener("touchstart", onTouch, { passive: true });
     window.addEventListener("touchend", onTouch, { passive: true });
     window.addEventListener("touchcancel", onTouch, { passive: true });
@@ -242,6 +257,7 @@ export function Showcase() {
       window.clearTimeout(rest);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("touchstart", onTouch);
       window.removeEventListener("touchend", onTouch);
       window.removeEventListener("touchcancel", onTouch);

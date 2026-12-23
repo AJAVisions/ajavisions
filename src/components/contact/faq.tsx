@@ -3,20 +3,21 @@ import { faqs } from "@/lib/site";
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq-heading" className="grid gap-10 lg:grid-cols-12">
-      <h2 id="faq-heading" className="heading heading-2 lg:col-span-4">
-        Questions,
-        <br />
-        answered.
-      </h2>
-      <div className="border-t border-line lg:col-span-8">
+    <section aria-labelledby="faq-heading" className="container-x section faq">
+      <div className="faq-intro">
+        <h2 id="faq-heading" className="heading heading-2">
+          Questions, answered
+        </h2>
+        <p className="mt-4 max-w-sm text-pretty text-muted">The things people usually ask before we start.</p>
+      </div>
+      <div className="flex flex-col gap-3">
         {faqs.map((f) => (
-          <details key={f.q} className="faq-item group border-b border-line">
-            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
+          <details key={f.q} className="faq-item group">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 px-5 py-4 font-[550] md:px-7 [&::-webkit-details-marker]:hidden">
               {f.q}
-              <Plus className="size-6 shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden />
+              <Plus className="size-5 shrink-0 text-amber transition-transform duration-300 group-open:rotate-45" aria-hidden />
             </summary>
-            <p className="max-w-2xl text-pretty pb-7 pr-10 text-muted">{f.a}</p>
+            <p className="max-w-2xl text-pretty px-5 pb-6 pr-12 text-muted md:px-7">{f.a}</p>
           </details>
         ))}
       </div>
