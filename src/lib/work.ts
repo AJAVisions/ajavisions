@@ -9,7 +9,7 @@ export const categories: { name: Category; text: string }[] = [
 ];
 
 export type Piece = {
-  /** File name in /public/work: slug.mp4 (full video), slug-loop.mp4 (silent preview), slug.webp (still), slug-blur.webp. */
+  /** File name in /public/work: slug.mp4 (full video), slug-loop.mp4 (silent preview), slug.webp (still), slug-blur.webp, slug-ring.webp. */
   slug: string;
   /** The type of work. It is also the title shown under the video. */
   category: Category;
@@ -35,3 +35,9 @@ export const pieces: Piece[] = [
   { slug: "interview", category: "Social media interviews", client, result },
   { slug: "babyliss", category: "Branded content", client, result },
 ];
+
+/**
+ * The panels of the 3D ring in the closing panel, in order. Each needs /public/work/slug-ring.webp:
+ * a 540x960 frame from that video with no captions on it. Keep at least five so the ring never shows a gap.
+ */
+export const ringFrames = ["beauty", "fba-charlotte", "interview", "babyliss", "leons-story"];

@@ -966,6 +966,33 @@ html[data-seen] .opening {
   translate: calc(-50% + var(--out) * var(--w) * 0.92) calc(-50% + var(--rest) * 4rem + var(--out) * var(--out) * 1.4rem);
   rotate: calc(var(--out) * 7deg);
 }
+/* The 3D ring that replaces the stills on computers. It is sized by closing-ring.ts and stays
+   hidden until it has drawn itself, so the stills are the fallback everywhere else. */
+.closing-fan img {
+  transition: opacity 0.5s ease;
+}
+.closing-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: block;
+  width: 0;
+  height: 0;
+  max-width: none;
+  translate: -50% calc(-50% + var(--rest) * 4rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  /* Soft sides, so a panel never meets a hard edge as it arrives or leaves. */
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.closing-fan[data-ring="on"] img {
+  opacity: 0;
+}
+.closing-fan[data-ring="on"] .closing-ring {
+  opacity: 1;
+}
 @media (width >= 64rem) {
   .closing-body {
     flex-direction: row;

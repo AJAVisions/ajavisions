@@ -13,7 +13,7 @@ A portfolio site for AJA Visions, Aidan Anderson's freelance videography side bu
 
 - Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript. Package manager is pnpm (pinned in package.json). Node 22 (.nvmrc).
 - `pnpm install`, `pnpm dev`, `pnpm exec next build`, `npx tsc --noEmit`, `npx eslint src`.
-- Extra libraries: `lenis` (eased wheel scrolling on computers), `leaflet` (coverage map on the contact page), `posthog-js` (optional statistics, off unless a key is set).
+- Extra libraries: `lenis` (eased wheel scrolling on computers), `leaflet` (coverage map on the contact page), `posthog-js` (optional statistics, off unless a key is set), `three` (the 3D ring in the closing panel, on the `claude/3d-experiment` branch only).
 - Every page is static. There is no server code and there are no secrets in the repo. The repo is public, so never commit keys or passwords.
 
 ## Hosting and how changes go live
@@ -38,6 +38,9 @@ The home page is a scroll-led sequence. Scroll effects are hand-written (no GSAP
 5. `process.tsx`: "How it works" cards that stack using `position: sticky`, plus the price card.
 6. `reviews.tsx`: Google score beside quotes whose words light up on scroll.
 7. `site-footer.tsx`: amber closing panel that grows to fill the screen, with a fan of three stills.
+   - On the `claude/3d-experiment` branch, computers swap the fan for a 3D ring (`src/components/home/closing-ring.ts`): frames from the videos on curved panels. It rests with three panels facing you, then glides round by one.
+   - The ring only loads on a wide window with a mouse, as the panel comes near. Phones, tablets, reduced motion, slow devices and browsers without 3D keep the fan. The fan must keep working, because it is the fallback.
+   - The numbers at the top of `closing-ring.ts` set how flat the ring is and where panels fade. Aidan's rule: at least three panels clearly readable at any moment, and no panel ever seen side-on.
 
 Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 
@@ -46,6 +49,7 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 - `src/lib/site.ts`: name, email, pricing, Google reviews link, FAQ, legal details. The business name is one setting (`site.name`).
 - `src/lib/work.ts`: the videos in the strip and the types of work.
 - Each video has four files in `public/work`: `slug.mp4` (full, 720x1280, with sound), `slug-loop.mp4` (silent 6 second preview, 540x960), `slug.webp` (still), `slug-blur.webp` (96x54 blurred still for the background wash).
+- The 3D ring uses a fifth file, `slug-ring.webp` (540x960): a frame with no captions on it. They are listed in `ringFrames` in `work.ts`. FBA Charlotte has captions on every frame, so its ring frame is cropped from above the caption line.
 - Source footage is on Aidan's PC in `Desktop\Video Examples`. Keep web files small: full videos around 1.8 Mbps, previews under 700 kbps.
 - Placeholders still to replace before going public: `client` and `result` in `work.ts` ("Client name", "One-line result goes here").
 
@@ -72,24 +76,17 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 - Check reduced motion still shows everything.
 - iPhone Safari has not been tested by machine. Ask Aidan to check on his phone after visible changes.
 
-## Next task Aidan has asked for
+## The 3D experiment
 
-Do this in order. Explain each step to Aidan in plain English as you go.
+Aidan asked for one 3D effect from https://threeui.com, built on its own branch so he can compare it with the working preview.
 
-1. Make sure these two skills are installed, and load them before any design or animation work:
-   - Taste skill: `/plugin marketplace add Leonxlnx/taste-skill` then `/plugin install taste-skill@taste-skill`.
-   - GSAP skills: `/plugin marketplace add greensock/gsap-skills`, then install the plugin it lists (or `npx skills add https://github.com/greensock/gsap-skills`).
-   If either is missing, give Aidan the exact lines to type. Do not carry on without them.
-2. Look through the 3D components and templates at https://threeui.com (npm package `@designcodeio/threeui`, React and Three.js). Check its pricing and licence page first and tell Aidan if anything costs money before using it.
-3. Pick the one 3D effect you think suits AJA Visions best and say why, with one runner-up. Judge it against his preferences above: clean, premium, not busy, video is the star.
-4. Build your pick on a new branch off `claude/redesign` (for example `claude/3d-experiment`) and open a separate pull request, so the working preview stays as it is and Aidan can compare the two links.
-
-Rules for that work:
-
-- Add to the site, do not rebuild it. Leave the video strip in `showcase.tsx` working as it is unless Aidan agrees a change. GSAP is fine for new effects, but do not rewrite the existing scroll scenes in it just because the skill recommends GSAP.
-- 3D must not hurt phones. Load it only when needed, never block the first paint, and fall back to the current look on small or slow devices and when reduced motion is on.
-- Keep the Content Security Policy in `next.config.ts` passing. Bundle libraries with the site instead of loading them from another address.
-- Run the checks in "Before pushing", and compare first-load size before and after. Tell Aidan the difference.
+- Branch `claude/3d-experiment`, off `claude/redesign`, with its own pull request. Do not merge it into `claude/redesign` unless Aidan says so.
+- The pick was ThreeUI's curved "Gallery" ring, rebuilt with his own frames in the closing panel. The runner-up was drifting specks behind the hero.
+- The `@designcodeio/threeui` package is not installed. It is MIT licensed and free, but it is 54 MB, its gallery has fixed images, and most of its other components load code from other websites, which the Content Security Policy blocks. The ring was rebuilt from the Gallery source with a credit at the top of `closing-ring.ts`.
+- First-load size did not change in any way that matters (about 1 KB zipped). three.js is about 138 KB zipped and is only fetched on computers near the end of the page.
+- The ring has not been seen on a real graphics card or on Safari. Tests here ran on a machine that draws 3D in software.
+- Rules that still apply to any 3D work: add to the site and leave `showcase.tsx` alone, never block the first paint, keep the fallback, bundle libraries with the site, and keep the Content Security Policy passing.
+- The GSAP skill is installed. The Taste skill is not available in cloud sessions unless Aidan adds it to his Claude account, and he said to carry on without it.
 
 ## Still open
 
