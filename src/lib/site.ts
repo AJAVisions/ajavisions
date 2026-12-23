@@ -1,20 +1,28 @@
 export const site = {
+  /** The name on the site. Change it here and it changes everywhere, including the policy pages. */
   name: "AJA Visions",
   owner: "Aidan Anderson",
   location: "North West, UK",
+  /**
+   * Who is legally behind the site. Shown in the footer and the policy pages.
+   * The postal address is only shown on the policy pages, not in the footer or on the contact page.
+   */
+  legal: {
+    person: "Aidan Anderson",
+    status: "a sole trader based in Cheshire, England",
+    address: "31 Telegraph Way, Helsby, WA6 0FY",
+  },
   timezone: "Europe/London",
-  /** Showreel — add an .mp4 path in /public (e.g. "/showreel.mp4") or a YouTube/Vimeo embed URL. */
-  showreel: "",
   /** Contact links shown in the footer and on the contact page. Leave blank to hide. */
   links: {
-    email: "",
+    email: "aidan@ajavisions.co.uk",
     phone: "",
     instagram: "https://www.instagram.com/aja.visions/",
     linkedin: "",
   },
   instagramHandle: "@aja.visions",
   /** Link to your Google Business reviews page. */
-  googleReviews: "",
+  googleReviews: "https://www.google.com/maps/search/?api=1&query=AJA%20Visions&query_place_id=ChIJy7kahdC_UA4RfCDYiimRfLM",
   rating: { score: "5.0", count: 11 },
   pricing: { monthlyFrom: "£400" },
   coverage: {
@@ -80,34 +88,6 @@ export const faqs = [
   },
 ];
 
-export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/contact", label: "Contact" },
-];
-
-export const services = [
-  {
-  title: "Social Content",
-  description: "Regular reels and TikToks filmed at your business. I come in, film, and send back clips that are ready to post.",
-  points: ["Monthly filming days", "Reels, TikToks & Shorts", "Hooks & captions included"],
-  },
-  {
-  title: "Growth Strategy",
-  description: "Not sure what to post? We'll plan it together: what to film, when to share it, and how to turn views into customers.",
-  points: ["Content calendar", "Platform-by-platform plan", "Monthly results review"],
-  },
-  {
-  title: "Event Coverage",
-  description: "Launches, sports, conferences, club nights and more. I capture the whole day and turn it into content you can post for weeks.",
-  points: ["Highlight film", "Vertical social cuts", "Fast turnaround"],
-  },
-  {
-  title: "Brand Films",
-  description: "A short film that sums up who you are. Perfect for pinning to your profile, your website or running as an ad.",
-  points: ["Concept & planning", "Cinema-grade filming", "Web, ad & profile versions"],
-  },
-];
-
 export function contactLinks() {
   const { email, phone, instagram, linkedin } = site.links;
   return [
@@ -116,4 +96,9 @@ export function contactLinks() {
     instagram && { label: "Instagram", value: "Instagram", href: instagram },
     linkedin && { label: "LinkedIn", value: "LinkedIn", href: linkedin },
   ].filter(Boolean) as { label: string; value: string; href: string }[];
+}
+
+/** "AJA Visions, the trading name of Aidan Anderson", or just the person's name if the site trades under it. */
+export function tradingLine() {
+  return site.name === site.legal.person ? site.name : `${site.name}, the trading name of ${site.legal.person}`;
 }
