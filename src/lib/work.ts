@@ -38,7 +38,7 @@ export const pieces: Piece[] = [
 
 /**
  * The panels of the 3D ring in the closing panel, in order. Each needs /public/work/slug-ring.webp:
- * a 540x960 frame from that video with no captions on it. The ring needs at least four. The list is a
- * circle (the last sits next to the first), and the two barber shop frames are kept apart on purpose.
+ * a 540x960 frame from that video with no captions on it. Four is the fewest the ring can show without
+ * a gap, so add a frame before removing one. The list is a circle: the last sits next to the first.
  */
-export const ringFrames = ["beauty", "babyliss", "fba-charlotte", "leons-story", "interview"];
+export const ringFrames = ["beauty", "babyliss", "fba-charlotte", "interview"];

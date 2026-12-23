@@ -49,7 +49,7 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 - `src/lib/site.ts`: name, email, pricing, Google reviews link, FAQ, legal details. The business name is one setting (`site.name`).
 - `src/lib/work.ts`: the videos in the strip and the types of work.
 - Each video has four files in `public/work`: `slug.mp4` (full, 720x1280, with sound), `slug-loop.mp4` (silent 6 second preview, 540x960), `slug.webp` (still), `slug-blur.webp` (96x54 blurred still for the background wash).
-- The 3D ring uses a fifth file, `slug-ring.webp` (540x960): a frame with no captions on it. They are listed in `ringFrames` in `work.ts`. FBA Charlotte has captions on every frame, so its ring frame is cropped from above the caption line.
+- The 3D ring uses a fifth file, `slug-ring.webp` (540x960): a frame with no captions on it. They are listed in `ringFrames` in `work.ts`. Aidan chose four panels (the Leon's Story frame was dropped). Four is the minimum. FBA Charlotte has captions on every frame, so its ring frame is cropped from above the caption line.
 - Source footage is on Aidan's PC in `Desktop\Video Examples`. Keep web files small: full videos around 1.8 Mbps, previews under 700 kbps.
 - Placeholders still to replace before going public: `client` and `result` in `work.ts` ("Client name", "One-line result goes here").
 
