@@ -72,6 +72,25 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 - Check reduced motion still shows everything.
 - iPhone Safari has not been tested by machine. Ask Aidan to check on his phone after visible changes.
 
+## Next task Aidan has asked for
+
+Do this in order. Explain each step to Aidan in plain English as you go.
+
+1. Make sure these two skills are installed, and load them before any design or animation work:
+   - Taste skill: `/plugin marketplace add Leonxlnx/taste-skill` then `/plugin install taste-skill@taste-skill`.
+   - GSAP skills: `/plugin marketplace add greensock/gsap-skills`, then install the plugin it lists (or `npx skills add https://github.com/greensock/gsap-skills`).
+   If either is missing, give Aidan the exact lines to type. Do not carry on without them.
+2. Look through the 3D components and templates at https://threeui.com (npm package `@designcodeio/threeui`, React and Three.js). Check its pricing and licence page first and tell Aidan if anything costs money before using it.
+3. Pick the one 3D effect you think suits AJA Visions best and say why, with one runner-up. Judge it against his preferences above: clean, premium, not busy, video is the star.
+4. Build your pick on a new branch off `claude/redesign` (for example `claude/3d-experiment`) and open a separate pull request, so the working preview stays as it is and Aidan can compare the two links.
+
+Rules for that work:
+
+- Add to the site, do not rebuild it. Leave the video strip in `showcase.tsx` working as it is unless Aidan agrees a change. GSAP is fine for new effects, but do not rewrite the existing scroll scenes in it just because the skill recommends GSAP.
+- 3D must not hurt phones. Load it only when needed, never block the first paint, and fall back to the current look on small or slow devices and when reduced motion is on.
+- Keep the Content Security Policy in `next.config.ts` passing. Bundle libraries with the site instead of loading them from another address.
+- Run the checks in "Before pushing", and compare first-load size before and after. Tell Aidan the difference.
+
 ## Still open
 
 - Real client names and results for the videos.
