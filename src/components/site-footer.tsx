@@ -5,20 +5,32 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
 import { contactLinks, site } from "@/lib/site";
+import { track } from "@/lib/track";
 
 function Credits({ className }: { className: string }) {
-  const links = contactLinks();
+  const links = [
+    ...contactLinks().map((l) => ({ label: l.label, href: l.href, external: true })),
+    { label: "Privacy", href: "/privacy", external: false },
+    { label: "Terms", href: "/terms", external: false },
+    { label: "Cookies", href: "/cookies", external: false },
+  ];
   return (
-    <div className={`container-x flex flex-col gap-3 py-8 sm:flex-row sm:items-center sm:justify-between ${className}`}>
+    <div className={`container-x flex flex-col gap-3 py-8 lg:flex-row lg:items-center lg:justify-between ${className}`}>
       <p>
-        © {new Date().getFullYear()} {site.name}. Based in {site.coverage.base}.
+        © {new Date().getFullYear()} {site.name}, the trading name of {site.legal.person}.
       </p>
       <ul className="-mx-3 flex flex-wrap">
         {links.map((l) => (
           <li key={l.label}>
-            <a href={l.href} className="flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
-              {l.label}
-            </a>
+            {l.external ? (
+              <a href={l.href} className="flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
+                {l.label}
+              </a>
+            ) : (
+              <Link href={l.href} className="flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
+                {l.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>
@@ -52,7 +64,7 @@ function Closing() {
           <div className="closing-text">
             <h2 className="heading heading-1">Got an idea?</h2>
             <p className="max-w-md text-pretty text-lg">{"Even a rough one is fine. Tell me about it and I'll reply within a day."}</p>
-            <Link href="/contact" className="btn btn-ink mt-2">
+            <Link href="/contact" onClick={() => track("cta_clicked", { where: "ending" })} className="btn btn-ink mt-2">
               Start a project
             </Link>
           </div>
@@ -64,7 +76,7 @@ function Closing() {
             ))}
           </div>
         </div>
-        <Credits className="text-ink/75" />
+        <Credits className="text-ink" />
       </div>
     </div>
   );
@@ -75,7 +87,7 @@ export function SiteFooter() {
 
   return (
     <footer>
-      {pathname === "/contact" ? (
+      {["/contact", "/privacy", "/terms", "/cookies"].includes(pathname) ? (
         <div className="border-t border-line">
           <Credits className="text-muted" />
         </div>

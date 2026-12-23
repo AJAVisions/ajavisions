@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Player } from "@/components/player";
 import { clamp, lerp, prefersReducedMotion, scrollToY, smooth } from "@/lib/scroll";
+import { site } from "@/lib/site";
+import { track } from "@/lib/track";
 import { categories, pieces, type Category, type Piece } from "@/lib/work";
 
 /**
@@ -272,8 +274,13 @@ export function Showcase() {
     scrollToY(sec.getBoundingClientRect().top + window.scrollY + (HERO_STEPS + i) * L.step + 2);
   };
 
+  const play = (piece: Piece) => {
+    track("video_played", { title: piece.title, type: piece.category });
+    setPlaying(piece);
+  };
+
   const pick = (i: number) => {
-    if (mode === "reel" && active === i) setPlaying(pieces[i]!);
+    if (mode === "reel" && active === i) play(pieces[i]!);
     else go(i);
   };
 
@@ -311,23 +318,31 @@ export function Showcase() {
           <div ref={copy} className="hero-copy" inert={mode === "reel"}>
             <h1 id="hero-heading" className="heading heading-1">
               <span className="line">
-                <span>Video that grows</span>
+                <span>Videos that get your</span>
               </span>{" "}
               <span className="line">
-                <span>your brand.</span>
+                <span>business noticed.</span>
               </span>
             </h1>
             <p className="max-w-md text-pretty text-lg text-muted">
-              {"I'm Aidan. I film social content, ads and brand films for businesses across the North West."}
+              {"I'm Aidan. I plan, film and edit social content, ads and brand films for businesses across Cheshire and the North West."}
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn">
+              <Link href="/contact" onClick={() => track("cta_clicked", { where: "hero" })} className="btn">
                 Start a project
               </Link>
               <button type="button" onClick={() => go(0)} className="btn btn-quiet">
                 See the work
               </button>
             </div>
+            <p className="hero-proof">
+              <svg viewBox="0 0 24 24" className="size-5 text-amber" fill="currentColor" aria-hidden>
+                <path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" />
+              </svg>
+              <span>
+                Rated {site.rating.score} on Google from {site.rating.count} reviews
+              </span>
+            </p>
           </div>
         </div>
 
@@ -376,7 +391,7 @@ export function Showcase() {
           ))}
 
           <div className="reel-play">
-            <button type="button" onClick={() => setPlaying(current)} className="btn min-h-11 px-5">
+            <button type="button" onClick={() => play(current)} className="btn min-h-11 px-5">
               <PlayIcon />
               Play with sound
             </button>

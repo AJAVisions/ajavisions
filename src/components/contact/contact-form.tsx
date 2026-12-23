@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useEffect, useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
 import { SERVICES } from "@/app/contact/services";
 import { site } from "@/lib/site";
+import { track } from "@/lib/track";
 
 /** Netlify collects the form. The address and field names must match public/__forms.html. */
 const FORM_NAME = "contact";
@@ -56,6 +58,13 @@ export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [err, setErr] = useState<Errors>({});
   const pending = status === "sending";
+  const [service, setService] = useState("");
+
+  // Links such as /contact?service=Ad%20creative arrive with that option already picked.
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("service") ?? "";
+    if (SERVICES.includes(asked)) setService(asked);
+  }, []);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -81,6 +90,7 @@ export function ContactForm() {
         body: fields.toString(),
       });
       setStatus(response.ok ? "sent" : "failed");
+      if (response.ok) track("enquiry_sent", { service: fields.get("service") || "not chosen" });
     } catch {
       setStatus("failed");
     }
@@ -160,6 +170,8 @@ export function ContactForm() {
                 type="radio"
                 name="service"
                 value={s}
+                checked={service === s}
+                onChange={() => setService(s)}
                 className="peer sr-only"
               />
               <span className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-base text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground">
@@ -186,6 +198,14 @@ export function ContactForm() {
         <label htmlFor="company_website">Company website</label>
         <input id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />
       </div>
+
+      <p className="-mb-2 text-base text-muted">
+        {"I'll only use these details to reply to your enquiry. See the "}
+        <Link href="/privacy" className="underline underline-offset-4 hover:no-underline">
+          privacy policy
+        </Link>
+        .
+      </p>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p role="alert" className="text-base text-red-400 sm:order-2">

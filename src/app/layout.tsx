@@ -4,6 +4,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Cursor } from "@/components/cursor";
+import { Analytics } from "@/components/analytics";
+import { StickyCta } from "@/components/sticky-cta";
 import "./globals.css";
 
 const inter = localFont({ src: "../fonts/inter.woff2", variable: "--font-inter", weight: "100 900" });
@@ -28,13 +30,13 @@ const listing = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AJA Visions | Video production",
+    default: "AJA Visions | Videographer in Cheshire and the North West",
     template: "%s | AJA Visions",
   },
   description:
     "Aidan Anderson films social content, ads and brand films for businesses across Cheshire and the North West.",
   openGraph: {
-    title: "AJA Visions | Video production",
+    title: "AJA Visions | Videographer in Cheshire and the North West",
     description: "Social content, ads and brand films for businesses across Cheshire and the North West.",
     type: "website",
     locale: "en_GB",
@@ -47,8 +49,9 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+/** Skips the opening when you arrive from another page of this site. It reads where you came from and stores nothing. */
 const seenScript =
-  "try{if(sessionStorage.getItem('aja-seen')){document.documentElement.dataset.seen='1'}else{sessionStorage.setItem('aja-seen','1')}}catch(e){document.documentElement.dataset.seen='1'}";
+  "try{if(document.referrer&&new URL(document.referrer).origin===location.origin){document.documentElement.dataset.seen='1'}}catch(e){document.documentElement.dataset.seen='1'}";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -74,6 +77,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listing) }} />
         <SmoothScroll />
         <Cursor />
+        <StickyCta />
+        <Analytics />
       </body>
     </html>
   );
