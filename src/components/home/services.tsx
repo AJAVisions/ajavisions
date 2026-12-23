@@ -7,12 +7,13 @@ import { categories } from "@/lib/work";
 
 /** The form on the contact page uses these names for its options, and each row previews one clip of that type. */
 const rows: Record<string, { option: string; clip: string }> = {
-  "Social media": { option: "Social media", clip: "fba-charlotte" },
   "Ad creative": { option: "Ad creative", clip: "beauty" },
-  "Brand films": { option: "Brand film", clip: "leons-story" },
+  "Social media": { option: "Social media", clip: "fba-charlotte" },
+  "Social media interviews": { option: "Interviews", clip: "interview" },
+  "Branded content": { option: "Branded content", clip: "babyliss" },
 };
 
-/** What you can book, as three rows. Each one opens the contact form with that type already picked. */
+/** What you can book, as one row per type of work. Each one opens the contact form with that type already picked. */
 export function Services() {
   const list = useRef<HTMLUListElement>(null);
   const preview = useRef<HTMLDivElement>(null);

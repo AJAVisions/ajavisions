@@ -999,9 +999,8 @@ html[data-seen] .opening {
   top: calc(5.75rem + var(--i) * 0.9rem);
   display: grid;
   gap: 1.5rem;
-  min-height: 17.5rem;
-  padding: 1.75rem;
-  border-radius: 1.75rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 1.5rem;
   border: 1px solid var(--color-line);
   background: color-mix(in srgb, var(--color-surface), #2a5f6e calc(var(--i) * 13%));
   box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.6);
@@ -1017,8 +1016,48 @@ html[data-seen] .opening {
   opacity: calc(var(--covered) * 0.45);
   pointer-events: none;
 }
+/* A light that travels round the edge of a card while the pointer is over it. */
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.process-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--spin), transparent 0 58%, var(--color-amber) 80%, transparent 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.process-card:hover::before {
+  opacity: 1;
+  animation: border-spin 2.6s linear infinite;
+}
+.process-price::before {
+  background: conic-gradient(from var(--spin), transparent 0 58%, var(--color-ink) 80%, transparent 100%);
+}
+@keyframes border-spin {
+  to {
+    --spin: 360deg;
+  }
+}
+.process-card {
+  transition: background-color 0.4s;
+}
+.process-title {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+}
 .process-number {
-  font-size: clamp(3.25rem, 6vw, 5rem);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
   font-weight: 400;
   line-height: 0.9;
   letter-spacing: -0.04em;
@@ -1052,9 +1091,9 @@ html[data-seen] .opening {
     top: 7rem;
   }
   .process-card {
-    grid-template-columns: 8rem minmax(0, 1fr);
-    min-height: 19rem;
-    padding: 2.75rem;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    padding: 2rem 2.5rem;
     top: calc(6.5rem + var(--i) * 1.1rem);
   }
   .process-price {

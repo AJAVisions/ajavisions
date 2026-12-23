@@ -7,7 +7,7 @@ import { Player } from "@/components/player";
 import { clamp, lerp, prefersReducedMotion, scrollToY, smooth } from "@/lib/scroll";
 import { site } from "@/lib/site";
 import { track } from "@/lib/track";
-import { categories, pieces, type Category, type Piece } from "@/lib/work";
+import { heroClip, pieces, type Piece } from "@/lib/work";
 
 /**
  * The opening scene. It starts as the hero (headline and three clips), and as you scroll the clips line up
@@ -24,8 +24,11 @@ const RATIO = { phone: 0.62, desktop: 0.72 };
 type Layout = {
   step: number;
   height: number;
+  width: number;
   /** Hero position of each clip, from the centre of the screen. */
   hero: { x: number; y: number; scale: number }[];
+  /** Hero position of the extra clip that only appears in the hero. */
+  extra: { x: number; y: number; scale: number };
   /** Position of each clip along the strip. */
   centre: number[];
   stripY: number;
@@ -47,6 +50,7 @@ export function Showcase() {
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const captions = useRef<(HTMLDivElement | null)[]>([]);
   const backs = useRef<(HTMLImageElement | null)[]>([]);
+  const lead = useRef<HTMLButtonElement>(null);
   const layout = useRef<Layout | null>(null);
 
   const [active, setActive] = useState(0);
@@ -74,6 +78,7 @@ export function Showcase() {
         ? performance.now() + 150
         : Math.max(performance.now() + 100, painted + 1100);
     let frame = 0;
+    let leadWanted = false;
     // On a computer the hero clips drift a little with the pointer, the nearer ones more than the others.
     const drift = { x: 0, y: 0, toX: 0, toY: 0 };
     const depth = [0.7, 1.5, 1];
@@ -84,7 +89,7 @@ export function Showcase() {
       const wide = desktop.matches || sideways.matches;
 
       // Size of a clip when it is the one in the middle.
-      const fh = wide ? Math.min(H * 0.61, 900) : Math.min(H * 0.48, ((W * 0.66) / 9) * 16);
+      const fh = wide ? Math.min(H * 0.61, 900) : Math.min(H * 0.52, ((W * 0.7) / 9) * 16);
       const fw = (fh / 16) * 9;
       const ww = wide ? Math.min(W * 0.5, fh * 1.55) : W * 0.86;
       const sizes = pieces.map((p) => (p.wide ? { w: ww, h: (ww / 16) * 9 } : { w: fw, h: fh }));
@@ -117,7 +122,13 @@ export function Showcase() {
         hx = (i) => (i - 1) * (hw + hg);
         hy = (i) => top + room / 2 - H / 2 + (i % 2 ? -1 : 1) * hh * 0.045;
       }
-      const hero = sizes.map((s, i) => ({ x: hx(i), y: hy(i), scale: (s.w > s.h ? hh * 0.6 : hh) / s.h }));
+      // The hero-only clip takes the first place, then the first two videos of the strip.
+      const hero = sizes.map((s, i) => ({ x: hx(i + 1), y: hy(i + 1), scale: (s.w > s.h ? hh * 0.6 : hh) / s.h }));
+      const extra = { x: hx(0), y: hy(0), scale: hh / fh };
+      if (lead.current) {
+        lead.current.style.width = `${fw.toFixed(1)}px`;
+        lead.current.style.height = `${fh.toFixed(1)}px`;
+      }
 
       items.current.forEach((el, i) => {
         if (!el) return;
@@ -125,7 +136,7 @@ export function Showcase() {
         el.style.height = `${sizes[i]!.h.toFixed(1)}px`;
       });
       stg.style.setProperty("--cap-top", `${(H / 2 + stripY + fh / 2 + (wide ? 24 : 16)).toFixed(1)}px`);
-      layout.current = { step: H * (wide ? RATIO.desktop : RATIO.phone), height: H, hero, centre, stripY, neighbour };
+      layout.current = { step: H * (wide ? RATIO.desktop : RATIO.phone), height: H, width: W, hero, extra, centre, stripY, neighbour };
     };
 
     const render = () => {
@@ -155,16 +166,38 @@ export function Showcase() {
       const drifting = a < 1 && (Math.abs(drift.toX - drift.x) > 0.003 || Math.abs(drift.toY - drift.y) > 0.003);
 
       let rising = drifting;
+
+      // The hero-only clip slides away as the strip forms.
+      const first = lead.current;
+      if (first) {
+        const enter = clamp((now - introAt) / 1000);
+        if (enter < 1) rising = true;
+        const up = 1 - Math.pow(1 - enter, 4);
+        const sway = (1 - a) * depth[0]!;
+        const x = L.extra.x - a * L.width * 0.14 + drift.x * sway * 16;
+        const y = L.extra.y + (1 - up) * L.height * 0.09 + drift.y * sway * 12;
+        first.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(-4 * a).toFixed(2)}deg) scale(${(L.extra.scale * (1 - a * 0.12)).toFixed(4)})`;
+        first.style.opacity = (clamp(1 - a * 1.9) * up).toFixed(3);
+        first.style.pointerEvents = a > 0.45 ? "none" : "";
+        const video = first.querySelector("video");
+        const want = !still && onScreen && a < 0.55;
+        if (video && want !== leadWanted) {
+          leadWanted = want;
+          if (want) video.play().catch(() => {});
+          else video.pause();
+        }
+      }
+
       items.current.forEach((el, i) => {
         if (!el) return;
         const d = Math.abs(i - f);
         const near = clamp(d);
         const h = L.hero[i]!;
-        const enter = clamp((now - introAt - i * 110) / 1000);
+        const enter = clamp((now - introAt - (i + 1) * 110) / 1000);
         if (enter < 1) rising = true;
         const up = 1 - Math.pow(1 - enter, 4);
 
-        const sway = (1 - a) * (depth[i % 3] ?? 1);
+        const sway = (1 - a) * (depth[(i + 1) % 3] ?? 1);
         const x = lerp(h.x, L.centre[i]! - stripX, a) + drift.x * sway * 16;
         // Clips either side of the middle one sit a touch lower and lean away, like cards fanned on a table.
         const side = clamp(i - f, -2, 2);
@@ -172,7 +205,7 @@ export function Showcase() {
         const scale = lerp(h.scale, lerp(1, L.neighbour, near), a);
         const lean = side * 1.6 * a;
         el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${lean.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
-        el.style.opacity = (lerp(i < 3 ? 1 : 0, 1, a) * up).toFixed(3);
+        el.style.opacity = (lerp(i < 2 ? 1 : 0, 1, a) * up).toFixed(3);
         el.style.zIndex = String(10 - Math.round(d));
         el.style.setProperty("--dim", (a * near * 0.6).toFixed(3));
 
@@ -187,7 +220,7 @@ export function Showcase() {
 
         // Only the clips you can actually watch are playing.
         const video = videos[i];
-        const want = !still && onScreen && (a < 0.98 ? i < 3 : d < 0.5);
+        const want = !still && onScreen && (a < 0.98 ? i < 2 : d < 0.5);
         if (video && want !== wanted[i]) {
           wanted[i] = want;
           if (want) video.play().catch(() => {});
@@ -278,7 +311,7 @@ export function Showcase() {
   };
 
   const play = (piece: Piece) => {
-    track("video_played", { title: piece.title, type: piece.category });
+    track("video_played", { type: piece.category, client: piece.client ?? "" });
     // iPhones only allow a video with sound to start during the tap itself, so the player is put on screen
     // immediately and told to play here, without waiting for the next frame.
     flushSync(() => setPlaying(piece));
@@ -288,14 +321,6 @@ export function Showcase() {
   const pick = (i: number) => {
     if (mode === "reel" && active === i) play(pieces[i]!);
     else go(i);
-  };
-
-  /** Jumps to the next video of that type after the current one. */
-  const jump = (category: Category) => {
-    for (let k = 1; k <= pieces.length; k++) {
-      const i = (active + k) % pieces.length;
-      if (pieces[i]!.category === category) return go(i);
-    }
   };
 
   const current = pieces[active]!;
@@ -331,7 +356,7 @@ export function Showcase() {
               </span>
             </h1>
             <p className="max-w-md text-pretty text-lg text-muted">
-              {"I'm Aidan. I plan, film and edit social content, ads and brand films for businesses across Cheshire and the North West."}
+              {"I'm Aidan. I plan, film and edit social content, ads and branded content for businesses across Cheshire and the North West."}
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
               <Link href="/contact" onClick={() => track("cta_clicked", { where: "hero" })} className="btn">
@@ -353,6 +378,9 @@ export function Showcase() {
         </div>
 
         <div className="reel">
+          <button type="button" ref={lead} onClick={() => go(0)} aria-label="Scroll to the videos" tabIndex={mode === "reel" ? -1 : 0} className="reel-item">
+            <video src={`/work/${heroClip}-loop.mp4`} poster={`/work/${heroClip}.webp`} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />
+          </button>
           {pieces.map((p, i) => (
             <button
               key={p.slug}
@@ -362,7 +390,7 @@ export function Showcase() {
               }}
               onClick={() => pick(i)}
               onFocus={(e) => e.currentTarget.matches(":focus-visible") && go(i)}
-              aria-label={mode === "reel" && active === i ? `Play ${p.title} with sound` : `Show ${p.title}`}
+              aria-label={mode === "reel" && active === i ? `Play the ${p.category.toLowerCase()} video with sound` : `Show the ${p.category.toLowerCase()} video`}
               data-cursor={mode === "reel" && active === i ? "Play" : undefined}
               className="reel-item"
             >
@@ -372,7 +400,7 @@ export function Showcase() {
                 muted
                 loop
                 playsInline
-                preload={i < 3 ? "auto" : "none"}
+                preload={i < 2 ? "auto" : "none"}
                 aria-hidden
                 tabIndex={-1}
               />
@@ -390,9 +418,9 @@ export function Showcase() {
               aria-hidden={active !== i}
               className="reel-caption"
             >
-              <p className="text-amber">{p.category}</p>
-              <p className="reel-title heading">{p.title}</p>
-              {(p.client || p.result) && <p className="reel-proof">{[p.client, p.result].filter(Boolean).join(". ")}.</p>}
+              {p.client && <p className="text-amber">{p.client}</p>}
+              <p className="reel-title heading">{p.category}</p>
+              {p.result && <p className="reel-proof">{p.result}.</p>}
             </div>
           ))}
 
@@ -404,16 +432,7 @@ export function Showcase() {
           </div>
 
           <div className="reel-foot container-x">
-            <div className="flex flex-col items-center gap-3 lg:items-start">
-              <h2 className="heading heading-3 max-lg:sr-only">Recent work</h2>
-              <div role="group" aria-label="Jump to a type of work" className="flex gap-2">
-                {categories.map((c) => (
-                  <button key={c.name} type="button" aria-pressed={current.category === c.name} onClick={() => jump(c.name)} className="chip">
-                    {c.name}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <h2 className="heading heading-3 max-lg:sr-only">Recent work</h2>
             <p className="reel-count max-lg:hidden" aria-label={`Video ${active + 1} of ${pieces.length}`}>
               <span className="text-foreground">{active + 1}</span> / {pieces.length}
             </p>

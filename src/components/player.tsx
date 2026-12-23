@@ -19,7 +19,7 @@ export function Player({ piece, onClose }: { piece: Piece | null; onClose: () =>
   }, [piece]);
 
   return (
-    <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === ref.current && onClose()} aria-label={piece?.title} className="player">
+    <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === ref.current && onClose()} aria-label={piece ? `${piece.category} video` : undefined} className="player">
       {piece && (
         <div className="flex flex-col items-end gap-3">
           <button type="button" onClick={onClose} className="btn btn-quiet min-h-11 bg-background px-5">

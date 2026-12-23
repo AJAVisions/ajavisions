@@ -20,7 +20,7 @@ const listing = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: site.name,
-  description: "Social content, ads and brand films for businesses across Cheshire and the North West.",
+  description: "Social content, ads and branded content for businesses across Cheshire and the North West.",
   url: siteUrl,
   email: "aidan@ajavisions.co.uk",
   founder: { "@type": "Person", name: "Aidan Anderson" },
@@ -36,10 +36,10 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description:
-    "Aidan Anderson films social content, ads and brand films for businesses across Cheshire and the North West.",
+    "Aidan Anderson films social content, ads and branded content for businesses across Cheshire and the North West.",
   openGraph: {
     title: `${site.name} | Videographer in Cheshire and the North West`,
-    description: "Social content, ads and brand films for businesses across Cheshire and the North West.",
+    description: "Social content, ads and branded content for businesses across Cheshire and the North West.",
     type: "website",
     locale: "en_GB",
     siteName: site.name,

@@ -53,8 +53,8 @@ export function Process() {
               {i + 1}
             </span>
             <div>
-              <h3 className="heading heading-2">{s.title}</h3>
-              <p className="mt-4 max-w-md text-pretty text-lg text-muted">{s.text}</p>
+              <h3 className="heading process-title">{s.title}</h3>
+              <p className="mt-2 max-w-xl text-pretty text-muted">{s.text}</p>
             </div>
           </li>
         ))}
@@ -69,11 +69,11 @@ export function Process() {
             £
           </span>
           <div>
-            <h3 className="heading heading-2">From {site.pricing.monthlyFrom} a month</h3>
-            <p className="mt-4 max-w-md text-pretty text-lg">
+            <h3 className="heading process-title">From {site.pricing.monthlyFrom} a month</h3>
+            <p className="mt-2 max-w-xl text-pretty">
               The price depends on how much filming and how many videos you need. You always get a clear quote before anything is booked.
             </p>
-            <Link href="/contact" className="btn btn-ink mt-7">
+            <Link href="/contact" className="btn btn-ink mt-5">
               Start a project
             </Link>
           </div>

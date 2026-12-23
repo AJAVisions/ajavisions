@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell Aidan about your project: social content, ads, brand films and events across Cheshire and the North West.",
+  description: "Tell Aidan about your project: social content, ads, interviews and branded content across Cheshire and the North West.",
 };
 
 const steps = [
