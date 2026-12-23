@@ -3,6 +3,16 @@
 Aidan sent two short videos by Will Francis (TikTok, @willfrancis24) on 23 Dec 2026. This is what they say,
 checked against the site as it stood at commit `1743c23`. Read it before any design work.
 
+## Where the redesign stands (branch `claude/reimagine`)
+
+The table below describes the old site. The "Feed" redesign was checked against the same five signs:
+
+1. No cream and no orange. One dark slate surface; the colour comes from the videos. No italic or recoloured headline words.
+2. No spaced-out capital labels and no pulsing dots.
+3. The first screen is left-aligned with a video. No pill badges, no icons, no row of cards.
+4. No coloured stripes on anything.
+5. Inter is gone. The font is Mona Sans, shown to Aidan in the mock-up he chose. It was Claude's suggestion, so he can still swap it.
+
 ## Video 1: five signs a site was built with AI
 
 The video's point: any one sign alone proves nothing, but three or four together make a site read as

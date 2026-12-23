@@ -1,17 +1,16 @@
 import { About } from "@/components/home/about";
-import { Process } from "@/components/home/process";
-import { Reviews } from "@/components/home/reviews";
-import { Services } from "@/components/home/services";
-import { Showcase } from "@/components/home/showcase";
+import { Feed } from "@/components/home/feed";
+import { Enquiry, Faq, Price, Reviews } from "@/components/home/sections";
 
 export default function HomePage() {
   return (
     <>
-      <Showcase />
+      <Feed />
       <About />
-      <Services />
-      <Process />
+      <Price />
       <Reviews />
+      <Faq />
+      <Enquiry />
     </>
   );
 }

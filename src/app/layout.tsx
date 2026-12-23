@@ -2,15 +2,12 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { Cursor } from "@/components/cursor";
 import { site } from "@/lib/site";
 import { Analytics } from "@/components/analytics";
-import { StickyCta } from "@/components/sticky-cta";
-import { Reveal } from "@/components/reveal";
 import "./globals.css";
 
-const inter = localFont({ src: "../fonts/inter.woff2", variable: "--font-inter", weight: "100 900" });
+/** Mona Sans, served from this site. Its licence is in src/fonts. */
+const mona = localFont({ src: "../fonts/mona-sans.woff2", variable: "--font-mona", weight: "200 900" });
 
 /** The site's public address. Netlify supplies URL when it builds. Update the fallback once the domain is connected. */
 const siteUrl = process.env.URL ?? "https://ajavisions.netlify.app";
@@ -24,7 +21,6 @@ const listing = {
   url: siteUrl,
   email: "aidan@ajavisions.co.uk",
   founder: { "@type": "Person", name: "Aidan Anderson" },
-  address: { "@type": "PostalAddress", addressLocality: "Helsby", addressRegion: "Cheshire", addressCountry: "GB" },
   areaServed: ["Cheshire", "North West England", "North Wales"],
   priceRange: "From £400 a month",
 };
@@ -47,40 +43,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1c22",
+  themeColor: "#141b1f",
   colorScheme: "dark",
 };
 
-/** Skips the opening when you arrive from another page of this site. It reads where you came from and stores nothing. */
-const seenScript =
-  "document.documentElement.dataset.js='1';try{if(document.referrer&&new URL(document.referrer).origin===location.origin){document.documentElement.dataset.seen='1'}}catch(e){document.documentElement.dataset.seen='1'}";
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={inter.variable} suppressHydrationWarning>
-      <body className="relative flex min-h-dvh flex-col">
-        {/* The opening plays once per visit. This runs before the first paint so it never flashes on later pages. */}
-        <script dangerouslySetInnerHTML={{ __html: seenScript }} />
-        <div className="opening" aria-hidden>
-          <span className="opening-mark">{site.name}</span>
-          <span className="opening-line" />
-        </div>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-foreground focus:px-5 focus:py-3 focus:text-base focus:font-medium focus:text-background"
-        >
+    <html lang="en-GB" className={mona.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="skip">
           Skip to main content
         </a>
         <SiteHeader />
-        <main id="main" tabIndex={-1} className="relative flex-1 outline-none">
+        <main id="main" tabIndex={-1}>
           {children}
         </main>
         <SiteFooter />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listing) }} />
-        <SmoothScroll />
-        <Cursor />
-        <StickyCta />
-        <Reveal />
         <Analytics />
       </body>
     </html>

@@ -28,8 +28,8 @@ export default function PrivacyPage() {
       <h2>What I collect and why</h2>
       <h3>When you send an enquiry</h3>
       <p>
-        The contact form asks for your name, your email address, your business name if you have one, the type of video you are
-        interested in, and your message. I use these only to reply to you and, if you want to go ahead, to plan and quote for
+        The enquiry form asks for your name, your email address, the type of video you are interested in if you choose one,
+        and your message. I use these only to reply to you and, if you want to go ahead, to plan and quote for
         the work. I do not add you to a mailing list and I do not sell or share your details for marketing.
       </p>
       <p>
@@ -45,10 +45,6 @@ export default function PrivacyPage() {
       <p>
         The company that hosts this site records standard technical details for every visit, such as your IP address, browser
         type and the pages requested. This is used to keep the site running and secure, which is my legitimate interest.
-      </p>
-      <p>
-        The coverage map on the contact page loads its map images from Esri, a mapping company. Your browser asks Esri for
-        those images directly, so Esri sees your IP address when you open that page.
       </p>
       {ANALYTICS_KEY ? (
         <p>
