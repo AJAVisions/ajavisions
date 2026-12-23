@@ -24,6 +24,17 @@
   html:not(.lenis) {
     scroll-behavior: smooth;
   }
+  /* On very large screens the whole page scales up so it does not sit small in the middle. */
+  @media (width >= 125rem) {
+    html {
+      font-size: 115%;
+    }
+  }
+  @media (width >= 150rem) {
+    html {
+      font-size: 130%;
+    }
+  }
   body {
     @apply text-foreground font-sans antialiased;
     font-size: 1.0625rem;
@@ -144,7 +155,7 @@
 /* ---------- Opening: plays once per visit ---------- */
 :root {
   /* How long the first scene waits before it comes in. */
-  --intro: 1.45s;
+  --intro: 1.2s;
 }
 html[data-seen] {
   --intro: 0.1s;
@@ -159,7 +170,7 @@ html[data-seen] {
   justify-content: center;
   gap: 1.1rem;
   background: var(--color-ink);
-  animation: opening-lift 0.85s cubic-bezier(0.7, 0, 0.2, 1) 1.15s forwards;
+  animation: opening-lift 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.9s forwards;
 }
 html[data-seen] .opening {
   display: none;
@@ -175,7 +186,7 @@ html[data-seen] .opening {
   height: 2px;
   background: var(--color-amber);
   transform-origin: left;
-  animation: opening-line 1s cubic-bezier(0.6, 0, 0.2, 1) 0.15s backwards;
+  animation: opening-line 0.8s cubic-bezier(0.6, 0, 0.2, 1) 0.1s backwards;
 }
 @keyframes opening-lift {
   to {
@@ -573,6 +584,33 @@ html[data-seen] .opening {
     background: currentColor;
     transform-origin: top;
     animation: cue 2s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  }
+}
+/* A phone held sideways: short and wide. Headline beside the clips, and only the essentials in the strip. */
+@media (height < 31.25rem) and (width >= 37.5rem) {
+  .showcase {
+    --ratio: 0.72;
+  }
+  .hero-slot {
+    align-items: center;
+    padding-top: 3.5rem;
+  }
+  .hero-copy {
+    width: 19rem;
+    gap: 1rem;
+  }
+  .hero-copy h1 {
+    font-size: 2rem;
+  }
+  .hero-copy > p:not(.hero-proof),
+  .reel-play,
+  .reel-foot,
+  .reel-proof,
+  .reel-caption > p:first-child {
+    display: none;
+  }
+  .reel-title {
+    font-size: 1.25rem;
   }
 }
 @media (width >= 80rem) {

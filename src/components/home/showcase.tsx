@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import { Player } from "@/components/player";
 import { clamp, lerp, prefersReducedMotion, scrollToY, smooth } from "@/lib/scroll";
 import { site } from "@/lib/site";
@@ -61,6 +62,8 @@ export function Showcase() {
 
     const still = prefersReducedMotion();
     const desktop = window.matchMedia("(width >= 64rem)");
+    // A phone held sideways is short and wide, so it gets the side-by-side layout too. Matches globals.css.
+    const sideways = window.matchMedia("(height < 31.25rem) and (width >= 37.5rem)");
     const videos = items.current.map((el) => el?.querySelector("video") ?? null);
     const wanted = pieces.map(() => false);
     // The clips rise into place once the opening has lifted.
@@ -69,7 +72,7 @@ export function Showcase() {
       ? -5000
       : document.documentElement.dataset.seen
         ? performance.now() + 150
-        : Math.max(performance.now() + 100, painted + 1350);
+        : Math.max(performance.now() + 100, painted + 1100);
     let frame = 0;
     // On a computer the hero clips drift a little with the pointer, the nearer ones more than the others.
     const drift = { x: 0, y: 0, toX: 0, toY: 0 };
@@ -78,10 +81,10 @@ export function Showcase() {
     const measure = () => {
       const W = stg.clientWidth;
       const H = stg.clientHeight;
-      const wide = desktop.matches;
+      const wide = desktop.matches || sideways.matches;
 
       // Size of a clip when it is the one in the middle.
-      const fh = wide ? Math.min(H * 0.61, 680) : Math.min(H * 0.48, ((W * 0.66) / 9) * 16);
+      const fh = wide ? Math.min(H * 0.61, 900) : Math.min(H * 0.48, ((W * 0.66) / 9) * 16);
       const fw = (fh / 16) * 9;
       const ww = wide ? Math.min(W * 0.5, fh * 1.55) : W * 0.86;
       const sizes = pieces.map((p) => (p.wide ? { w: ww, h: (ww / 16) * 9 } : { w: fw, h: fh }));
@@ -276,7 +279,10 @@ export function Showcase() {
 
   const play = (piece: Piece) => {
     track("video_played", { title: piece.title, type: piece.category });
-    setPlaying(piece);
+    // iPhones only allow a video with sound to start during the tap itself, so the player is put on screen
+    // immediately and told to play here, without waiting for the next frame.
+    flushSync(() => setPlaying(piece));
+    section.current?.querySelector<HTMLVideoElement>(".player video")?.play().catch(() => {});
   };
 
   const pick = (i: number) => {

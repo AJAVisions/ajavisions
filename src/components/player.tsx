@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { lockScroll } from "@/lib/scroll";
 import type { Piece } from "@/lib/work";
 
@@ -8,7 +8,8 @@ import type { Piece } from "@/lib/work";
 export function Player({ piece, onClose }: { piece: Piece | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  // Opened before the browser paints, so the tap that asked for the video can also start it (see play() in showcase.tsx).
+  useLayoutEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (piece && !dialog.open) dialog.showModal();
