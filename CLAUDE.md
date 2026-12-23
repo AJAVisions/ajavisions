@@ -52,7 +52,7 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 ## Aidan's design preferences
 
 - Clean and premium. Not much on the page. He dislikes big bold headings, stark black and white, and anything busy.
-- Palette comes from his photo: petrol `#0b1c22`, bone `#efe8dc`, amber `#f2a93b`. Type is Inter, medium weight.
+- Palette comes from his photo: petrol `#0b1c22`, bone `#efe8dc`, amber `#f2a93b`. Type is Instrument Sans, medium weight. Aidan chose it from three options (it replaced Inter). It is self-hosted from `src/fonts/instrument-sans.woff2`, with its licence beside it.
 - He wants the page to feel like an experience as you scroll (his reference is landonorris.com), and it must work well on phones.
 - No YouTube embeds. No phone number. His postal address appears only on the privacy and terms pages.
 - He likes his photo starting as a portrait and opening to a rectangle. He does not like it shown close up.
@@ -74,7 +74,7 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 
 ## Design checklist
 
-Read `docs/design-checklist.md` before any design work. It lists the signs of an AI-built site Aidan wants to avoid, an open task to replace the Inter font, and galleries to use as references.
+Read `docs/design-checklist.md` before any design work. It lists the signs of an AI-built site Aidan wants to avoid, the font task (done: Inter was replaced by Instrument Sans), and galleries to use as references.
 
 ## Next task Aidan has asked for
 
