@@ -60,12 +60,12 @@ export default function ContactPage() {
       </section>
 
       <section aria-labelledby="next-heading" className="container-x section">
-        <h2 id="next-heading" className="heading heading-2">
+        <h2 id="next-heading" className="heading heading-2" data-reveal>
           What happens next
         </h2>
         <ol className="contact-steps">
           {steps.map((s, i) => (
-            <li key={s.title}>
+            <li key={s.title} data-reveal style={{ "--d": i } as React.CSSProperties}>
               <span className="contact-step-number" aria-hidden>
                 {i + 1}
               </span>

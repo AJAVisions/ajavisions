@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
-import { contactLinks, site } from "@/lib/site";
+import { contactLinks, tradingLine } from "@/lib/site";
 import { track } from "@/lib/track";
 
 function Credits({ className }: { className: string }) {
@@ -17,7 +17,7 @@ function Credits({ className }: { className: string }) {
   return (
     <div className={`container-x flex flex-col gap-3 py-8 lg:flex-row lg:items-center lg:justify-between ${className}`}>
       <p>
-        © {new Date().getFullYear()} {site.name}, the trading name of {site.legal.person}.
+        © {new Date().getFullYear()} {tradingLine()}.
       </p>
       <ul className="-mx-3 flex flex-wrap">
         {links.map((l) => (

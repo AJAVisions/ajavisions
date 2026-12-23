@@ -5,7 +5,7 @@ export function Faq() {
   return (
     <section aria-labelledby="faq-heading" className="container-x section faq">
       <div className="faq-intro">
-        <h2 id="faq-heading" className="heading heading-2">
+        <h2 id="faq-heading" className="heading heading-2" data-reveal>
           Questions, answered
         </h2>
         <p className="mt-4 max-w-sm text-pretty text-muted">The things people usually ask before we start.</p>

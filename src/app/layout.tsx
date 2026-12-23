@@ -4,8 +4,10 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Cursor } from "@/components/cursor";
+import { site } from "@/lib/site";
 import { Analytics } from "@/components/analytics";
 import { StickyCta } from "@/components/sticky-cta";
+import { Reveal } from "@/components/reveal";
 import "./globals.css";
 
 const inter = localFont({ src: "../fonts/inter.woff2", variable: "--font-inter", weight: "100 900" });
@@ -17,7 +19,7 @@ const siteUrl = process.env.URL ?? "https://ajavisions.netlify.app";
 const listing = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "AJA Visions",
+  name: site.name,
   description: "Social content, ads and brand films for businesses across Cheshire and the North West.",
   url: siteUrl,
   email: "aidan@ajavisions.co.uk",
@@ -30,17 +32,17 @@ const listing = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AJA Visions | Videographer in Cheshire and the North West",
-    template: "%s | AJA Visions",
+    default: `${site.name} | Videographer in Cheshire and the North West`,
+    template: `%s | ${site.name}`,
   },
   description:
     "Aidan Anderson films social content, ads and brand films for businesses across Cheshire and the North West.",
   openGraph: {
-    title: "AJA Visions | Videographer in Cheshire and the North West",
+    title: `${site.name} | Videographer in Cheshire and the North West`,
     description: "Social content, ads and brand films for businesses across Cheshire and the North West.",
     type: "website",
     locale: "en_GB",
-    siteName: "AJA Visions",
+    siteName: site.name,
   },
 };
 
@@ -51,7 +53,7 @@ export const viewport: Viewport = {
 
 /** Skips the opening when you arrive from another page of this site. It reads where you came from and stores nothing. */
 const seenScript =
-  "try{if(document.referrer&&new URL(document.referrer).origin===location.origin){document.documentElement.dataset.seen='1'}}catch(e){document.documentElement.dataset.seen='1'}";
+  "document.documentElement.dataset.js='1';try{if(document.referrer&&new URL(document.referrer).origin===location.origin){document.documentElement.dataset.seen='1'}}catch(e){document.documentElement.dataset.seen='1'}";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -60,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* The opening plays once per visit. This runs before the first paint so it never flashes on later pages. */}
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />
         <div className="opening" aria-hidden>
-          <span className="opening-mark">AJA Visions</span>
+          <span className="opening-mark">{site.name}</span>
           <span className="opening-line" />
         </div>
         <a
@@ -78,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <Cursor />
         <StickyCta />
+        <Reveal />
         <Analytics />
       </body>
     </html>

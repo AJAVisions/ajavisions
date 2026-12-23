@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of use",
-  description: "The terms for using the AJA Visions website.",
+  description: `The terms for using the ${site.name} website.`,
 };
 
 export default function TermsPage() {
@@ -16,7 +16,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of use" updated="23 December 2026">
       <h2>About this site</h2>
       <p>
-        This website is run by {person}, {status}, trading as {site.name}. You can reach me at{" "}
+        This website is run by {person}, {status}{site.name === person ? "" : `, trading as ${site.name}`}. You can reach me at{" "}
         <a href={`mailto:${email}`}>{email}</a>. By using the site you agree to these terms.
       </p>
 

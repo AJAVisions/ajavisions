@@ -25,6 +25,6 @@ const result = "One-line result goes here";
 export const pieces: Piece[] = [
   { slug: "leons-story", title: "Leon's Story", category: "Brand films", client, result },
   { slug: "beauty", title: "Beauty ad", category: "Ad creative", client, result },
-  { slug: "interview", title: "Interview", category: "Social media", client, result },
   { slug: "babyliss", title: "Branded content", category: "Ad creative", client, result },
+  { slug: "interview", title: "Interview", category: "Social media", client, result },
 ];

@@ -1114,6 +1114,95 @@ html[data-seen] .opening {
   }
 }
 
+/* A small clip of that type of work that follows the pointer along a row (computers only). */
+.services {
+  position: relative;
+}
+.service-preview-slot {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  pointer-events: none;
+}
+/* Wide screens keep a clear lane between the words and the button for the clip to travel in. */
+@media (width >= 80rem) {
+  .service {
+    grid-template-columns: 22rem minmax(0, 30rem) minmax(11rem, 1fr) auto;
+  }
+  .service-ask {
+    grid-column: 4;
+  }
+  .services .service-preview {
+    display: block;
+  }
+}
+.service-preview {
+  display: none;
+  position: absolute;
+  right: 11.5rem;
+  top: -9rem;
+  z-index: 5;
+  width: 10rem;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+  box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.8);
+  will-change: transform;
+}
+.service-preview video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.service-preview video[data-on="true"] {
+  opacity: 1;
+}
+.service-preview {
+  opacity: 0;
+  scale: 0.6;
+  rotate: -8deg;
+  transition:
+    opacity 0.3s,
+    scale 0.5s var(--ease-out),
+    rotate 0.5s var(--ease-out);
+}
+.service-preview[data-on="true"] {
+  opacity: 1;
+  scale: 1;
+  rotate: 4deg;
+}
+
+/* ---------- Things that ease into place as they scroll into view ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] [data-reveal] {
+    opacity: 0;
+    translate: 0 1.75rem;
+    transition:
+      opacity 0.8s var(--ease-out) calc(var(--d, 0) * 90ms),
+      translate 1s var(--ease-out) calc(var(--d, 0) * 90ms);
+  }
+  html[data-js] [data-reveal][data-shown] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- A faint film grain over everything, so flat colour has some texture ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  background: url("/images/grain.png");
+  opacity: 0.035;
+  pointer-events: none;
+}
+
 /* ---------- Small proof line in the hero ---------- */
 .hero-proof {
   display: flex;

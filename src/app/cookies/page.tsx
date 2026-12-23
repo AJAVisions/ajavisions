@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { StatsChoice } from "@/components/stats-choice";
+import { site } from "@/lib/site";
 import { ANALYTICS_KEY } from "@/lib/track";
 
 export const metadata: Metadata = {
   title: "Cookies",
-  description: "What the AJA Visions website stores on your device. In short: no cookies.",
+  description: `What the ${site.name} website stores on your device. In short: no cookies.`,
 };
 
 export default function CookiesPage() {

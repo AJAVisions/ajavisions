@@ -1,4 +1,5 @@
 export const site = {
+  /** The name on the site. Change it here and it changes everywhere, including the policy pages. */
   name: "AJA Visions",
   owner: "Aidan Anderson",
   location: "North West, UK",
@@ -95,4 +96,9 @@ export function contactLinks() {
     instagram && { label: "Instagram", value: "Instagram", href: instagram },
     linkedin && { label: "LinkedIn", value: "LinkedIn", href: linkedin },
   ].filter(Boolean) as { label: string; value: string; href: string }[];
+}
+
+/** "AJA Visions, the trading name of Aidan Anderson", or just the person's name if the site trades under it. */
+export function tradingLine() {
+  return site.name === site.legal.person ? site.name : `${site.name}, the trading name of ${site.legal.person}`;
 }

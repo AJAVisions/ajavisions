@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { onScrollFrame, scrollToY } from "@/lib/scroll";
+import { site } from "@/lib/site";
 
 const link = "site-link flex min-h-11 items-center px-3";
 
@@ -49,7 +50,7 @@ export function SiteHeader() {
     <header ref={ref} className="site-header" data-theme="dark" data-hidden="false">
       <div className="container-x flex h-20 items-center justify-between">
         <Link href="/" className="flex min-h-11 items-center text-lg font-semibold tracking-[-0.02em]">
-          AJA Visions
+          {site.name}
         </Link>
         <nav aria-label="Primary" className="-mr-3 flex items-center md:mr-0 md:gap-1">
           <Link href="/#work" onClick={glide("work")} className={link}>

@@ -42,7 +42,7 @@ export function Reviews() {
         <h2 id="reviews-heading" className="heading heading-3 text-muted">
           What clients say
         </h2>
-        <p className="reviews-number" aria-hidden>
+        <p className="reviews-number" aria-hidden data-reveal>
           {site.rating.score}
         </p>
         <div className="reviews-stars" role="img" aria-label={`Rated ${site.rating.score} out of 5`}>

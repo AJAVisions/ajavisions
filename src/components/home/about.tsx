@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
+import { site } from "@/lib/site";
 
 export function About() {
   const card = useRef<HTMLDivElement>(null);
@@ -45,7 +46,7 @@ export function About() {
             <p className="max-w-xl text-pretty text-xl">
               {"I plan, film and edit everything myself, so you deal with one person from the first call to the final cut. I'm based in Helsby, Cheshire, and travel across the North West."}
             </p>
-            <p className="about-sign">Aidan Anderson, AJA Visions</p>
+            <p className="about-sign">{site.name === site.legal.person ? site.name : `${site.legal.person}, ${site.name}`}</p>
           </div>
         </div>
       </div>

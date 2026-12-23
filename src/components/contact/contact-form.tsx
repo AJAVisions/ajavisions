@@ -193,7 +193,7 @@ export function ContactForm() {
       </Field>
 
       <input type="hidden" name="form-name" value={FORM_NAME} />
-      <input type="hidden" name="subject" value="New enquiry from the AJA Visions website" />
+      <input type="hidden" name="subject" value={`New enquiry from the ${site.name} website`} />
       <div aria-hidden className="absolute -left-[9999px]">
         <label htmlFor="company_website">Company website</label>
         <input id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />

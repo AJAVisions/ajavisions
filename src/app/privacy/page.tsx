@@ -6,7 +6,7 @@ import { ANALYTICS_KEY } from "@/lib/track";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "What AJA Visions collects through this website, why, and your rights over it.",
+  description: `What ${site.name} collects through this website, why, and your rights over it.`,
 };
 
 export default function PrivacyPage() {
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy policy" updated="23 December 2026">
       <h2>Who I am</h2>
       <p>
-        {site.name} is the trading name of {person}, {status}. I decide how your information is used, which makes me the
+        {site.name === person ? `This website is run by ${person}, ${status}.` : `${site.name} is the trading name of ${person}, ${status}.`} I decide how your information is used, which makes me the
         &ldquo;controller&rdquo; under UK data protection law.
       </p>
       <p>
