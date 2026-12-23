@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /__forms.html
+
+Sitemap: https://ajavisions.netlify.app/sitemap.xml
