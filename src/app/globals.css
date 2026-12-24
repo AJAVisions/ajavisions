@@ -5,12 +5,12 @@
   Text is a warm off-white. Amber is the one accent, used for buttons and small details.
 */
 @theme inline {
-  --color-background: #141b1f;
-  --color-surface: #1d262b;
+  --color-background: #0f1814;
+  --color-surface: #18241e;
   --color-foreground: #f3efe9;
   --color-muted: #b1b8b8;
   --color-line: rgb(243 239 233 / 0.16);
-  --color-ink: #141b1f;
+  --color-ink: #0f1814;
   --color-bone: #f3efe9;
   --color-amber: #f2a93b;
 
@@ -246,7 +246,7 @@ html[data-seen] .opening {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgb(20 27 31 / 0.72);
+  background: rgb(15 24 20 / 0.72);
   backdrop-filter: blur(16px);
   opacity: 0;
   transition: opacity 0.3s;
@@ -296,7 +296,7 @@ html[data-seen] .opening {
   scale: 1;
 }
 
-/* ---------- The background: colour from whichever video is showing ---------- */
+/* ---------- The background: soft glows of the palette over a green-black base ---------- */
 .wash {
   position: fixed;
   inset: 0 0 auto;
@@ -311,45 +311,31 @@ html[data-seen] .opening {
 .wash > div {
   position: absolute;
   inset: 0;
-  background: center / cover no-repeat;
+  /* The whole picture is fitted to the screen, not cropped, so a tall phone screen gets the same glows as a wide one. */
+  background: center / 100% 100% no-repeat;
   /* The colour that is leaving stays put underneath while the new one fades in over it, then steps away.
      That way a change of colour never dips darker half way through. */
   opacity: 0;
   transition: opacity 0s linear 1.4s;
 }
-.wash > .wash-soft[data-on] {
+/* Beside the videos: one background for each video in the strip. */
+.wash > .wash-strip[data-on] {
   z-index: 1;
   opacity: 1;
   transition: opacity 0.9s ease;
 }
-/* A slate veil over the soft colour: heavier on the left, where most of the words are. */
-.wash > i {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(100deg, rgb(20 27 31 / 0.8) 0%, rgb(20 27 31 / 0.56) 55%, rgb(20 27 31 / 0.4) 100%);
-}
-/* On a phone the words run the full width, so the veil is heaviest at the top instead, where the first screen's words are. */
-@media (width < 48rem) {
-  .wash > i {
-    background: linear-gradient(180deg, rgb(20 27 31 / 0.8) 0%, rgb(20 27 31 / 0.66) 55%, rgb(20 27 31 / 0.54) 100%);
-  }
-}
-/* Below the videos: a darker, muted glow of the same colours, one per section. They sit above the veil. */
-.wash > .wash-deep {
+/* Below the videos: one background for each text section. They sit above the strip's. */
+.wash > .wash-section {
   z-index: 3;
-  /* The whole picture is fitted to the screen, not cropped, so a tall phone screen still gets the glow and
-     the slate around it rather than a slice from the middle of the glow. */
-  background-size: 100% 100%;
 }
-html[data-past] .wash[data-tone="page"] > .wash-deep[data-on] {
+html[data-past] .wash[data-tone="page"] > .wash-section[data-on] {
   z-index: 4;
   opacity: 1;
   transition: opacity 1.4s ease;
 }
-/* The contact and policy pages: one quiet background, the calmest on the site, so the form stands out. */
+/* The contact and policy pages: one quiet green background, the calmest on the site, so the form stands out. */
 .wash[data-tone="calm"] {
-  background: url("/images/calm.webp") center / 100% 100% no-repeat;
+  background: url("/images/wash/calm.webp") center / 100% 100% no-repeat;
 }
 /* Phones have no film grain (see the end of this file), and without it a slow fade of dark colour can show as
    faint stripes. A see-through speckle, far too fine to notice, breaks them up. It sits on each coloured
@@ -363,8 +349,8 @@ html[data-past] .wash[data-tone="page"] > .wash-deep[data-on] {
     background: url("/images/dither.png") 0 0 / 48px 48px;
   }
 }
-/* Scrolling back up to the videos, the deep colour fades away instead of stepping. */
-html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
+/* Scrolling back up to the videos, the section colour fades away instead of stepping. */
+html:not([data-past]) .wash[data-tone="page"] > .wash-section {
   transition: opacity 0.9s ease;
 }
 
@@ -394,7 +380,7 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
   position: absolute;
   inset: 0;
   z-index: 40;
-  background: #0b1013;
+  background: #0a110e;
   opacity: calc(var(--over) * 0.6);
   pointer-events: none;
 }
@@ -403,7 +389,7 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
   position: absolute;
   inset: 0;
   opacity: var(--a);
-  background: radial-gradient(120% 85% at 50% 40%, rgb(20 27 31 / 0), rgb(20 27 31 / 0.62));
+  background: radial-gradient(120% 85% at 50% 40%, rgb(15 24 20 / 0), rgb(15 24 20 / 0.62));
 }
 
 .hero-slot {
@@ -497,6 +483,15 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
   opacity: var(--dim, 0);
   pointer-events: none;
 }
+/* On a computer the first video follows the last one, dimmed, so the last video is not left with an empty side. */
+.reel-tail {
+  display: none;
+}
+@media (width >= 64rem) {
+  .reel-tail {
+    display: block;
+  }
+}
 .reel-item:focus-visible {
   outline: 2px solid var(--color-amber);
 }
@@ -552,7 +547,7 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
 .reel-foot .chip {
   padding-inline: 0.85rem;
   font-size: 0.9375rem;
-  background: rgb(20 27 31 / 0.35);
+  background: rgb(15 24 20 / 0.35);
 }
 .reel-foot .chip[aria-pressed="true"] {
   background: var(--color-foreground);
@@ -722,7 +717,7 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
   color: inherit;
 }
 .player::backdrop {
-  background: rgb(11 16 19 / 0.88);
+  background: rgb(10 17 14 / 0.88);
   backdrop-filter: blur(6px);
 }
 
@@ -817,7 +812,7 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
     min-height: var(--ph);
     overflow: hidden;
     border-radius: 1.5rem;
-    background: rgb(11 16 19 / 0.55);
+    background: rgb(10 17 14 / 0.55);
     clip-path: inset(0 calc((100% - var(--pw)) * var(--shut)) 0 0 round 1.5rem);
     translate: calc((100% - var(--pw)) / 2 * var(--shut)) 0;
   }
@@ -939,23 +934,6 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
 .contact-facts dd {
   font-weight: 550;
 }
-.contact-steps {
-  display: grid;
-  gap: 2.25rem;
-  margin-top: 2.5rem;
-}
-.contact-steps li {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-line);
-}
-.contact-step-number {
-  display: block;
-  margin-bottom: 1rem;
-  font-size: 2.5rem;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--color-amber);
-}
 .faq {
   display: grid;
   gap: 2.5rem;
@@ -984,10 +962,6 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
     position: sticky;
     top: 8rem;
   }
-  .contact-steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
-  }
   .faq {
     grid-template-columns: 19rem minmax(0, 1fr);
     gap: 4rem;
@@ -1011,22 +985,19 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
   min-height: 100svh;
   clip-path: inset(0 calc(5vw * var(--rest)) 0 calc(5vw * var(--rest)) round calc(2.5rem * var(--rest)) calc(2.5rem * var(--rest)) 0 0);
 }
-/* The panel's own colour: the warm blur of the first video under a light, even veil, brighter than the page around it. */
+/* The panel's own colour: burnt orange with an amber glow, warmer than the green page around it. */
 .closing-panel::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(100deg, rgb(20 27 31 / 0.64) 0%, rgb(20 27 31 / 0.58) 100%),
-    var(--color-surface) url("/work/beauty-blur.webp") center / cover no-repeat;
+  background: #4a2508 url("/images/wash/closing.webp") center / 100% 100% no-repeat;
 }
 @media (hover: none) {
   .closing-panel::before {
     background:
       url("/images/dither.png") 0 0 / 48px 48px,
-      linear-gradient(100deg, rgb(20 27 31 / 0.64) 0%, rgb(20 27 31 / 0.58) 100%),
-      var(--color-surface) url("/work/beauty-blur.webp") center / cover no-repeat;
+      #4a2508 url("/images/wash/closing.webp") center / 100% 100% no-repeat;
   }
 }
 .closing-body {
@@ -1111,8 +1082,8 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
   padding: 1.5rem 1.75rem;
   border-radius: 1.5rem;
   border: 1px solid var(--color-line);
-  /* Slate with a little of this section's colour in it, a step lighter for each card down the pile. */
-  background: color-mix(in srgb, color-mix(in srgb, var(--color-surface), #302926 40%), #52494a calc(var(--i) * 15%));
+  /* Dark bronze, to sit on this section's burnt orange, a step lighter for each card down the pile. */
+  background: color-mix(in srgb, color-mix(in srgb, var(--color-surface), #4a2a10 42%), #6b4a2a calc(var(--i) * 15%));
   box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.6);
   scale: calc(1 - var(--covered) * 0.045);
   transform-origin: 50% 0;

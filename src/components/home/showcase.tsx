@@ -32,6 +32,8 @@ type Layout = {
   extra: { x: number; y: number; scale: number };
   /** Position of each clip along the strip. */
   centre: number[];
+  /** Where the dimmed copy of the first video sits: one place after the last. */
+  tail: number;
   stripY: number;
   neighbour: number;
 };
@@ -63,6 +65,7 @@ export function Showcase() {
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const captions = useRef<(HTMLDivElement | null)[]>([]);
   const lead = useRef<HTMLButtonElement>(null);
+  const tail = useRef<HTMLButtonElement>(null);
   const layout = useRef<Layout | null>(null);
   const redraw = useRef(() => {});
 
@@ -116,6 +119,8 @@ export function Showcase() {
       for (let i = 1; i < sizes.length; i++) {
         centre[i] = centre[i - 1]! + ((sizes[i - 1]!.w + sizes[i]!.w) / 2) * ((1 + neighbour) / 2) + gap;
       }
+      const last = sizes.length - 1;
+      const tailAt = centre[last]! + ((sizes[last]!.w + sizes[0]!.w) / 2) * ((1 + neighbour) / 2) + gap;
       const stripY = wide ? -H * 0.08 : -H * 0.1;
 
       // Where the first three sit in the hero: beside the headline on a computer, under it on a phone.
@@ -153,8 +158,12 @@ export function Showcase() {
         el.style.width = `${sizes[i]!.w.toFixed(1)}px`;
         el.style.height = `${sizes[i]!.h.toFixed(1)}px`;
       });
+      if (tail.current) {
+        tail.current.style.width = `${sizes[0]!.w.toFixed(1)}px`;
+        tail.current.style.height = `${sizes[0]!.h.toFixed(1)}px`;
+      }
       stg.style.setProperty("--cap-top", `${(H / 2 + stripY + fh / 2 + (wide ? 24 : 16)).toFixed(1)}px`);
-      layout.current = { step: H * (wide ? RATIO.desktop : RATIO.phone), height: H, width: W, hero, extra, centre, stripY, neighbour };
+      layout.current = { step: H * (wide ? RATIO.desktop : RATIO.phone), height: H, width: W, hero, extra, centre, tail: tailAt, stripY, neighbour };
     };
 
     const render = () => {
@@ -240,6 +249,17 @@ export function Showcase() {
           else video.pause();
         }
       });
+
+      // The first video again, after the last: a dimmed neighbour, placed and leaning like any other.
+      const after = tail.current;
+      if (after) {
+        const side = clamp(pieces.length - f, -2, 2);
+        const y = L.stripY + side * side * L.height * 0.012;
+        after.style.transform = `translate(-50%, -50%) translate3d(${(L.tail - stripX).toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(side * 1.6 * a).toFixed(3)}deg) scale(${L.neighbour.toFixed(4)})`;
+        after.style.opacity = a.toFixed(3);
+        after.style.pointerEvents = a > 0.5 ? "" : "none";
+        after.style.setProperty("--dim", (a * 0.6).toFixed(3));
+      }
 
       const nextActive = Math.round(f);
       const nextMode = a > 0.5 ? "reel" : "hero";
@@ -427,6 +447,10 @@ export function Showcase() {
               {!quiet && loaded[i] && <video src={`/work/${p.slug}-loop.mp4`} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />}
             </button>
           ))}
+          <button type="button" ref={tail} onClick={() => go(0)} tabIndex={-1} aria-hidden className="reel-item reel-tail">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/work/${pieces[0]!.slug}.webp`} alt="" loading="lazy" />
+          </button>
         </div>
 
         <div className="reel-ui" inert={mode === "hero"} style={{ "--cap-lines": `${lines}rem` } as CSSProperties}>

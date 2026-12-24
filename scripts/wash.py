@@ -1,30 +1,36 @@
 """
-Makes every background colour image on the site.
+Makes every background colour image on the site from one set palette.
 
-Each video has a tiny colour sketch in scripts/wash-source/<slug>.png (96x54). From it this makes:
+The palette: deep forest green, sage, burnt orange and light amber, as soft glows over a green-black base.
+Nothing is taken from the videos. To change a background, change its recipe in LOOKS below and run this again.
 
-  public/work/<slug>-blur.webp   the soft blur shown beside the videos, under a slate veil
-  public/work/<slug>-deep.webp   the darker, muted glow shown behind the text sections lower down
-  public/images/sheet.webp       the lighter sage tint on the about sheet
-  public/images/calm.webp        the quiet background of the contact and policy pages
-  public/images/dither.png       a faint speckle laid over the colour on phones, doing the job film grain does on computers
+  public/images/wash/strip-1..4.webp   beside the videos: strip-1 is also the first screen
+  public/images/wash/services.webp     and process, reviews, about: the text sections lower down
+  public/images/wash/calm.webp         the contact and policy pages
+  public/images/wash/closing.webp      the closing panel ("Got an idea?")
+  public/images/sheet.webp             the sage tint on the about sheet (made from scripts/wash-source)
+  public/images/dither.png             a faint speckle laid over the colour on phones, doing the job film grain does on computers
+
+Rules the recipes keep to:
+- No red, wine, pink or purple. Browns lean orange or bronze.
+- No muddy khaki. That is what green and orange make where they overlap, so green always fades out to the
+  dark base before a warm glow begins (see `paint`).
+- Every image has a brightness limit, so text over it stays readable.
 
 Everything is worked out with decimals and only rounded once at the end, and the files are saved without
 lossy compression. That matters: these images are stretched over the whole screen, and the squares that
 lossy compression leaves in a small dark image show up clearly at that size. Do not convert them to
 ordinary (lossy) WebP or JPEG to save space.
 
-"deep", "sheet" and "calm" are set to a fixed brightness, so text over them stays readable whatever the
-video looks like.
-
 Run from the top of the project:  python3 scripts/wash.py      Needs Pillow and numpy.
 """
+import os
+
 import numpy as np
 from PIL import Image
 
-VIDEOS = ["beauty", "fba-charlotte", "interview", "babyliss"]
 SIZE = (256, 144)
-SLATE = "#141b1f"
+BASE = "#0f1814"
 
 
 # ---------- colour maths ----------
@@ -58,7 +64,84 @@ def hex_linear(h):
     return to_linear(np.array([int(h[i : i + 2], 16) for i in (1, 3, 5)]) / 255)
 
 
-# ---------- making the soft blur ----------
+def colour(brightness, strength, hue):
+    """A colour of the given hue (degrees) and strength, at an exact brightness (0 to 1, in light)."""
+    lo, hi = 0.0, 1.0
+    for _ in range(40):
+        L = (lo + hi) / 2
+        lab = np.array([L, strength * np.cos(np.radians(hue)), strength * np.sin(np.radians(hue))])
+        lo, hi = (L, hi) if luminance(np.maximum(from_oklab(lab), 0)) < brightness else (lo, L)
+    return lab
+
+
+# ---------- the palette ----------
+# Each is given at the brightness it is used at on a dark page, which is what keeps text readable.
+
+FOREST = colour(0.036, 0.062, 162)   # deep forest green
+SAGE = colour(0.056, 0.038, 148)     # sage: lighter and greyer than the forest green
+ORANGE = colour(0.040, 0.098, 50)    # burnt orange
+AMBER = colour(0.062, 0.100, 68)     # light amber, seen as a glow in the dark: a warm bronze-gold
+
+
+def glow(tone, x, y, rx, ry, strength=1.0):
+    """A soft round patch of one palette colour. x, y: its centre (0 to 1 across and down). rx, ry: its size."""
+    return (tone, x, y, rx, ry, strength)
+
+
+# What each background is made of. Green glows first, then warm ones.
+LOOKS = {
+    # First screen and first video: deep green with an amber glow, low on the right behind the clips.
+    "strip-1": ([glow(FOREST, 0.30, 0.30, 0.62, 0.62), glow(SAGE, 0.05, 0.95, 0.30, 0.32, 0.5)], [glow(AMBER, 0.90, 0.84, 0.21, 0.29, 0.95), glow(ORANGE, 0.70, 1.06, 0.20, 0.20, 0.5)]),
+    "strip-2": ([glow(FOREST, 0.72, 0.30, 0.55, 0.60), glow(SAGE, 0.95, 0.05, 0.30, 0.34, 0.6)], [glow(ORANGE, 0.08, 0.96, 0.27, 0.33, 0.95)]),
+    "strip-3": ([glow(SAGE, 0.24, 0.28, 0.50, 0.55, 0.9), glow(FOREST, 0.55, 0.95, 0.55, 0.40, 0.8)], [glow(AMBER, 0.97, 0.08, 0.23, 0.29, 0.9)]),
+    "strip-4": ([glow(FOREST, 0.50, 0.15, 0.80, 0.50), glow(SAGE, 0.50, 1.00, 0.70, 0.45)], []),
+    # The text sections.
+    "about": ([glow(FOREST, 0.50, 0.50, 0.80, 0.80, 0.8)], []),
+    "services": ([glow(FOREST, 0.22, 0.30, 0.70, 0.75), glow(SAGE, 0.95, 0.95, 0.38, 0.42, 0.55)], []),
+    "process": ([glow(FOREST, 0.02, 0.02, 0.34, 0.38, 0.6)], [glow(ORANGE, 0.72, 0.76, 0.37, 0.43), glow(AMBER, 0.96, 1.02, 0.20, 0.24, 0.7)]),
+    "reviews": ([glow(SAGE, 0.50, -0.05, 0.95, 0.52), glow(FOREST, 0.50, 1.05, 0.95, 0.56)], []),
+    # The quietest: a faint green.
+    "calm": ([glow(FOREST, 0.30, 0.25, 0.80, 0.85, 0.55)], []),
+    # Amber and orange.
+    "closing": ([], [glow(ORANGE, 0.28, 0.66, 0.72, 0.80), glow(AMBER, 0.80, 0.26, 0.46, 0.52, 0.95)]),
+}
+# The brightest any point may be. Grey text needs 0.063 or less for 4.5 to 1.
+LIMIT = 0.056
+
+
+def paint(greens, warms, size=SIZE):
+    """Lays the glows over the base. Values out are sRGB, 0 to 1."""
+    w, h = size
+    x, y = np.meshgrid((np.arange(w) + 0.5) / w, (np.arange(h) + 0.5) / h)
+    base = to_oklab(hex_linear(BASE))
+
+    def layer(glows):
+        """How much of the layer shows at each point, and its colour there."""
+        if not glows:
+            return np.zeros((h, w)), np.zeros((h, w, 3))
+        weights = np.stack([s * np.exp(-0.5 * (((x - gx) / rx) ** 2 + ((y - gy) / ry) ** 2)) for _, gx, gy, rx, ry, s in glows])
+        cover = 1 - np.prod(1 - weights, axis=0)
+        share = weights**2 / (weights**2).sum(axis=0)
+        return cover, sum(share[i][..., None] * glows[i][0] for i in range(len(glows)))
+
+    green, green_colour = layer(greens)
+    warm, warm_colour = layer(warms)
+    # Green steps back wherever a warm glow is, so the two never blend into khaki: between them is the dark base.
+    green = green * (1 - warm) ** 2.5
+    lab = base + green[..., None] * (green_colour - base)
+    # A warm glow dims as it fades but keeps its colour, so its edge is a deep orange, not a grey-brown.
+    fade = np.stack([warm, warm**0.7, warm**0.7], axis=-1)
+    lab = lab + fade * (warm_colour - lab)
+    return to_srgb(np.maximum(from_oklab(lab), 0))
+
+
+def limit(image, brightest):
+    """Pulls the whole image back if any point is brighter than allowed."""
+    worst = luminance(to_linear(image)).max()
+    return image * (brightest / worst) ** (1 / 2.2) if worst > brightest else image
+
+
+# ---------- the about sheet ----------
 
 def gaussian(a, sigma):
     """A true Gaussian blur, done with decimals so it leaves no steps."""
@@ -70,71 +153,25 @@ def gaussian(a, sigma):
         pad[axis] = (r, r)
         p = np.pad(a, pad, mode="edge")
         n = a.shape[axis]
-        a = sum(w * np.take(p, np.arange(i, i + n), axis=axis) for i, w in enumerate(k))
+        a = sum(wt * np.take(p, np.arange(i, i + n), axis=axis) for i, wt in enumerate(k))
     return a
 
 
-def soft(slug):
-    """The sketch, enlarged, heavily blurred and slightly saturated. Values are sRGB, 0 to 1."""
+def sheet(brightest=0.135, richness=1.6, evenness=0.5):
+    """The sage sheet Aidan approved: a sketch of sage, green and tan, enlarged, heavily blurred and evened out."""
     w, h = SIZE
     big = (round(w * 1.24), round(h * 1.24))
-    src = Image.open(f"scripts/wash-source/{slug}.png").convert("RGB")
+    src = Image.open("scripts/wash-source/sheet.png").convert("RGB")
     a = np.stack([np.asarray(c.convert("F").resize(big, Image.BICUBIC)) for c in src.split()], axis=-1) / 255
     a = gaussian(a, sigma=w * 44 / 1440)
     x, y = (big[0] - w) // 2, (big[1] - h) // 2
     a = a[y : y + h, x : x + w]
     grey = a @ np.array([0.299, 0.587, 0.114])
-    return np.clip(grey[..., None] + (a - grey[..., None]) * 1.3, 0, 1)
-
-
-# ---------- the fixed-brightness versions ----------
-
-def even(image, brightest, richness, evenness):
-    """A fill: boosts the colour and sets the brightest point to `brightest` (0 to 1, in light). Used for the about sheet."""
-    lin = to_linear(image)
-    y = luminance(lin)[..., None]
-    lin = np.maximum(0, y + (lin - y) * richness)
-    y = np.maximum(luminance(lin), 1e-6)[..., None]
-    return limit(to_srgb(lin * brightest * (y / y.max()) ** evenness / y), brightest)
-
-
-def glow(image, brightest, strength=1.0):
-    """
-    A glow on slate: the video's colour, muted and pulled towards one warm family, brightest where the video
-    is brightest and falling away to plain slate. `strength` below 1 makes it quieter.
-    """
-    lab = to_oklab(to_linear(image))
-    L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
-    chroma, hue = np.hypot(a, b), np.degrees(np.arctan2(b, a))
-
-    # One family. Hues are drawn part of the way towards a warm amber-brown, and the cooler a colour is,
-    # the more of it is taken out. Strong reds and olive greens end up as soft browns and bronzes.
-    away = (hue - WARM + 180) % 360 - 180
-    hue = np.radians(WARM + away * np.where(away > 0, PULL_GREEN, PULL_RED))
-    chroma = chroma * (COOL + (1 - COOL) * (0.5 + 0.5 * np.cos(np.radians(away))) ** 1.5)
-    chroma = CHROMA * np.tanh(chroma / CHROMA_KNEE)
-
-    # Where the glow is: the brighter parts of the video, smoothly.
-    t = (L - L.min()) / (L.max() - L.min())
-    t = (t * t * (3 - 2 * t)) ** SHAPE * strength
-
-    slate = to_oklab(hex_linear(SLATE))
-    top = np.cbrt(brightest)  # near enough for a muted colour; the exact limit is enforced below
-    out = np.empty_like(lab)
-    out[..., 0] = slate[0] + (top - slate[0]) * t
-    out[..., 1] = slate[1] * (1 - t) + chroma * np.cos(hue) * t ** 0.7
-    out[..., 2] = slate[2] * (1 - t) + chroma * np.sin(hue) * t ** 0.7
-    return limit(to_srgb(np.maximum(from_oklab(out), 0)), brightest)
-
-
-WARM, PULL_RED, PULL_GREEN, COOL = 60, 0.5, 0.3, 0.35
-CHROMA, CHROMA_KNEE, SHAPE = 0.085, 0.09, 0.6
-
-
-def limit(image, brightest):
-    """Pulls the whole image back if any point is brighter than allowed."""
-    worst = luminance(to_linear(image)).max()
-    return image * (brightest / worst) ** (1 / 2.2) if worst > brightest else image
+    lin = to_linear(np.clip(grey[..., None] + (a - grey[..., None]) * 1.3, 0, 1))
+    lum = luminance(lin)[..., None]
+    lin = np.maximum(0, lum + (lin - lum) * richness)
+    lum = np.maximum(luminance(lin), 1e-6)[..., None]
+    return limit(to_srgb(lin * brightest * (lum / lum.max()) ** evenness / lum), brightest)
 
 
 # ---------- saving ----------
@@ -160,10 +197,8 @@ def dither(path, size=96, seed=7):
 
 
 if __name__ == "__main__":
-    blurs = {slug: soft(slug) for slug in VIDEOS}
-    for slug, image in blurs.items():
-        save(image, f"public/work/{slug}-blur.webp")
-        save(glow(image, brightest=0.05), f"public/work/{slug}-deep.webp")
-    save(even(blurs["babyliss"], brightest=0.135, richness=1.6, evenness=0.5), "public/images/sheet.webp")
-    save(glow(blurs["beauty"], brightest=0.03, strength=0.6), "public/images/calm.webp")
+    os.makedirs("public/images/wash", exist_ok=True)
+    for name, (greens, warms) in LOOKS.items():
+        save(limit(paint(greens, warms), 0.032 if name == "calm" else LIMIT), f"public/images/wash/{name}.webp")
+    save(sheet(), "public/images/sheet.webp")
     dither("public/images/dither.png")

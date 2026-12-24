@@ -33,7 +33,7 @@ export const faqs = [
   },
   {
     q: "How quickly will I get my videos?",
-    a: "Depending on the size of the project, your videos are finished within the first week of working together.",
+    a: "Your videos are usually back within a week, depending on the size of the project.",
   },
   {
     q: "What if I want changes?",

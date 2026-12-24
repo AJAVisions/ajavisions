@@ -9,7 +9,7 @@ export const categories: { name: Category; text: string }[] = [
 ];
 
 export type Piece = {
-  /** File name in /public/work: slug.mp4 (full video), slug-loop.mp4 (silent preview), slug.webp (still), slug-blur.webp. */
+  /** File name in /public/work: slug.mp4 (full video), slug-loop.mp4 (silent preview), slug.webp (still). */
   slug: string;
   /** The type of work. It is also the title shown under the video. */
   category: Category;
