@@ -14,7 +14,7 @@
   --color-bone: #f3efe9;
   --color-amber: #f2a93b;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -84,7 +84,8 @@
   font-size: clamp(2.6rem, 4.3vw, 4rem);
 }
 @utility heading-2 {
-  font-size: clamp(2rem, 3.1vw, 2.9rem);
+  /* 1.9rem keeps "What I can make for you" on one line on a 360px phone. */
+  font-size: clamp(1.9rem, 3.1vw, 2.9rem);
 }
 @utility heading-3 {
   font-size: 1.25rem;
@@ -253,6 +254,15 @@ html[data-seen] .opening {
 }
 .site-header[data-solid="true"]::before {
   opacity: 1;
+}
+/* The very narrowest phones: the name stays on one line beside the three links. */
+@media (width < 22.5rem) {
+  .site-header a {
+    white-space: nowrap;
+  }
+  .site-header nav a {
+    padding-inline: 0.4rem;
+  }
 }
 .site-link {
   opacity: 0.74;
@@ -483,15 +493,6 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-section {
   opacity: var(--dim, 0);
   pointer-events: none;
 }
-/* On a computer the first video follows the last one, dimmed, so the last video is not left with an empty side. */
-.reel-tail {
-  display: none;
-}
-@media (width >= 64rem) {
-  .reel-tail {
-    display: block;
-  }
-}
 .reel-item:focus-visible {
   outline: 2px solid var(--color-amber);
 }
@@ -558,7 +559,9 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-section {
     gap: 1.1rem;
   }
   .hero-copy h1 {
-    font-size: 2.2rem;
+    /* The second size takes over on the very narrowest phones (under 360px), where 2.2rem would push
+       "Videos that get your" onto two lines. */
+    font-size: min(2.2rem, 9.7vw);
   }
   .hero-copy .btn {
     padding-inline: 1.15rem;
@@ -985,19 +988,19 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-section {
   min-height: 100svh;
   clip-path: inset(0 calc(5vw * var(--rest)) 0 calc(5vw * var(--rest)) round calc(2.5rem * var(--rest)) calc(2.5rem * var(--rest)) 0 0);
 }
-/* The panel's own colour: burnt orange with an amber glow, warmer than the green page around it. */
+/* The panel's own colour: deep green with a strong golden amber glow along the top, the warmest on the site. */
 .closing-panel::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #4a2508 url("/images/wash/closing.webp") center / 100% 100% no-repeat;
+  background: #14251b url("/images/wash/closing.webp") center / 100% 100% no-repeat;
 }
 @media (hover: none) {
   .closing-panel::before {
     background:
       url("/images/dither.png") 0 0 / 48px 48px,
-      #4a2508 url("/images/wash/closing.webp") center / 100% 100% no-repeat;
+      #14251b url("/images/wash/closing.webp") center / 100% 100% no-repeat;
   }
 }
 .closing-body {
@@ -1082,8 +1085,8 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-section {
   padding: 1.5rem 1.75rem;
   border-radius: 1.5rem;
   border: 1px solid var(--color-line);
-  /* Dark bronze, to sit on this section's burnt orange, a step lighter for each card down the pile. */
-  background: color-mix(in srgb, color-mix(in srgb, var(--color-surface), #4a2a10 42%), #6b4a2a calc(var(--i) * 15%));
+  /* Green-black, like the section behind them, a step lighter for each card down the pile. No brown or bronze. */
+  background: color-mix(in srgb, var(--color-surface), #2b3d33 calc(var(--i) * 22%));
   box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.6);
   scale: calc(1 - var(--covered) * 0.045);
   transform-origin: 50% 0;

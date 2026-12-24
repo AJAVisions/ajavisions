@@ -11,7 +11,8 @@ import { Reveal } from "@/components/reveal";
 import { PageWash } from "@/components/wash";
 import "./globals.css";
 
-const inter = localFont({ src: "../fonts/inter.woff2", variable: "--font-inter", weight: "100 900" });
+/** Instrument Sans, chosen by Aidan. One file holds every weight from 400 to 700. Licence: src/fonts/INSTRUMENT-SANS-LICENSE.txt. */
+const typeface = localFont({ src: "../fonts/instrument-sans.woff2", variable: "--font-instrument", weight: "400 700" });
 
 /** The site's public address. Netlify supplies URL when it builds. Update the fallback once the domain is connected. */
 const siteUrl = process.env.URL ?? "https://ajavisions.netlify.app";
@@ -57,7 +58,7 @@ const seenScript =
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={inter.variable} suppressHydrationWarning>
+    <html lang="en-GB" className={typeface.variable} suppressHydrationWarning>
       <body className="relative flex min-h-dvh flex-col">
         {/* The opening plays once per visit. This runs before the first paint so it never flashes on later pages. */}
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />

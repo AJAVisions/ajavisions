@@ -1,7 +1,7 @@
 """
 Makes every background colour image on the site from one set palette.
 
-The palette: deep forest green, sage, burnt orange and light amber, as soft glows over a green-black base.
+The palette: deep forest green, sage, deep amber and golden amber, as soft glows over a green-black base.
 Nothing is taken from the videos. To change a background, change its recipe in LOOKS below and run this again.
 
   public/images/wash/strip-1..4.webp   beside the videos: strip-1 is also the first screen
@@ -12,8 +12,9 @@ Nothing is taken from the videos. To change a background, change its recipe in L
   public/images/dither.png             a faint speckle laid over the colour on phones, doing the job film grain does on computers
 
 Rules the recipes keep to:
-- No red, wine, pink or purple. Browns lean orange or bronze.
-- No muddy khaki. That is what green and orange make where they overlap, so green always fades out to the
+- No red, wine, pink, purple or rust. The warm colours are ambers: a glow of gold, never a brown or orange fill.
+- Green leads everywhere. The first screen's balance of deep green with an amber glow is the guide.
+- No muddy khaki. That is what green and amber make where they overlap, so green always fades out to the
   dark base before a warm glow begins (see `paint`).
 - Every image has a brightness limit, so text over it stays readable.
 
@@ -79,8 +80,8 @@ def colour(brightness, strength, hue):
 
 FOREST = colour(0.036, 0.062, 162)   # deep forest green
 SAGE = colour(0.056, 0.038, 148)     # sage: lighter and greyer than the forest green
-ORANGE = colour(0.040, 0.098, 50)    # burnt orange
-AMBER = colour(0.062, 0.100, 68)     # light amber, seen as a glow in the dark: a warm bronze-gold
+DEEP = colour(0.050, 0.098, 65)      # deep amber: the darker edge of a warm glow. It was a burnt orange (hue 50), which read as rust.
+AMBER = colour(0.062, 0.100, 68)     # golden amber, seen as a glow in the dark
 
 
 def glow(tone, x, y, rx, ry, strength=1.0):
@@ -91,19 +92,22 @@ def glow(tone, x, y, rx, ry, strength=1.0):
 # What each background is made of. Green glows first, then warm ones.
 LOOKS = {
     # First screen and first video: deep green with an amber glow, low on the right behind the clips.
-    "strip-1": ([glow(FOREST, 0.30, 0.30, 0.62, 0.62), glow(SAGE, 0.05, 0.95, 0.30, 0.32, 0.5)], [glow(AMBER, 0.90, 0.84, 0.21, 0.29, 0.95), glow(ORANGE, 0.70, 1.06, 0.20, 0.20, 0.5)]),
-    "strip-2": ([glow(FOREST, 0.72, 0.30, 0.55, 0.60), glow(SAGE, 0.95, 0.05, 0.30, 0.34, 0.6)], [glow(ORANGE, 0.08, 0.96, 0.27, 0.33, 0.95)]),
+    "strip-1": ([glow(FOREST, 0.30, 0.30, 0.62, 0.62), glow(SAGE, 0.05, 0.95, 0.30, 0.32, 0.5)], [glow(AMBER, 0.90, 0.84, 0.21, 0.29, 0.95), glow(DEEP, 0.70, 1.06, 0.20, 0.20, 0.5)]),
+    "strip-2": ([glow(FOREST, 0.72, 0.30, 0.55, 0.60), glow(SAGE, 0.95, 0.05, 0.30, 0.34, 0.6)], [glow(DEEP, 0.08, 0.96, 0.27, 0.33, 0.95)]),
     "strip-3": ([glow(SAGE, 0.24, 0.28, 0.50, 0.55, 0.9), glow(FOREST, 0.55, 0.95, 0.55, 0.40, 0.8)], [glow(AMBER, 0.97, 0.08, 0.23, 0.29, 0.9)]),
     "strip-4": ([glow(FOREST, 0.50, 0.15, 0.80, 0.50), glow(SAGE, 0.50, 1.00, 0.70, 0.45)], []),
     # The text sections.
     "about": ([glow(FOREST, 0.50, 0.50, 0.80, 0.80, 0.8)], []),
     "services": ([glow(FOREST, 0.22, 0.30, 0.70, 0.75), glow(SAGE, 0.95, 0.95, 0.38, 0.42, 0.55)], []),
-    "process": ([glow(FOREST, 0.02, 0.02, 0.34, 0.38, 0.6)], [glow(ORANGE, 0.72, 0.76, 0.37, 0.43), glow(AMBER, 0.96, 1.02, 0.20, 0.24, 0.7)]),
+    # How it works: dark green-black with a golden amber glow low on the right.
+    "process": ([glow(FOREST, 0.12, 0.14, 0.50, 0.55, 0.6)], [glow(AMBER, 0.86, 0.82, 0.27, 0.34, 0.95), glow(DEEP, 0.62, 1.08, 0.24, 0.22, 0.5)]),
     "reviews": ([glow(SAGE, 0.50, -0.05, 0.95, 0.52), glow(FOREST, 0.50, 1.05, 0.95, 0.56)], []),
     # The quietest: a faint green.
     "calm": ([glow(FOREST, 0.30, 0.25, 0.80, 0.85, 0.55)], []),
-    # Amber and orange.
-    "closing": ([], [glow(ORANGE, 0.28, 0.66, 0.72, 0.80), glow(AMBER, 0.80, 0.26, 0.46, 0.52, 0.95)]),
+    # The closing panel, the warmest: deep green with a strong golden glow. The gold sits along the top, so the
+    # panel is plainly not the green reviews section as it grows up over it. Keep green the larger share:
+    # an earlier version was warm all over and read as a flat rusty brown.
+    "closing": ([glow(FOREST, 0.24, 0.86, 0.75, 0.70)], [glow(AMBER, 0.70, 0.03, 0.42, 0.36), glow(DEEP, 1.04, 0.42, 0.16, 0.24, 0.5)]),
 }
 # The brightest any point may be. Grey text needs 0.063 or less for 4.5 to 1.
 LIMIT = 0.056

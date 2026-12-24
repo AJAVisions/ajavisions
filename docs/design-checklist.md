@@ -14,14 +14,14 @@ The video's point: any one sign alone proves nothing, but three or four together
 | 2 | Tiny labels in spaced-out capitals above headings ("Our process"), sometimes with a pulsing dot | None. No uppercase text and no pulsing dots anywhere. | Keep it that way. Headings must make sense alone. |
 | 3 | Centred headline, pill badge above it, then a row of three or four cards with an icon on top | Mostly clear. The hero is left-aligned with video, no pill. "How it works" is three text cards plus a price card that stack as you scroll, no icons. | Do not add icons, pill badges or an even row of cards. Do not centre the hero. |
 | 4 | Coloured stripe down the left side of cards, quotes and tips | None. | Never add one. A stripe is only allowed if the colour carries meaning (a warning, a selected item). |
-| 5 | Inter as the font, chosen by the AI and not by the owner | **Yes.** The site uses Inter (`src/fonts/inter.woff2`, loaded in `src/app/layout.tsx`). Claude chose it. Aidan did not. | See "Font task" below. |
+| 5 | Inter as the font, chosen by the AI and not by the owner | Fixed. Aidan chose Instrument Sans after seeing it beside Inter. It is loaded from `src/fonts/instrument-sans.woff2` in `src/app/layout.tsx`. | Do not change the font without asking him. |
 
 The video's fix for sign 3 applies to all future design work here: start from screenshots of sites
 Aidan likes and from his real content (his videos, photo and copy), not from a stock layout.
 
 ## Font task
 
-Sign 5 is the one clear failure. Fix it as its own small piece of work, separate from the 3D experiment.
+Done on 24 December 2026: Aidan chose Instrument Sans (SIL Open Font Licence, self-hosting allowed, licence in `src/fonts`). The steps are kept here as the record of how it was done.
 
 1. Propose three typefaces from Google Fonts that suit "clean and premium" (his words). He dislikes big,
    heavy, bold display type, so nothing condensed, shouty or novelty. One family for the whole site is fine.

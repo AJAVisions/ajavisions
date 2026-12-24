@@ -18,7 +18,12 @@ import { heroClip, pieces, type Piece } from "@/lib/work";
  * The step length is set in globals.css (.showcase --ratio) and must match RATIO below.
  */
 const HERO_STEPS = 1;
-const TAIL_STEPS = 0.4;
+/**
+ * The strip ends on the last video: the very next scroll brings the about sheet up over it. This sliver of
+ * extra scroll only keeps the sheet's top edge off the screen while the last video is at rest.
+ * Do not lengthen it, and do not add anything after the last video (Aidan asked for the space to stay empty).
+ */
+const TAIL_STEPS = 0.02;
 const STEPS = HERO_STEPS + (pieces.length - 1) + TAIL_STEPS;
 const RATIO = { phone: 0.62, desktop: 0.72 };
 
@@ -32,8 +37,6 @@ type Layout = {
   extra: { x: number; y: number; scale: number };
   /** Position of each clip along the strip. */
   centre: number[];
-  /** Where the dimmed copy of the first video sits: one place after the last. */
-  tail: number;
   stripY: number;
   neighbour: number;
 };
@@ -65,7 +68,6 @@ export function Showcase() {
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const captions = useRef<(HTMLDivElement | null)[]>([]);
   const lead = useRef<HTMLButtonElement>(null);
-  const tail = useRef<HTMLButtonElement>(null);
   const layout = useRef<Layout | null>(null);
   const redraw = useRef(() => {});
 
@@ -119,8 +121,6 @@ export function Showcase() {
       for (let i = 1; i < sizes.length; i++) {
         centre[i] = centre[i - 1]! + ((sizes[i - 1]!.w + sizes[i]!.w) / 2) * ((1 + neighbour) / 2) + gap;
       }
-      const last = sizes.length - 1;
-      const tailAt = centre[last]! + ((sizes[last]!.w + sizes[0]!.w) / 2) * ((1 + neighbour) / 2) + gap;
       const stripY = wide ? -H * 0.08 : -H * 0.1;
 
       // Where the first three sit in the hero: beside the headline on a computer, under it on a phone.
@@ -158,12 +158,8 @@ export function Showcase() {
         el.style.width = `${sizes[i]!.w.toFixed(1)}px`;
         el.style.height = `${sizes[i]!.h.toFixed(1)}px`;
       });
-      if (tail.current) {
-        tail.current.style.width = `${sizes[0]!.w.toFixed(1)}px`;
-        tail.current.style.height = `${sizes[0]!.h.toFixed(1)}px`;
-      }
       stg.style.setProperty("--cap-top", `${(H / 2 + stripY + fh / 2 + (wide ? 24 : 16)).toFixed(1)}px`);
-      layout.current = { step: H * (wide ? RATIO.desktop : RATIO.phone), height: H, width: W, hero, extra, centre, tail: tailAt, stripY, neighbour };
+      layout.current = { step: H * (wide ? RATIO.desktop : RATIO.phone), height: H, width: W, hero, extra, centre, stripY, neighbour };
     };
 
     const render = () => {
@@ -250,17 +246,6 @@ export function Showcase() {
         }
       });
 
-      // The first video again, after the last: a dimmed neighbour, placed and leaning like any other.
-      const after = tail.current;
-      if (after) {
-        const side = clamp(pieces.length - f, -2, 2);
-        const y = L.stripY + side * side * L.height * 0.012;
-        after.style.transform = `translate(-50%, -50%) translate3d(${(L.tail - stripX).toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(side * 1.6 * a).toFixed(3)}deg) scale(${L.neighbour.toFixed(4)})`;
-        after.style.opacity = a.toFixed(3);
-        after.style.pointerEvents = a > 0.5 ? "" : "none";
-        after.style.setProperty("--dim", (a * 0.6).toFixed(3));
-      }
-
       const nextActive = Math.round(f);
       const nextMode = a > 0.5 ? "reel" : "hero";
       if (nextActive !== live.current.active) setActive((live.current.active = nextActive));
@@ -303,7 +288,11 @@ export function Showcase() {
       const L = layout.current;
       if (!L || touching || still) return;
       const t = -sec.getBoundingClientRect().top / L.step;
-      if (t < 0.12 || t > HERO_STEPS + pieces.length - 1 + 0.2) return;
+      const end = HERO_STEPS + pieces.length - 1;
+      if (t < 0.12 || t > end + 0.2) return;
+      // Past the last video, on the way down, the page is left alone: the about sheet is coming up and must
+      // never be pulled back. On the way back up, a stop just short of the last video still eases onto it.
+      if (heading > 0 && t >= end) return;
       // A small push in either direction is enough to carry on to the next one.
       const part = t - Math.floor(t);
       const target = Math.floor(t) + (heading > 0 ? (part > 0.16 ? 1 : 0) : part > 0.84 ? 1 : 0);
@@ -447,10 +436,6 @@ export function Showcase() {
               {!quiet && loaded[i] && <video src={`/work/${p.slug}-loop.mp4`} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />}
             </button>
           ))}
-          <button type="button" ref={tail} onClick={() => go(0)} tabIndex={-1} aria-hidden className="reel-item reel-tail">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/work/${pieces[0]!.slug}.webp`} alt="" loading="lazy" />
-          </button>
         </div>
 
         <div className="reel-ui" inert={mode === "hero"} style={{ "--cap-lines": `${lines}rem` } as CSSProperties}>
