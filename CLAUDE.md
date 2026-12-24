@@ -44,15 +44,22 @@ The home page is a scroll-led sequence. Scroll effects are hand-written (no GSAP
 
 ### The background
 
-The whole site sits on one fixed background (`.wash` in `globals.css`, `src/components/wash.tsx`, `src/lib/wash.ts`). It has two looks:
+The whole site sits on one fixed background (`.wash` in `globals.css`, `src/components/wash.tsx`, `src/lib/wash.ts`). On the home page it has two looks:
 
 - Beside the videos: the soft blur of the video in the middle of the strip, under a slate veil.
-- Below the videos and on the other pages: a richer, darker version of the same colours ("deep"), which changes section by section. Each section names its video with `data-wash="0"` to `"3"` (about 3, services 0, how it works 1, reviews 2) and `WashBySection` switches when a section crosses the middle of the screen.
+- Below the videos: a darker, muted glow of the same colours on slate ("deep"), which shifts gently section by section. Each section names its video with `data-wash="0"` to `"3"` (about 3, services 0, how it works 1, reviews 2) and `WashBySection` switches when a section crosses the middle of the screen.
+
+The contact and policy pages have one quiet background of their own (`public/images/calm.webp`), the calmest on the site, so the form stands out.
 
 Two things have colour of their own, as ordinary backgrounds that move with them: the about sheet (`public/images/sheet.webp`, a lighter sage tint of the last video, so it stands out as it slides over the videos) and the closing panel (the first video's warm blur under a light veil).
 
+Aidan's brief for the lower sections: dark, muted and warm, colour as a glow rather than a fill, all four feeling like one family, no strong red or olive green. A stronger, more saturated version was tried and rejected as muddy.
+
 - Do not put a fixed layer inside the about sheet or the closing panel, and do not use `background-attachment: fixed`. An earlier version clipped a fixed copy of the background to the sheet's shape, which left broken patches at its rounded corners.
-- The colour images are baked by `scripts/wash.py` (needs Pillow), already blurred, so nothing is blurred in the browser. Each is set to a fixed brightness so text stays readable: grey text on "deep" and off-white text on the sheet are both about 4.9 to 1. Run the script again if a video's blur image changes, and measure contrast again if the veil or brightness changes.
+- Every colour image is made by `scripts/wash.py` (needs Pillow and numpy) from the small sketches in `scripts/wash-source`. Nothing is blurred in the browser. "Deep", the sheet and "calm" are set to a fixed brightness so text stays readable (grey text on "deep" is at least 5 to 1, off-white on the sheet about 4.9 to 1). Measure contrast again if those numbers change.
+- The images are saved without lossy compression on purpose. They are stretched over the whole screen, and ordinary WebP or JPEG leaves visible squares in them at that size. Do not re-compress them.
+- What is left after that is the screen's own smallest steps of colour. Film grain hides them on computers. Phones have no grain, so `public/images/dither.png`, a see-through speckle, is laid over each coloured background there.
+- Only the colour that is showing loads straight away; the rest wait until the page has finished loading.
 - When the colour changes, the new one fades in over the old one, which then steps away. That stops the page dipping darker half way through.
 
 Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
@@ -61,7 +68,7 @@ Other pages: `/contact`, `/privacy`, `/terms`, `/cookies`.
 
 - `src/lib/site.ts`: name, email, pricing, Google reviews link, FAQ, legal details. The business name is one setting (`site.name`).
 - `src/lib/work.ts`: the videos in the strip and the types of work.
-- Each video has four files in `public/work`: `slug.mp4` (full, 720x1280, with sound), `slug-loop.mp4` (silent 6 second preview, 540x960), `slug.webp` (still), `slug-blur.webp` (256x144, heavily blurred and slightly saturated, for the background), plus `slug-deep.webp` made from it by `scripts/wash.py`.
+- Each video has four files in `public/work`: `slug.mp4` (full, 720x1280, with sound), `slug-loop.mp4` (silent 6 second preview, 540x960), `slug.webp` (still), `slug-blur.webp` and `slug-deep.webp` (256x144, for the background, both made by `scripts/wash.py` from `scripts/wash-source/slug.png`).
 - Source footage is on Aidan's PC in `Desktop\Video Examples`. Keep web files small: full videos around 1.8 Mbps, previews under 700 kbps.
 - A video shows a client name and result only when Aidan has given real ones (so far FBA Charlotte). No placeholder text.
 

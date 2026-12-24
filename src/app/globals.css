@@ -335,15 +335,33 @@ html[data-seen] .opening {
     background: linear-gradient(180deg, rgb(20 27 31 / 0.8) 0%, rgb(20 27 31 / 0.66) 55%, rgb(20 27 31 / 0.54) 100%);
   }
 }
-/* Below the videos, and on the other pages: the richer, darker colours, one per section. They sit above the veil. */
+/* Below the videos: a darker, muted glow of the same colours, one per section. They sit above the veil. */
 .wash > .wash-deep {
   z-index: 3;
+  /* The whole picture is fitted to the screen, not cropped, so a tall phone screen still gets the glow and
+     the slate around it rather than a slice from the middle of the glow. */
+  background-size: 100% 100%;
 }
-html[data-past] .wash[data-tone="page"] > .wash-deep[data-on],
-.wash[data-tone="calm"] > .wash-deep[data-on] {
+html[data-past] .wash[data-tone="page"] > .wash-deep[data-on] {
   z-index: 4;
   opacity: 1;
   transition: opacity 1.4s ease;
+}
+/* The contact and policy pages: one quiet background, the calmest on the site, so the form stands out. */
+.wash[data-tone="calm"] {
+  background: url("/images/calm.webp") center / 100% 100% no-repeat;
+}
+/* Phones have no film grain (see the end of this file), and without it a slow fade of dark colour can show as
+   faint stripes. A see-through speckle, far too fine to notice, breaks them up. It sits on each coloured
+   background rather than over the whole screen. */
+@media (hover: none) {
+  .wash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: url("/images/dither.png") 0 0 / 48px 48px;
+  }
 }
 /* Scrolling back up to the videos, the deep colour fades away instead of stepping. */
 html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
@@ -732,6 +750,13 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
   border-radius: inherit;
   background: var(--color-surface) url("/images/sheet.webp") center / cover no-repeat;
 }
+@media (hover: none) {
+  .about::before {
+    background:
+      url("/images/dither.png") 0 0 / 48px 48px,
+      var(--color-surface) url("/images/sheet.webp") center / cover no-repeat;
+  }
+}
 /* A lit top edge. */
 .about::after {
   content: "";
@@ -996,6 +1021,14 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
     linear-gradient(100deg, rgb(20 27 31 / 0.64) 0%, rgb(20 27 31 / 0.58) 100%),
     var(--color-surface) url("/work/beauty-blur.webp") center / cover no-repeat;
 }
+@media (hover: none) {
+  .closing-panel::before {
+    background:
+      url("/images/dither.png") 0 0 / 48px 48px,
+      linear-gradient(100deg, rgb(20 27 31 / 0.64) 0%, rgb(20 27 31 / 0.58) 100%),
+      var(--color-surface) url("/work/beauty-blur.webp") center / cover no-repeat;
+  }
+}
 .closing-body {
   flex: 1;
   display: flex;
@@ -1079,7 +1112,7 @@ html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
   border-radius: 1.5rem;
   border: 1px solid var(--color-line);
   /* Slate with a little of this section's colour in it, a step lighter for each card down the pile. */
-  background: color-mix(in srgb, color-mix(in srgb, var(--color-surface), #3e2520 45%), #5a4a4c calc(var(--i) * 15%));
+  background: color-mix(in srgb, color-mix(in srgb, var(--color-surface), #302926 40%), #52494a calc(var(--i) * 15%));
   box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.6);
   scale: calc(1 - var(--covered) * 0.045);
   transform-origin: 50% 0;

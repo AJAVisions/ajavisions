@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { showWash, useWash } from "@/lib/wash";
 import { pieces } from "@/lib/work";
 
@@ -9,25 +9,37 @@ import { pieces } from "@/lib/work";
  * The page background: soft, blurred colour taken from one of the videos, fading from one to the next.
  * It is fixed behind everything, so the page scrolls over it.
  *
- * It has two looks. Beside the videos it is the soft blur of the video in the middle, under a slate veil.
- * Below the videos, and on the other pages, it is a richer, darker version of the same colours ("deep"),
- * which changes from section to section and keeps text readable. The images come from scripts/wash.py.
+ * On the home page ("page") it has two looks. Beside the videos it is the soft blur of the video in the
+ * middle, under a slate veil. Below the videos it is a darker, muted glow of the same colours ("deep"),
+ * which changes gently from section to section and keeps text readable.
  *
- * tone "page" switches from the first look to the second once the videos are passed. "calm" is always the second.
+ * The other pages ("calm") have one quiet background of their own, so the words and the form stand out.
+ *
+ * The images come from scripts/wash.py.
  */
 function Wash({ tone }: { tone: "page" | "calm" }) {
   const on = useWash();
+  // Only the colour that is showing is fetched straight away. The rest wait until the page has finished
+  // loading, so they never hold up the first screen.
+  const loaded = useSyncExternalStore(whenLoaded, () => document.readyState === "complete", () => false);
+  if (tone === "calm") return <div className="wash" data-tone={tone} aria-hidden />;
+  const image = (i: number, file: string) => (loaded || i === on ? { backgroundImage: `url(/work/${file}.webp)` } : undefined);
   return (
     <div className="wash" data-tone={tone} aria-hidden>
       {pieces.map((p, i) => (
-        <div key={p.slug} className="wash-soft" data-on={i === on ? "" : undefined} style={{ backgroundImage: `url(/work/${p.slug}-blur.webp)` }} />
+        <div key={p.slug} className="wash-soft" data-on={i === on ? "" : undefined} style={image(i, `${p.slug}-blur`)} />
       ))}
       <i />
       {pieces.map((p, i) => (
-        <div key={p.slug} className="wash-deep" data-on={i === on ? "" : undefined} style={{ backgroundImage: `url(/work/${p.slug}-deep.webp)` }} />
+        <div key={p.slug} className="wash-deep" data-on={i === on ? "" : undefined} style={image(i, `${p.slug}-deep`)} />
       ))}
     </div>
   );
+}
+
+function whenLoaded(done: () => void) {
+  window.addEventListener("load", done);
+  return () => window.removeEventListener("load", done);
 }
 
 /** The background behind the whole site. */
