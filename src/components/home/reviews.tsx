@@ -37,7 +37,7 @@ export function Reviews() {
   }, []);
 
   return (
-    <section ref={section} aria-labelledby="reviews-heading" className="container-x section reviews">
+    <section ref={section} aria-labelledby="reviews-heading" data-wash="2" className="container-x section reviews">
       <div className="reviews-score">
         <h2 id="reviews-heading" className="heading heading-3 text-muted">
           What clients say

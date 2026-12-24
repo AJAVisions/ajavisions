@@ -312,34 +312,42 @@ html[data-seen] .opening {
   position: absolute;
   inset: 0;
   background: center / cover no-repeat;
+  /* The colour that is leaving stays put underneath while the new one fades in over it, then steps away.
+     That way a change of colour never dips darker half way through. */
   opacity: 0;
+  transition: opacity 0s linear 1.4s;
+}
+.wash > .wash-soft[data-on] {
+  z-index: 1;
+  opacity: 1;
   transition: opacity 0.9s ease;
 }
-.wash > div[data-on] {
-  opacity: 1;
-}
-/* A slate veil over the colour: heavier on the left, where most of the words are. */
-.wash::after {
-  content: "";
+/* A slate veil over the soft colour: heavier on the left, where most of the words are. */
+.wash > i {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(100deg, rgb(20 27 31 / 0.8) 0%, rgb(20 27 31 / 0.56) 55%, rgb(20 27 31 / 0.4) 100%);
-  transition: background-color 0.9s ease;
 }
 /* On a phone the words run the full width, so the veil is heaviest at the top instead, where the first screen's words are. */
 @media (width < 48rem) {
-  .wash::after {
+  .wash > i {
     background: linear-gradient(180deg, rgb(20 27 31 / 0.8) 0%, rgb(20 27 31 / 0.66) 55%, rgb(20 27 31 / 0.54) 100%);
   }
 }
-/* Below the videos, and on the other pages, the colour stays but much quieter, so the text reads easily. */
-html[data-past] .wash[data-tone="page"]::after,
-.wash[data-tone="calm"]::after {
-  background-color: rgb(20 27 31 / 0.6);
+/* Below the videos, and on the other pages: the richer, darker colours, one per section. They sit above the veil. */
+.wash > .wash-deep {
+  z-index: 3;
 }
-/* The closing panel: a lighter, even veil, so it glows against the calm page around it while its words stay readable. */
-.wash[data-tone="warm"]::after {
-  background: linear-gradient(100deg, rgb(20 27 31 / 0.64) 0%, rgb(20 27 31 / 0.58) 100%);
+html[data-past] .wash[data-tone="page"] > .wash-deep[data-on],
+.wash[data-tone="calm"] > .wash-deep[data-on] {
+  z-index: 4;
+  opacity: 1;
+  transition: opacity 1.4s ease;
+}
+/* Scrolling back up to the videos, the deep colour fades away instead of stepping. */
+html:not([data-past]) .wash[data-tone="page"] > .wash-deep {
+  transition: opacity 0.9s ease;
 }
 
 /* ---------- Opening scene: the hero that turns into a strip of videos ---------- */
@@ -713,18 +721,25 @@ html[data-past] .wash[data-tone="page"]::after,
   align-items: center;
   min-height: 100svh;
   border-radius: 2rem;
-  /* The sheet carries its own copy of the background. This cuts that copy to the sheet's rounded shape. */
-  clip-path: inset(0 round 2rem);
 }
-/* A faint lift and a lit top edge, so the sheet reads as a layer of its own as it comes over the videos. */
+/* The sheet has its own colour: a lighter, richer tint of the last video's colours, so it stands out as it
+   comes over the videos. It is an ordinary background that moves with the sheet (made by scripts/wash.py). */
+.about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-surface) url("/images/sheet.webp") center / cover no-repeat;
+}
+/* A lit top edge. */
 .about::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: rgb(243 239 233 / 0.035);
-  box-shadow: inset 0 1px 0 rgb(243 239 233 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(243 239 233 / 0.18);
   pointer-events: none;
 }
 .about-card {
@@ -766,7 +781,6 @@ html[data-past] .wash[data-tone="page"]::after,
   .about {
     padding-block: 7rem 8rem;
     border-radius: 2.5rem;
-    clip-path: inset(0 round 2.5rem);
   }
   /* On a computer the photo is the left end of one wide frame. The frame opens to the right and the words sit in it. */
   .about-card {
@@ -970,8 +984,17 @@ html[data-past] .wash[data-tone="page"]::after,
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  /* Holds its own copy of the background at full strength. The clip below is what gives the panel its shape. */
   clip-path: inset(0 calc(5vw * var(--rest)) 0 calc(5vw * var(--rest)) round calc(2.5rem * var(--rest)) calc(2.5rem * var(--rest)) 0 0);
+}
+/* The panel's own colour: the warm blur of the first video under a light, even veil, brighter than the page around it. */
+.closing-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, rgb(20 27 31 / 0.64) 0%, rgb(20 27 31 / 0.58) 100%),
+    var(--color-surface) url("/work/beauty-blur.webp") center / cover no-repeat;
 }
 .closing-body {
   flex: 1;
@@ -1055,7 +1078,8 @@ html[data-past] .wash[data-tone="page"]::after,
   padding: 1.5rem 1.75rem;
   border-radius: 1.5rem;
   border: 1px solid var(--color-line);
-  background: color-mix(in srgb, var(--color-surface), #46545b calc(var(--i) * 16%));
+  /* Slate with a little of this section's colour in it, a step lighter for each card down the pile. */
+  background: color-mix(in srgb, color-mix(in srgb, var(--color-surface), #3e2520 45%), #5a4a4c calc(var(--i) * 15%));
   box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.6);
   scale: calc(1 - var(--covered) * 0.045);
   transform-origin: 50% 0;

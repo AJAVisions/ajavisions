@@ -66,7 +66,7 @@ export function Services() {
   }, []);
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="container-x section">
+    <section id="services" aria-labelledby="services-heading" data-wash="0" className="container-x section">
       <h2 id="services-heading" className="heading heading-2" data-reveal>
         What I can make for you
       </h2>

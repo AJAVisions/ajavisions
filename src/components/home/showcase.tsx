@@ -243,11 +243,10 @@ export function Showcase() {
 
       const nextActive = Math.round(f);
       const nextMode = a > 0.5 ? "reel" : "hero";
-      if (nextActive !== live.current.active) {
-        setActive((live.current.active = nextActive));
-        // The background takes its colour from the video in the middle.
-        showWash(nextActive);
-      }
+      if (nextActive !== live.current.active) setActive((live.current.active = nextActive));
+      // While the videos are on screen the background takes its colour from the one in the middle.
+      // Further down the page each section sets its own (see WashBySection).
+      if (onScreen && over < 0.98) showWash(nextActive);
       if (nextMode !== live.current.mode) setMode((live.current.mode = nextMode) as "hero" | "reel");
 
       // In the strip, ask for the preview in the middle and the one after it.

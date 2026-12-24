@@ -31,7 +31,7 @@ export function Process() {
   }, []);
 
   return (
-    <section id="process" aria-labelledby="process-heading" className="container-x section process">
+    <section id="process" aria-labelledby="process-heading" data-wash="1" className="container-x section process">
       <div className="process-intro">
         <h2 id="process-heading" className="heading heading-2" data-reveal>
           How it works

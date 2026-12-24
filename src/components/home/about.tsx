@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
-import { Wash } from "@/components/wash";
 import { site } from "@/lib/site";
 
 export function About() {
@@ -24,9 +23,7 @@ export function About() {
   }, []);
 
   return (
-    <section id="about" aria-labelledby="about-heading" className="about">
-      {/* The sheet's own copy of the background, kept calm so the words read easily. */}
-      <Wash tone="calm" />
+    <section id="about" aria-labelledby="about-heading" data-wash="3" className="about">
       <div className="container-x">
         <div ref={card} className="about-card">
           <div className="about-photo">

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { clamp, onScrollFrame, prefersReducedMotion, smooth } from "@/lib/scroll";
-import { Wash } from "@/components/wash";
 import { contactLinks, tradingLine } from "@/lib/site";
 import { track } from "@/lib/track";
 
@@ -60,8 +59,6 @@ function Closing() {
   return (
     <div ref={ref} className="closing">
       <div className="closing-panel">
-        {/* The panel's own copy of the background: the warm colours of the still at the front of the fan, brighter than the page around it. */}
-        <Wash tone="warm" show={0} />
         <div className="container-x closing-body">
           <div className="closing-text">
             <h2 className="heading heading-1">Got an idea?</h2>
