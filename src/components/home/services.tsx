@@ -1,44 +1,95 @@
-import { Check } from "lucide-react";
-import { Reveal, SectionLabel } from "@/components/reveal";
-import { services } from "@/lib/site";
+"use client";
 
+import Link from "next/link";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { prefersReducedMotion } from "@/lib/scroll";
+import { categories } from "@/lib/work";
+
+/** The form on the contact page uses these names for its options, and each row previews one clip of that type. */
+const rows: Record<string, { option: string; clip: string }> = {
+  "Ad creative": { option: "Ad creative", clip: "beauty" },
+  "Social media": { option: "Social media", clip: "fba-charlotte" },
+  "Social media interviews": { option: "Interviews", clip: "interview" },
+  "Branded content": { option: "Branded content", clip: "babyliss" },
+};
+
+/** What you can book, as one row per type of work. Each one opens the contact form with that type already picked. */
 export function Services() {
-  return (
-    <section aria-labelledby="services-heading" className="container-x py-16 md:py-24">
-      <Reveal className="mb-12 md:mb-16">
-        <SectionLabel index="01">How I can help</SectionLabel>
-        <h2
-          id="services-heading"
-          className="mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.04em] md:text-6xl"
-        >
-          {"Everything you need to show up online."}
-        </h2>
-      </Reveal>
+  const list = useRef<HTMLUListElement>(null);
+  const preview = useRef<HTMLDivElement>(null);
 
-      <Reveal>
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s, i) => (
-            <li
-              key={s.title}
-              className="group flex flex-col rounded-2xl border border-line bg-surface p-6 hover-glow md:p-8"
-            >
-              <span className="flex size-10 items-center justify-center rounded-full bg-foreground font-mono text-sm font-medium text-background">
-                {String(i + 1).padStart(2, "0")}
+  // On a wide screen, a small clip of that type of work rides up and down beside the rows as you point at them.
+  useEffect(() => {
+    const ul = list.current;
+    const box = preview.current;
+    if (!ul || !box) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (width >= 80rem)").matches || prefersReducedMotion()) return;
+    const videos = [...box.querySelectorAll("video")];
+    let y = 0;
+    let toY = 0;
+    let frame = 0;
+    let active = -1;
+
+    const tick = () => {
+      y += (toY - y) * 0.14;
+      box.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      frame = active >= 0 || Math.abs(toY - y) > 0.5 ? requestAnimationFrame(tick) : 0;
+    };
+    const show = (i: number) => {
+      if (i === active) return;
+      if (active < 0 && i >= 0) y = toY;
+      active = i;
+      box.dataset.on = String(i >= 0);
+      videos.forEach((video, k) => {
+        video.dataset.on = String(k === i);
+        if (k === i) video.play().catch(() => {});
+        else video.pause();
+      });
+    };
+    const move = (e: PointerEvent) => {
+      toY = e.clientY - ul.getBoundingClientRect().top;
+      const row = (e.target as Element).closest<HTMLElement>("[data-row]");
+      show(row ? Number(row.dataset.row) : -1);
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const leave = () => show(-1);
+
+    ul.addEventListener("pointermove", move);
+    ul.addEventListener("pointerleave", leave);
+    window.addEventListener("scroll", leave, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      ul.removeEventListener("pointermove", move);
+      ul.removeEventListener("pointerleave", leave);
+      window.removeEventListener("scroll", leave);
+    };
+  }, []);
+
+  return (
+    <section id="services" aria-labelledby="services-heading" data-wash="0" className="container-x section">
+      <h2 id="services-heading" className="heading heading-2" data-reveal>
+        What I can make for you
+      </h2>
+      <ul ref={list} className="services">
+        {categories.map((c, i) => (
+          <li key={c.name} data-reveal style={{ "--d": i + 1 } as CSSProperties}>
+            <Link href={`/contact?service=${encodeURIComponent(rows[c.name]?.option ?? "")}`} data-row={i} className="service">
+              <h3 className="heading service-name">{c.name}</h3>
+              <p className="text-pretty text-lg text-muted">{c.text}</p>
+              <span className="service-ask">
+                Get a quote<span className="sr-only"> for {c.name.toLowerCase()}</span>
               </span>
-              <h3 className="mt-6 text-2xl font-medium leading-tight tracking-[-0.03em]">{s.title}</h3>
-              <p className="mb-6 mt-3 text-pretty text-base leading-relaxed text-foreground/85">{s.description}</p>
-              <ul className="mt-auto flex flex-col gap-3 border-t border-line pt-6">
-                {s.points.map((p) => (
-                  <li key={p} className="flex items-center gap-3 text-base text-foreground">
-                    <Check className="size-4 shrink-0" aria-hidden />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+            </Link>
+          </li>
+        ))}
+        <li aria-hidden className="service-preview-slot">
+          <div ref={preview} className="service-preview" data-on="false">
+            {categories.map((c) => (
+              <video key={c.name} src={`/work/${rows[c.name]?.clip}-loop.mp4`} poster={`/work/${rows[c.name]?.clip}.webp`} muted loop playsInline preload="none" tabIndex={-1} />
+            ))}
+          </div>
+        </li>
+      </ul>
     </section>
   );
 }

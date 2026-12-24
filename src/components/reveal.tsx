@@ -1,59 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { prefersReducedMotion } from "@/lib/scroll";
 
-export function Reveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+/** Anything marked data-reveal eases into place the first time it scrolls into view. */
+export function Reveal() {
+  const pathname = usePathname();
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(true);
+    const waiting = document.querySelectorAll("[data-reveal]:not([data-shown])");
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      waiting.forEach((el) => el.setAttribute("data-shown", ""));
       return;
     }
-    // Also reveal anything already scrolled past (anchor jumps, fast scrolls) so content never stays hidden.
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry && (entry.isIntersecting || entry.boundingClientRect.top < 0)) {
-          setVisible(true);
-          observer.disconnect();
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.setAttribute("data-shown", "");
+          watch.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
     );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    waiting.forEach((el) => watch.observe(el));
+    return () => watch.disconnect();
+  }, [pathname]);
 
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-[opacity,transform] duration-[1200ms] ease-[cubic-bezier(0.19,1,0.22,1)] ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-      } ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-export function SectionLabel({ index, children }: { index: string; children: React.ReactNode }) {
-  return (
-    <p className="label-mono flex items-center gap-3">
-      <span className="text-foreground">({index})</span>
-      <span className="h-px w-8 bg-line" aria-hidden />
-      {children}
-    </p>
-  );
+  return null;
 }

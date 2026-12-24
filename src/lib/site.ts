@@ -1,48 +1,29 @@
 export const site = {
+  /** The name on the site. Change it here and it changes everywhere, including the policy pages. */
   name: "AJA Visions",
   owner: "Aidan Anderson",
-  location: "North West, UK",
+  /**
+   * Who is legally behind the site. Shown in the footer and the policy pages.
+   * The postal address is only shown on the policy pages. The town is not named anywhere else on the site.
+   */
+  legal: {
+    person: "Aidan Anderson",
+    status: "a sole trader based in Cheshire, England",
+    address: "31 Telegraph Way, Helsby, WA6 0FY",
+  },
   timezone: "Europe/London",
-  /** Showreel — add an .mp4 path in /public (e.g. "/showreel.mp4") or a YouTube/Vimeo embed URL. */
-  showreel: "",
   /** Contact links shown in the footer and on the contact page. Leave blank to hide. */
   links: {
-    email: "",
+    email: "aidan@ajavisions.co.uk",
     phone: "",
     instagram: "https://www.instagram.com/aja.visions/",
     linkedin: "",
   },
   instagramHandle: "@aja.visions",
   /** Link to your Google Business reviews page. */
-  googleReviews: "",
+  googleReviews: "https://www.google.com/maps/search/?api=1&query=AJA%20Visions&query_place_id=ChIJy7kahdC_UA4RfCDYiimRfLM",
   rating: { score: "5.0", count: 11 },
   pricing: { monthlyFrom: "£400" },
-  coverage: {
-    region: "North West England",
-    base: "Helsby, Cheshire",
-    center: [53.2745, -2.77] as [number, number],
-    radiusMiles: 50,
-    places: [
-      { name: "Chester", position: [53.1934, -2.8931], label: "right" },
-      { name: "Warrington", position: [53.39, -2.597], label: "right" },
-      { name: "Liverpool", position: [53.4084, -2.9916], label: "left" },
-      { name: "Wrexham", position: [53.0466, -2.9925], label: "right" },
-      { name: "Crewe", position: [53.0979, -2.4416], label: "right" },
-      { name: "Wigan", position: [53.545, -2.6325], label: "left" },
-      { name: "North Wales", position: [53.1, -3.25], label: "left" },
-      { name: "Bolton", position: [53.5769, -2.4282], label: "right" },
-      { name: "Manchester", position: [53.4808, -2.2426], label: "right" },
-      { name: "Macclesfield", position: [53.2587, -2.1256], label: "right" },
-      { name: "Southport", position: [53.6458, -3.005], label: "left" },
-      { name: "Stoke-on-Trent", position: [53.0027, -2.1794], label: "left" },
-      { name: "Oswestry", position: [52.8604, -3.0539], label: "left" },
-      { name: "Preston", position: [53.7632, -2.7031], label: "right" },
-      { name: "Blackpool", position: [53.8175, -3.0357], label: "left" },
-      { name: "Shrewsbury", position: [52.7073, -2.7553], label: "left" },
-      { name: "Stafford", position: [52.8067, -2.1171], label: "left" },
-      { name: "Telford", position: [52.6784, -2.4453], label: "right" },
-    ] as { name: string; position: [number, number]; label: "left" | "right" }[],
-  },
 };
 
 export const faqs = [
@@ -52,7 +33,7 @@ export const faqs = [
   },
   {
     q: "How quickly will I get my videos?",
-    a: "Depending on the size of the project, your videos are finished within the first week of working together.",
+    a: "Your videos are usually back within a week, depending on the size of the project.",
   },
   {
     q: "What if I want changes?",
@@ -60,7 +41,7 @@ export const faqs = [
   },
   {
     q: "Which areas do you cover?",
-    a: "I'm based in Helsby, Cheshire and travel around 50 miles as standard, covering Chester, Warrington, Liverpool, Wrexham, Crewe, Wigan, North Wales, Bolton, Manchester, Macclesfield, Southport, Stoke-on-Trent, Oswestry, Preston, Blackpool, Shrewsbury, Stafford and Telford. Further afield? Just ask.",
+    a: "I cover Cheshire and the North West, and travel around 50 miles as standard. Further afield? Just ask.",
   },
   {
     q: "Who owns the footage?",
@@ -80,34 +61,6 @@ export const faqs = [
   },
 ];
 
-export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/contact", label: "Contact" },
-];
-
-export const services = [
-  {
-  title: "Social Content",
-  description: "Regular reels and TikToks filmed at your business. I come in, film, and send back clips that are ready to post.",
-  points: ["Monthly filming days", "Reels, TikToks & Shorts", "Hooks & captions included"],
-  },
-  {
-  title: "Growth Strategy",
-  description: "Not sure what to post? We'll plan it together: what to film, when to share it, and how to turn views into customers.",
-  points: ["Content calendar", "Platform-by-platform plan", "Monthly results review"],
-  },
-  {
-  title: "Event Coverage",
-  description: "Launches, sports, conferences, club nights and more. I capture the whole day and turn it into content you can post for weeks.",
-  points: ["Highlight film", "Vertical social cuts", "Fast turnaround"],
-  },
-  {
-  title: "Brand Films",
-  description: "A short film that sums up who you are. Perfect for pinning to your profile, your website or running as an ad.",
-  points: ["Concept & planning", "Cinema-grade filming", "Web, ad & profile versions"],
-  },
-];
-
 export function contactLinks() {
   const { email, phone, instagram, linkedin } = site.links;
   return [
@@ -116,4 +69,9 @@ export function contactLinks() {
     instagram && { label: "Instagram", value: "Instagram", href: instagram },
     linkedin && { label: "LinkedIn", value: "LinkedIn", href: linkedin },
   ].filter(Boolean) as { label: string; value: string; href: string }[];
+}
+
+/** "AJA Visions, the trading name of Aidan Anderson", or just the person's name if the site trades under it. */
+export function tradingLine() {
+  return site.name === site.legal.person ? site.name : `${site.name}, the trading name of ${site.legal.person}`;
 }
